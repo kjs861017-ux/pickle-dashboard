@@ -277,6 +277,7 @@ window.DASHBOARD_DATA = {
       title: "KB증권 스탁뷰 미션",
       sub: "매일 21:00 알림 · 1일 50P",
       chips: ["21:00", "~2027-03-31"],
+      link: { label: "KB마블 스탁뷰 열기", href: "http://app.kbsec.com/scr/index.html?id=9235&key=&date=&inflw=24&title=%EC%8A%A4%ED%83%81%EB%B7%B8%20%EB%AF%B8%EC%85%98" },
       rows: [
         ["알림", "매일 21:00"],
         ["기간", "~2027-03-31"],
