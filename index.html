@@ -106,6 +106,8 @@ ul{padding:0;list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2.5px solid var(--grass);outline-offset:3px;border-radius:8px}
+#room [data-room],#room [data-room] *{outline:none}
+#room [data-room]:focus-visible{filter:drop-shadow(0 0 4px rgba(46,158,99,.9)) drop-shadow(0 0 9px rgba(70,169,107,.55))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .page{
@@ -163,10 +165,11 @@ a{color:inherit}
   mix-blend-mode:soft-light;
 }
 .hero-grid{position:relative;z-index:1;display:grid;gap:0;padding:8px 8px 16px}
-@media (min-width:880px){
+@media (min-width:820px){
   .hero-grid{grid-template-columns:1.12fr .88fr;align-items:center;padding:14px 22px 20px 14px;gap:10px}
 }
 .roomwrap{position:relative;padding:2px 4px 0}
+@media (max-width:819px){.roomwrap{width:100%;max-width:500px;margin:0 auto}}
 .room{display:block;width:100%;height:auto;overflow:visible}
 .room [data-room]{cursor:pointer}
 .room [data-room]:hover{filter:drop-shadow(0 8px 12px rgba(60,40,20,.22)) brightness(1.035)}
@@ -181,7 +184,7 @@ a{color:inherit}
 }
 
 .heropanel{display:grid;gap:10px;padding:0 8px 4px}
-@media (min-width:880px){.heropanel{padding:0}}
+@media (min-width:820px){.heropanel{padding:0}}
 
 /* speech bubble */
 .bubble{
@@ -207,6 +210,7 @@ a{color:inherit}
   background:var(--grass-l);border-radius:99px;padding:2px 8px;margin-bottom:5px;
 }
 .bubble p{font-size:13.5px;line-height:1.45;letter-spacing:-.02em;color:var(--ink);font-weight:600}
+.bubble p,.card-title,.card-sub,.brief-main,.brief li,.sheet-sub,.bullets li,.row dd,.empty p,.sheet-head h2{word-break:keep-all;overflow-wrap:break-word}
 
 /* weather */
 .wx{
@@ -303,6 +307,8 @@ a{color:inherit}
   font:inherit;font-size:13.5px;color:var(--ink);outline:none;border-radius:13px;
 }
 .search input::placeholder{color:var(--ink-3)}
+.search input[type="search"]::-webkit-search-cancel-button,
+.search input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .search .clear{
   position:absolute;right:6px;width:26px;height:26px;border-radius:50%;
   display:none;place-items:center;color:var(--ink-3);font-size:15px;line-height:1;
@@ -421,15 +427,16 @@ a{color:inherit}
   border-radius:22px 22px 0 0;
   box-shadow:var(--shadow-l);
   transform:translateY(102%);
-  transition:transform .3s cubic-bezier(.32,.72,0,1);
+  visibility:hidden;
+  transition:transform .3s cubic-bezier(.32,.72,0,1),visibility .3s;
   padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));
 }
-.sheet.on{transform:translateY(0)}
+.sheet.on{transform:translateY(0);visibility:visible}
 @media (min-width:640px){
   .sheet{
     left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);
     border-radius:22px;transform:translate(-50%,-46%) scale(.96);opacity:0;
-    max-height:80vh;transition:transform .26s ease,opacity .2s ease;
+    max-height:80vh;transition:transform .26s ease,opacity .2s ease,visibility .26s;
     padding-bottom:22px;
   }
   .sheet.on{transform:translate(-50%,-50%) scale(1);opacity:1}
@@ -563,8 +570,8 @@ a{color:inherit}
             <polygon points="332,100 200,166 200,258 332,192" fill="#EBD5B6" opacity=".5"/>
             <polygon points="328,102 204,164 204,254 328,192" fill="#FFFBF4" stroke="#E5CDAB" stroke-width="3" stroke-linejoin="round"/>
             <polygon points="321,112 211,167 211,245 321,190" fill="url(#gSky)"/>
-            <circle cx="268" cy="150" r="22" fill="url(#gSunGlow)"/>
-            <circle cx="268" cy="150" r="12" fill="#FFD98A"/>
+            <circle cx="248" cy="143" r="22" fill="url(#gSunGlow)"/>
+            <circle cx="248" cy="143" r="11" fill="#FFD98A"/>
             <g fill="#FFFFFF" opacity=".9">
               <ellipse cx="240" cy="205" rx="15" ry="5.5"/><ellipse cx="252" cy="201" rx="10" ry="5"/>
               <ellipse cx="296" cy="180" rx="12" ry="4.5"/>
@@ -689,11 +696,14 @@ a{color:inherit}
           <!-- laptop -->
           <g class="hot" data-room="side" tabindex="0" role="button" aria-label="노트북 — 부수입·조사 보기">
             <title>노트북 · 부수입·조사</title>
-            <polygon points="468,276 530,307 492,326 430,295" fill="#E7E2DA"/>
-            <polygon points="468,276 530,307 492,326 430,295" fill="none" stroke="#CFC7BC" stroke-width="1.5"/>
-            <polygon points="434,259 496,290 492,326 430,295" fill="#5C6470"/>
-            <polygon points="440,263 490,288 487,318 437,293" fill="#8FA3B8"/>
-            <polygon points="440,263 490,288 487,318 437,293" fill="none" stroke="#4C545F" stroke-width="1.2"/>
+            <polygon points="430,295 492,326 492,330 430,299" fill="#CFC7BC"/>
+            <polygon points="530,307 492,326 492,330 530,311" fill="#C0B8AD"/>
+            <polygon points="468,276 530,307 492,326 430,295" fill="#E9E4DC"/>
+            <polygon points="468,276 530,307 492,326 430,295" fill="none" stroke="#D3CBC0" stroke-width="1.4"/>
+            <polygon points="474,283 516,304 496,314 454,293" fill="#D8D2C8"/>
+            <polygon points="468,276 530,307 534,271 472,240" fill="#5C6470"/>
+            <polygon points="474,272 526,298 529,277 477,251" fill="#95B6CE"/>
+            <polygon points="474,272 526,298 529,277 477,251" fill="none" stroke="#4C545F" stroke-width="1.2"/>
           </g>
 
           <!-- monitors -->
@@ -745,10 +755,22 @@ a{color:inherit}
             </g>
           </g>
 
+          <!-- floor lamp -->
+          <g class="hot" data-room="life" tabindex="0" role="button" aria-label="조명 — 생활·일정 보기">
+            <title>스탠드 조명 · 생활·일정</title>
+            <circle cx="625" cy="280" r="34" fill="#FFE2A8" opacity=".30"/>
+            <ellipse cx="625" cy="403" rx="17" ry="7.5" fill="#E3C9A3"/>
+            <ellipse cx="625" cy="401" rx="11" ry="4.5" fill="#D3B78D"/>
+            <line x1="625" y1="400" x2="625" y2="262" stroke="#C4A276" stroke-width="3.4" stroke-linecap="round"/>
+            <polygon points="601,262 649,262 638,239 612,239" fill="#FBE3B4" stroke="#EFCB90" stroke-width="1.6" stroke-linejoin="round"/>
+            <ellipse cx="625" cy="262" rx="24" ry="6" fill="#FFF1CF"/>
+          </g>
+
           <!-- 피클 캐릭터 -->
           <g class="hot" id="pickle" data-room="pickle" tabindex="0" role="button" aria-label="피클 캐릭터 — 한마디 바꾸기" transform="translate(380,455)">
             <title>피클 · 눌러서 한마디 바꾸기</title>
             <ellipse cx="0" cy="4" rx="43" ry="13" fill="#B98A5E" opacity=".18"/>
+            <rect x="-58" y="-122" width="116" height="128" fill="#000000" opacity="0"/>
             <g class="pickle-body">
               <path d="M-20 -104 v-14" stroke="#4F9C67" stroke-width="6" stroke-linecap="round" fill="none"/>
               <path d="M-20 -116 q -14 -6 -16 -18 q 16 2 16 18z" fill="#7CC98F"/>
@@ -906,18 +928,19 @@ a{color:inherit}
   const lines = (D.pickleLines && D.pickleLines.length) ? D.pickleLines : ["안녕하세요!"];
   let li = 0;
   const bubble = $("#bubble"), bubbleText = $("#bubbleText");
+  const fmtLine = (s) => String(s).replace(/ (?=[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}])/gu, "\u00A0");
   function nextLine(){
     if(lines.length > 1){
       let n = li;
       while(n === li && lines.length > 1) n = Math.floor(Math.random() * lines.length);
       li = n;
     }
-    bubbleText.textContent = lines[li];
+    bubbleText.textContent = fmtLine(lines[li]);
     bubble.classList.remove("pop");
     void bubble.offsetWidth;
     bubble.classList.add("pop");
   }
-  bubbleText.textContent = lines[0];
+  bubbleText.textContent = fmtLine(lines[0]);
 
   /* ---------- 요약 카운터 ---------- */
   function renderStats(){
