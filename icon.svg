@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="피클">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FFF8EC"/>
+      <stop offset="1" stop-color="#F3E3CE"/>
+    </linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#7FD3A0"/>
+      <stop offset="1" stop-color="#3E9461"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g stroke="url(#gr)" stroke-width="52" stroke-linecap="round" fill="none">
+    <path d="M136 166 H376"/>
+    <path d="M172 190 V322"/>
+    <path d="M340 190 V322"/>
+    <path d="M136 346 H376"/>
+  </g>
+  <g fill="#23392C">
+    <circle cx="226" cy="252" r="19"/>
+    <circle cx="286" cy="252" r="19"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".95">
+    <circle cx="220" cy="246" r="7"/>
+    <circle cx="280" cy="246" r="7"/>
+  </g>
+  <path d="M240 292 Q 256 306 272 292" stroke="#23392C" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g fill="#F79AA6" opacity=".55">
+    <ellipse cx="182" cy="278" rx="20" ry="13"/>
+    <ellipse cx="330" cy="278" rx="20" ry="13"/>
+  </g>
+  <path d="M256 120 v-26" stroke="#4F9C67" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M256 96 q -32 -12 -38 -42 q 36 4 38 42z" fill="#7CC98F"/>
+  <path d="M256 96 q 30 -16 36 -44 q -38 4 -36 44z" fill="#5FB57A"/>
+</svg>
