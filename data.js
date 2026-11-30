@@ -4,7 +4,7 @@
    이 파일만 갱신하면 대시보드 전체가 바뀝니다. (index.html 은 건드리지 않음)
    아침 브리핑(07:53) 때 meta.updatedAt 과 items 의 상태·내용만 고쳐 주세요.
    사용법은 같은 폴더의 README.md 참고.
-   디자인: 픽셀 도트(8-bit) 게임방 UI — index.html / icon.svg 는 build/gen.py 로 생성.
+   디자인: 픽셀 도트(8-bit) 게임방 UI (2026-11-30 리디자인)
 
    ⚠ 공개 저장소(GitHub Pages)에 올라가는 파일입니다.
      차량번호·전화번호·이메일·집 주소·아이 학교/유치원 이름 등
