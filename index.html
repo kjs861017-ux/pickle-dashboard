@@ -1083,7 +1083,7 @@ a{color:inherit}
     const ww = D.weather || {};
     if(!ww.tmax) return;
     const rows = [
-      ["날씨", (m.place || "") + " " + (ww.condition||"")],
+      ["날씨", [m.place, ww.condition].filter(Boolean).join(" · ")],
       ["기온", "최고 " + ww.tmax + "℃ / 최저 " + ww.tmin + "℃"],
       ["일교차", (ww.diff!=null? ww.diff : (ww.tmax-ww.tmin)) + "℃"],
       ["강수확률", (ww.rain!=null? ww.rain : 0) + "%"],
