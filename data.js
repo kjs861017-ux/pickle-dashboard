@@ -104,6 +104,7 @@ window.DASHBOARD_DATA = {
       title: "미리캔버스 디자인허브 3D 클레이",
       sub: "20종 제작 완료 · 계정 가입·업로드 대기",
       chips: ["20종 완료"],
+      link: { label: "미리캔버스 열기", href: "https://www.miricanvas.com/" },
       rows: [
         ["제작", "3D 클레이 20종 완료"],
         ["남은 일", "판매 계정 가입 → 업로드"],
@@ -231,6 +232,7 @@ window.DASHBOARD_DATA = {
       title: "리뷰노트 체험단 8건",
       sub: "신규 응모 중단 · 기신청분 발표만 대기",
       chips: ["12/1 5건", "12/3 2건", "12/4 1건"],
+      link: { label: "내 체험단 확인하기", href: "https://www.reviewnote.co.kr/users/my_campaign" },
       rows: [
         ["신규 응모", "2026-11-24부터 중단"],
         ["발표 대기", "8건"],
@@ -247,6 +249,7 @@ window.DASHBOARD_DATA = {
       title: "구해줘아파트닷컴 메가커피 기프티콘",
       sub: "12/6까지 지급 예정",
       chips: ["12/6 지급"],
+      link: { label: "구해줘아파트닷컴 열기", href: "https://xn--2e0b556b8vcw3m8la92j.com/#/home" },
       rows: [
         ["리워드", "메가커피 기프티콘"],
         ["지급", "12/6까지"],
@@ -307,6 +310,7 @@ window.DASHBOARD_DATA = {
       title: "세금·연말정산",
       sub: "결정세액 0원 · 전액 환급 예상",
       chips: ["결정세액 0원"],
+      link: { label: "국세청 홈택스 열기", href: "https://www.hometax.go.kr/" },
       rows: [
         ["재계산", "육아휴직 반영"],
         ["결정세액", "0원 (전액 환급 예상)"],
