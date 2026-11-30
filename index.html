@@ -51,6 +51,10 @@
   --gold:#E0A72E;
   --red:#D1462F;
   --done:#5E7A8C;
+  --st-active:#2E9E63;--st-active-bg:#E1F4E8;
+  --st-wait:#B26C0A;--st-wait-bg:#FCEBCB;
+  --st-need:#C33A25;--st-need-bg:#FCE1DA;
+  --st-done:#546E7F;--st-done-bg:#E4EDF1;
   --ok:#2E9E63;
   --warn:#C07A12;
   --toolbar:rgba(251,243,224,.92);
@@ -184,6 +188,10 @@
   --gold:#F5C24E;
   --red:#F2705A;
   --done:#8FA8B8;
+  --st-active:#6FE39A;--st-active-bg:#14311F;
+  --st-wait:#F5C064;--st-wait-bg:#33260F;
+  --st-need:#FF8F78;--st-need-bg:#3A1A15;
+  --st-done:#A7BECD;--st-done-bg:#202932;
   --ok:#5FD08B;
   --warn:#F0B44B;
   --toolbar:rgba(18,19,26,.92);
@@ -300,6 +308,10 @@
     --green:#5FD08B;--green-d:#3EAE6E;--green-l:#1D3A2B;
     --peach:#FF9C6E;--sky:#6CC0EE;--grape:#A88BF0;--gold:#F5C24E;
     --red:#F2705A;--done:#8FA8B8;--ok:#5FD08B;--warn:#F0B44B;
+    --st-active:#6FE39A;--st-active-bg:#14311F;
+    --st-wait:#F5C064;--st-wait-bg:#33260F;
+    --st-need:#FF8F78;--st-need-bg:#3A1A15;
+    --st-done:#A7BECD;--st-done-bg:#202932;
     --toolbar:rgba(18,19,26,.92);
     --wall-l:#2C2F3E;--wall-r:#232633;--wall-corner:#161923;--cap-l:#353A4D;--cap-r:#2A2E3E;
     --brick:#31344A;--brick-r:#282B3C;--seam:#1B1E2A;--skirt-l:#343850;--skirt-r:#2A2E40;
@@ -627,6 +639,10 @@ a{color:inherit}
   font-family:var(--font-px);font-size:8.5px;letter-spacing:-.01em;padding:3px 6px;white-space:nowrap;
   border:2px solid currentColor;
 }
+.badge[data-st="active"]{color:var(--st-active);background:var(--st-active-bg)}
+.badge[data-st="wait"]{color:var(--st-wait);background:var(--st-wait-bg)}
+.badge[data-st="need"]{color:var(--st-need);background:var(--st-need-bg)}
+.badge[data-st="done"]{color:var(--st-done);background:var(--st-done-bg)}
 .badge.need{animation:needPulse 1.8s steps(2,end) infinite}
 @keyframes needPulse{0%,100%{opacity:1}50%{opacity:.55}}
 .card-title{font-family:var(--font-px);font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45;color:var(--ink)}
@@ -2193,7 +2209,7 @@ a{color:inherit}
       'style="--accent:' + esc(c.color || "#3FA96B") + '" aria-label="' + esc(it.title) + ' 자세히 보기">' +
       '<div class="card-top">' +
         '<span class="card-ico" aria-hidden="true">' + esc(c.icon || "•") + '</span>' +
-        '<span class="badge ' + esc(it.status) + '" style="color:' + esc(st.color) + ';background:' + esc(st.bg) + '">' + esc(st.label) + '</span>' +
+        '<span class="badge ' + esc(it.status) + '" data-st="' + esc(it.status) + '">' + esc(st.label) + '</span>' +
       '</div>' +
       '<h3 class="card-title">' + esc(it.title) + '</h3>' +
       '<p class="card-sub">' + esc(it.sub || "") + '</p>' +
@@ -2279,7 +2295,7 @@ a{color:inherit}
     const bl = (it.bullets||[]).map(b => '<li>' + esc(b) + '</li>').join("");
     $("#sheetBody").innerHTML =
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' +
-        '<span class="badge" style="color:' + esc(st.color) + ';background:' + esc(st.bg) + '">' + esc(st.label) + '</span>' +
+        '<span class="badge" data-st="' + esc(it.status) + '">' + esc(st.label) + '</span>' +
         '<span class="chip" style="background:' + esc((c.color||"#3FA96B")) + '22;color:' + esc(c.color||"#3FA96B") + ';border-color:' + esc(c.color||"#3FA96B") + '">' +
           esc(c.icon||"") + ' ' + esc(c.label||"") + '</span>' +
         (it.chips||[]).map(x => '<span class="chip">' + esc(x) + '</span>').join("") +
