@@ -412,12 +412,16 @@ a{color:inherit}
 .brand h1{font-family:var(--font-px);font-size:18px;font-weight:700;letter-spacing:-.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{font-family:var(--font-px);font-size:9.5px;color:var(--ink-3);margin-top:4px;letter-spacing:.08em;text-transform:uppercase}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .iconbtn{
-  margin-left:auto;flex:0 0 auto;width:42px;height:42px;
+  flex:0 0 auto;width:42px;height:42px;
   display:grid;place-items:center;font-size:18px;line-height:1;
   background:var(--card);border:2px solid var(--edge);box-shadow:3px 3px 0 0 var(--shadow);
+  cursor:pointer;
 }
 .iconbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 var(--shadow)}
+@keyframes spinOnce{to{transform:rotate(360deg)}}
+.iconbtn.spinning{animation:spinOnce .55s linear infinite}
 
 /* ============================== hero ============================== */
 .hero{
@@ -900,7 +904,10 @@ a{color:inherit}
         <p id="appSubtitle">PIXEL ROOM · 오늘 챙길 것만</p>
       </div>
     </div>
-    <button class="iconbtn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기" title="테마 바꾸기">🌙</button>
+    <div class="top-actions">
+      <button class="iconbtn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">↻</button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기" title="테마 바꾸기">🌙</button>
+    </div>
   </header>
 
   <!-- ░░ hero ░░ -->
@@ -2087,7 +2094,7 @@ a{color:inherit}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
   "use strict";
@@ -2431,6 +2438,18 @@ a{color:inherit}
     if(el) activateRoom(el.dataset.room);
   });
   $("#wxCard").addEventListener("click", openWeather);
+
+  /* ---------- 새로고침 ---------- */
+  const refreshBtn = $("#refreshBtn");
+  if(refreshBtn){
+    refreshBtn.addEventListener("click", () => {
+      refreshBtn.classList.add("spinning");
+      toast("새로고침 중...");
+      setTimeout(() => {
+        location.replace(location.pathname + "?r=" + Date.now() + location.hash);
+      }, 150);
+    });
+  }
 
   /* ---------- 테마 ---------- */
   const themeBtn = $("#themeBtn");
