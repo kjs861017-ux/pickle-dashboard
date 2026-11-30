@@ -8,10 +8,10 @@
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 화면·스타일·동작 전체 (아이소메트릭 방 SVG 포함) |
+| `index.html` | 화면·스타일·동작 전체 (픽셀 도트 아이소메트릭 방 SVG 포함) |
 | `data.js` | **데이터 전용.** 이 파일만 고치면 화면이 바뀝니다 |
 | `manifest.json` | 웹앱(PWA) 설정 |
-| `icon.svg`, `apple-touch-icon.png` | 앱 아이콘 |
+| `icon.svg`, `apple-touch-icon.png` | 앱 아이콘 (픽셀 도트 'ㅍ') |
 | `robots.txt` | 검색엔진 수집 차단 (`noindex` 도 함께 설정) |
 
 ## 매일 갱신하는 방법
@@ -20,6 +20,8 @@
 2. 바뀐 항목의 `status` / `sub` / `rows` / `bullets` 를 고칩니다.
    - `status`: `active`(진행 중) · `wait`(대기 중) · `need`(도움 필요) · `done`(완료)
 3. 새 항목이 필요하면 `items` 배열에 같은 모양으로 하나 추가합니다.
+   `progress`(오늘 응모 게이지)를 넣으면 요약 카드 아래에 픽셀 게이지가 표시됩니다.
+   `progress: { label, done, total, mineIndex, note }` — `mineIndex` 는 '직접 완료' 칸.
 
 ```js
 {

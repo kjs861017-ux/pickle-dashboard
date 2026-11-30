@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>피클 대시보드</title>
 <meta name="description" content="오늘 챙길 것만 모은 개인 대시보드">
-<meta name="theme-color" content="#FBF6EE">
+<meta name="theme-color" content="#FBF3E0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,68 +16,316 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
+/* ============================== fonts ============================== */
+@font-face{
+  font-family:"Galmuri";
+  src:url("https://cdn.jsdelivr.net/gh/quiple/galmuri/dist/Galmuri11.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Galmuri";
+  src:url("https://cdn.jsdelivr.net/gh/quiple/galmuri/dist/Galmuri11-Bold.woff2") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap;
+}
+
 /* ============================== tokens ============================== */
 :root{
-  --bg:#FBF6EE;
-  --bg-soft:#F4EBDD;
-  --card:#FFFFFF;
-  --card-2:#FFFDF9;
-  --ink:#2C2A26;
-  --ink-2:#6C6559;
-  --ink-3:#9C9488;
-  --line:#EDE2D2;
-  --line-2:#E3D5C0;
-  --grass:#46A96B;
-  --grass-d:#3B9160;
-  --grass-l:#E7F5EC;
-  --peach:#FF8F6B;
-  --sky:#5EA8D8;
-  --toolbar:rgba(251,246,238,.86);
-  --shadow-s:0 2px 6px rgba(96,74,48,.06);
-  --shadow-m:0 10px 26px rgba(96,74,48,.09);
-  --shadow-l:0 22px 60px rgba(60,42,22,.20);
-  --radius:18px;
-  --danger:#D1462F;
-  --warn:#C07A12;
-  --ok:#2E9E63;
+  --bg:#FBF3E0;
+  --bg-2:#F4E7CC;
+  --card:#FFFCF3;
+  --card-2:#FFF6E2;
+  --ink:#2A241C;
+  --ink-2:#61533E;
+  --ink-3:#94836B;
+  --edge:#3B2F21;
+  --edge-soft:#D9C6A6;
+  --shadow:#CBB794;
+  --bev-l:#FFFFFF;
+  --bev-d:#F0E1C6;
+  --green:#3FA96B;
+  --green-d:#2A7A4C;
+  --green-l:#DFF3E5;
+  --peach:#EF8455;
+  --sky:#4E9FD1;
+  --grape:#8A6BD0;
+  --gold:#E0A72E;
+  --red:#D1462F;
   --done:#5E7A8C;
+  --ok:#2E9E63;
+  --warn:#C07A12;
+  --toolbar:rgba(251,243,224,.92);
+  --font-px:"Galmuri","DungGeunMo",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* room — light */
+  --wall-l:#F7E8CD;
+  --wall-r:#EEDAB8;
+  --wall-corner:#DCC49E;
+  --cap-l:#E4CDA6;
+  --cap-r:#D6BC93;
+  --brick:#F1DFC1;
+  --brick-r:#E7D0AC;
+  --seam:#D8BF98;
+  --skirt-l:#E9D3AE;
+  --skirt-r:#DFC69F;
+  --fl-a:#E8D2AC;
+  --fl-b:#DFC59C;
+  --fl-seam:#CFAF83;
+  --fl-shade:rgba(122,86,44,.16);
+  --plinth-l:#C9A87B;
+  --plinth-r:#BC9A6F;
+  --win-outer:#8A6440;
+  --win-frame:#B98B5C;
+  --win-glass:#A9E7F6;
+  --win-sun:#FFD466;
+  --win-cloud:#FFFFFF;
+  --win-moon:#F6E7A6;
+  --win-star:#FFFFFF;
+  --win-glint:#FFFFFF;
+  --win-sill:#C89B6A;
+  --win-sill-top:#E0B98C;
+  --cal-body:#FFFDF6;
+  --cal-head:#EF8455;
+  --cal-ring:#8A6440;
+  --cal-day:#E4D3B4;
+  --cal-today:#3FA96B;
+  --cal-line:#E7D8BC;
+  --cal-shadow:#DCC59F;
+  --clock-rim:#8A6440;
+  --clock-face:#FFFDF6;
+  --clock-tick:#C9B191;
+  --clock-hand:#5C4A34;
+  --clock-pin:#B99A72;
+  --wire:#C7AC83;
+  --bulb:#FFE59B;
+  --bulb-glow:rgba(255,220,140,.22);
+  --rug-a:#F5BFC7;
+  --rug-b:#FBDDE2;
+  --rug-dot:#F0A7B3;
+  --pot:#E49A73;
+  --pot-l:#F2B18D;
+  --pot-rim:#C97F5B;
+  --leaf:#59B36B;
+  --leaf-d:#3E8F55;
+  --leaf-l:#8CD79A;
+  --stem:#3E8F55;
+  --bx-t:#EDBF8C;
+  --bx-l:#D9A46B;
+  --bx-r:#C48C54;
+  --bx-t2:#E7B47C;
+  --bx-l2:#D19A61;
+  --bx-r2:#B9834B;
+  --bx-tape:#F7E6C8;
+  --bx-label:#FFF6E2;
+  --bx-hl:#F6D5AA;
+  --bx-out:#8A5F35;
+  --desk-top:#E3AC72;
+  --desk-hl:#F2C594;
+  --desk-out:#7A4F28;
+  --desk-front:#C48C54;
+  --desk-front-d:#A97442;
+  --leg-l:#B5804A;
+  --leg-r:#946634;
+  --mon-bezel:#3B4753;
+  --mon-bezel-d:#2A333C;
+  --mon-screen:#26313B;
+  --mon-ui-1:#7CE38B;
+  --mon-ui-2:#8FA9BF;
+  --mon-ui-3:#4C6274;
+  --mon-stand:#59666F;
+  --kbd:#D6D9D2;
+  --kbd-key:#F3F4EF;
+  --mug:#FFF9EC;
+  --mug-top:#F0DFC4;
+  --mug-d:#DCC9AA;
+  --paper:#FFFDF6;
+  --paper-line:#D9CBB2;
+  --lamp-pool:rgba(255,206,120,.34);
+  --lamp-cone:rgba(255,206,120,.15);
+  --lamp-foot:#8A6A45;
+  --lamp-pole:#A98457;
+  --lamp-shade:#FFCF7C;
+  --lamp-shade-l:#FFE7B4;
+  --lamp-shade-d:#E0A74E;
+  --ch-face:#FFF8E6;
+  --ch-body:#5BB86F;
+  --ch-light:#8AD79B;
+  --ch-dark:#3E8F55;
+  --ch-eye:#1D2B22;
+  --ch-glint:#FFFFFF;
+  --ch-cheek:#F79AA6;
+  --ch-mouth:#1D2B22;
+  --ch-sprout:#7CC98F;
+  --ch-sprout-d:#4F9C67;
+  --ch-shadow:rgba(120,85,50,.18);
+  --shadow-soft:rgba(120,85,50,.16);
+  --dust-a:rgba(255,228,166,.85);
+  --dust-b:rgba(160,214,180,.75);
 }
+:root[data-theme="dark"],@media (prefers-color-scheme: dark){}
 :root[data-theme="dark"]{
-  --bg:#141519;
-  --bg-soft:#1C1E24;
-  --card:#1F2127;
-  --card-2:#23262D;
-  --ink:#F3EFE8;
-  --ink-2:#B3ADA2;
-  --ink-3:#7E7972;
-  --line:#2C2F37;
-  --line-2:#3A3E48;
-  --grass:#5FC287;
-  --grass-d:#4CAF74;
-  --grass-l:#1F3329;
-  --toolbar:rgba(20,21,25,.86);
-  --shadow-s:0 2px 6px rgba(0,0,0,.3);
-  --shadow-m:0 10px 26px rgba(0,0,0,.35);
-  --shadow-l:0 22px 60px rgba(0,0,0,.55);
+  --bg:#12131A;
+  --bg-2:#191B24;
+  --card:#1E202B;
+  --card-2:#252838;
+  --ink:#F4EEE2;
+  --ink-2:#BAB1A0;
+  --ink-3:#847C6C;
+  --edge:#070810;
+  --edge-soft:#333747;
+  --shadow:#05060B;
+  --bev-l:#333849;
+  --bev-d:#12141C;
+  --green:#5FD08B;
+  --green-d:#3EAE6E;
+  --green-l:#1D3A2B;
+  --peach:#FF9C6E;
+  --sky:#6CC0EE;
+  --grape:#A88BF0;
+  --gold:#F5C24E;
+  --red:#F2705A;
+  --done:#8FA8B8;
+  --ok:#5FD08B;
+  --warn:#F0B44B;
+  --toolbar:rgba(18,19,26,.92);
+
+  --wall-l:#2C2F3E;
+  --wall-r:#232633;
+  --wall-corner:#161923;
+  --cap-l:#353A4D;
+  --cap-r:#2A2E3E;
+  --brick:#31344A;
+  --brick-r:#282B3C;
+  --seam:#1B1E2A;
+  --skirt-l:#343850;
+  --skirt-r:#2A2E40;
+  --fl-a:#2B2F3F;
+  --fl-b:#252938;
+  --fl-seam:#1C2030;
+  --fl-shade:rgba(0,0,0,.42);
+  --plinth-l:#1A1D29;
+  --plinth-r:#141722;
+  --win-outer:#0D0F16;
+  --win-frame:#3B3F55;
+  --win-glass:#1B2C44;
+  --win-sun:#F5C24E;
+  --win-cloud:#5A6E8C;
+  --win-moon:#F6E7A6;
+  --win-star:#F6E7A6;
+  --win-glint:#F6E7A6;
+  --win-sill:#4A4E66;
+  --win-sill-top:#606682;
+  --cal-body:#2A2E3E;
+  --cal-head:#C25B3C;
+  --cal-ring:#0D0F16;
+  --cal-day:#3B4056;
+  --cal-today:#5FD08B;
+  --cal-line:#333750;
+  --cal-shadow:#141620;
+  --clock-rim:#0D0F16;
+  --clock-face:#2A2E3E;
+  --clock-tick:#4A4F66;
+  --clock-hand:#CBD3E6;
+  --clock-pin:#5A6078;
+  --wire:#3A3E52;
+  --bulb:#FFD98A;
+  --bulb-glow:rgba(255,214,132,.18);
+  --rug-a:#3E2A44;
+  --rug-b:#503655;
+  --rug-dot:#6A4A6E;
+  --pot:#6E4A3A;
+  --pot-l:#835A46;
+  --pot-rim:#5A3A2C;
+  --leaf:#3E9E63;
+  --leaf-d:#2C7A49;
+  --leaf-l:#62C57E;
+  --stem:#2C7A49;
+  --bx-t:#8A6440;
+  --bx-l:#6B4C30;
+  --bx-r:#573D26;
+  --bx-t2:#7E5A39;
+  --bx-l2:#63442A;
+  --bx-r2:#4F3520;
+  --bx-tape:#C9B08A;
+  --bx-label:#F2E3C8;
+  --bx-hl:#A97A52;
+  --bx-out:#0A0C12;
+  --desk-top:#8A6240;
+  --desk-hl:#A9764C;
+  --desk-out:#0A0C12;
+  --desk-front:#6B4A2E;
+  --desk-front-d:#523822;
+  --leg-l:#5E4128;
+  --leg-r:#472F1C;
+  --mon-bezel:#121821;
+  --mon-bezel-d:#0A0E14;
+  --mon-screen:#0E1620;
+  --mon-ui-1:#6BF08A;
+  --mon-ui-2:#4E7C99;
+  --mon-ui-3:#1E3547;
+  --mon-stand:#2C333D;
+  --kbd:#3A4152;
+  --kbd-key:#596277;
+  --mug:#D8D2C4;
+  --mug-top:#B5AE9E;
+  --mug-d:#9C9484;
+  --paper:#D8D2C4;
+  --paper-line:#A9A292;
+  --lamp-pool:rgba(255,206,120,.24);
+  --lamp-cone:rgba(255,206,120,.12);
+  --lamp-foot:#3A2D1E;
+  --lamp-pole:#57432C;
+  --lamp-shade:#FFC96B;
+  --lamp-shade-l:#FFE1A3;
+  --lamp-shade-d:#C99436;
+  --ch-body:#5FD08B;
+  --ch-light:#8CEBA6;
+  --ch-dark:#33905C;
+  --ch-eye:#0B1410;
+  --ch-glint:#FFFFFF;
+  --ch-cheek:#FF9CA7;
+  --ch-mouth:#0B1410;
+  --ch-sprout:#6FE39A;
+  --ch-sprout-d:#37A96A;
+  --ch-shadow:rgba(0,0,0,.40);
+  --shadow-soft:rgba(0,0,0,.42);
+  --dust-a:rgba(255,226,160,.9);
+  --dust-b:rgba(120,220,160,.8);
 }
 @media (prefers-color-scheme: dark){
   :root[data-theme="auto"]{
-    --bg:#141519;
-    --bg-soft:#1C1E24;
-    --card:#1F2127;
-    --card-2:#23262D;
-    --ink:#F3EFE8;
-    --ink-2:#B3ADA2;
-    --ink-3:#7E7972;
-    --line:#2C2F37;
-    --line-2:#3A3E48;
-    --grass:#5FC287;
-    --grass-d:#4CAF74;
-    --grass-l:#1F3329;
-    --toolbar:rgba(20,21,25,.86);
-    --shadow-s:0 2px 6px rgba(0,0,0,.3);
-    --shadow-m:0 10px 26px rgba(0,0,0,.35);
-    --shadow-l:0 22px 60px rgba(0,0,0,.55);
+    --bg:#12131A;--bg-2:#191B24;--card:#1E202B;--card-2:#252838;
+    --ink:#F4EEE2;--ink-2:#BAB1A0;--ink-3:#847C6C;
+    --edge:#070810;--edge-soft:#333747;--shadow:#05060B;
+    --bev-l:#333849;--bev-d:#12141C;
+    --green:#5FD08B;--green-d:#3EAE6E;--green-l:#1D3A2B;
+    --peach:#FF9C6E;--sky:#6CC0EE;--grape:#A88BF0;--gold:#F5C24E;
+    --red:#F2705A;--done:#8FA8B8;--ok:#5FD08B;--warn:#F0B44B;
+    --toolbar:rgba(18,19,26,.92);
+    --wall-l:#2C2F3E;--wall-r:#232633;--wall-corner:#161923;--cap-l:#353A4D;--cap-r:#2A2E3E;
+    --brick:#31344A;--brick-r:#282B3C;--seam:#1B1E2A;--skirt-l:#343850;--skirt-r:#2A2E40;
+    --fl-a:#2B2F3F;--fl-b:#252938;--fl-seam:#1C2030;--fl-shade:rgba(0,0,0,.42);--plinth-l:#1A1D29;--plinth-r:#141722;
+    --win-outer:#0D0F16;--win-frame:#3B3F55;--win-glass:#1B2C44;--win-sun:#F5C24E;--win-cloud:#5A6E8C;
+    --win-moon:#F6E7A6;--win-star:#F6E7A6;--win-glint:#F6E7A6;--win-sill:#4A4E66;--win-sill-top:#606682;
+    --cal-body:#2A2E3E;--cal-head:#C25B3C;--cal-ring:#0D0F16;--cal-day:#3B4056;--cal-today:#5FD08B;
+    --cal-line:#333750;--cal-shadow:#141620;
+    --clock-rim:#0D0F16;--clock-face:#2A2E3E;--clock-tick:#4A4F66;--clock-hand:#CBD3E6;--clock-pin:#5A6078;
+    --wire:#3A3E52;--bulb:#FFD98A;--bulb-glow:rgba(255,214,132,.18);
+    --rug-a:#3E2A44;--rug-b:#503655;--rug-dot:#6A4A6E;
+    --pot:#6E4A3A;--pot-l:#835A46;--pot-rim:#5A3A2C;
+    --leaf:#3E9E63;--leaf-d:#2C7A49;--leaf-l:#62C57E;--stem:#2C7A49;
+    --bx-t:#8A6440;--bx-l:#6B4C30;--bx-r:#573D26;--bx-t2:#7E5A39;--bx-l2:#63442A;--bx-r2:#4F3520;
+    --bx-tape:#C9B08A;--bx-label:#F2E3C8;--bx-hl:#A97A52;--bx-out:#0A0C12;
+    --desk-top:#8A6240;--desk-hl:#A9764C;--desk-out:#0A0C12;--desk-front:#6B4A2E;--desk-front-d:#523822;--leg-l:#5E4128;--leg-r:#472F1C;
+    --mon-bezel:#121821;--mon-bezel-d:#0A0E14;--mon-screen:#0E1620;
+    --mon-ui-1:#6BF08A;--mon-ui-2:#4E7C99;--mon-ui-3:#1E3547;--mon-stand:#2C333D;
+    --kbd:#3A4152;--kbd-key:#596277;--mug:#D8D2C4;--mug-top:#B5AE9E;--mug-d:#9C9484;
+    --paper:#D8D2C4;--paper-line:#A9A292;
+    --lamp-pool:rgba(255,206,120,.24);--lamp-cone:rgba(255,206,120,.12);--lamp-foot:#3A2D1E;--lamp-pole:#57432C;
+    --lamp-shade:#FFC96B;--lamp-shade-l:#FFE1A3;--lamp-shade-d:#C99436;
+    --ch-face:#FFF8E6;--ch-body:#5FD08B;--ch-light:#8CEBA6;--ch-dark:#33905C;--ch-eye:#0B1410;--ch-glint:#FFFFFF;
+    --ch-cheek:#FF9CA7;--ch-mouth:#0B1410;--ch-sprout:#6FE39A;--ch-sprout-d:#37A96A;
+    --ch-shadow:rgba(0,0,0,.40);--shadow-soft:rgba(0,0,0,.42);
+    --dust-a:rgba(255,226,160,.9);--dust-b:rgba(120,220,160,.8);
   }
 }
 
@@ -89,25 +337,28 @@ body{
   background:var(--bg);
   color:var(--ink);
   font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
-  font-size:15px;
-  line-height:1.5;
+  font-size:15px;line-height:1.5;
   -webkit-font-smoothing:antialiased;
   -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(60% 40% at 85% -5%, rgba(255,184,140,.20), transparent 70%),
-    radial-gradient(50% 35% at 5% 8%, rgba(120,200,160,.16), transparent 70%);
+  background-image:
+    linear-gradient(var(--bg-2) 2px,transparent 2px),
+    linear-gradient(90deg,var(--bg-2) 2px,transparent 2px);
+  background-size:24px 24px;
+  opacity:.55;
+  mask-image:radial-gradient(120% 80% at 50% 0%,#000 30%,transparent 88%);
+  -webkit-mask-image:radial-gradient(120% 80% at 50% 0%,#000 30%,transparent 88%);
 }
-h1,h2,h3,p,ul{margin:0}
+h1,h2,h3,p,ul,dl{margin:0}
 ul{padding:0;list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2.5px solid var(--grass);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 #room [data-room],#room [data-room] *{outline:none}
-#room [data-room]:focus-visible{filter:drop-shadow(0 0 4px rgba(46,158,99,.9)) drop-shadow(0 0 9px rgba(70,169,107,.55))}
+#room [data-room]:focus-visible{filter:drop-shadow(0 0 3px var(--green)) drop-shadow(0 0 8px var(--green))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .page{
@@ -120,375 +371,491 @@ a{color:inherit}
     calc(16px + env(safe-area-inset-left,0px));
 }
 
+/* 픽셀 패널 공통 */
+.px{
+  background:var(--card);
+  border:3px solid var(--edge);
+  border-radius:0;
+  box-shadow:
+    inset -3px -3px 0 0 var(--bev-d),
+    inset 3px 3px 0 0 var(--bev-l),
+    5px 5px 0 0 var(--shadow);
+}
+.px-s{
+  background:var(--card);
+  border:2px solid var(--edge);
+  border-radius:0;
+  box-shadow:3px 3px 0 0 var(--shadow);
+}
+
 /* ============================== topbar ============================== */
-.topbar{display:flex;align-items:center;gap:12px;margin:2px 2px 14px}
+.topbar{display:flex;align-items:center;gap:12px;margin:2px 2px 16px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .brand-mark{
-  flex:0 0 auto;width:40px;height:40px;border-radius:13px;
-  display:grid;place-items:center;
-  background:linear-gradient(160deg,#7FD3A0,#46A96B);
-  color:#fff;font-size:23px;font-weight:800;line-height:1;
-  box-shadow:0 6px 14px rgba(70,169,107,.32);
-  padding-bottom:2px;
+  flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;
+  background:var(--card);border:2px solid var(--edge);
+  box-shadow:3px 3px 0 0 var(--shadow);
 }
-.brand h1{font-size:17.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand p{font-size:12px;color:var(--ink-3);margin-top:1px;letter-spacing:-.01em}
+.brand-mark svg{display:block;width:32px;height:32px}
+.brand h1{font-family:var(--font-px);font-size:18px;font-weight:700;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{font-family:var(--font-px);font-size:9.5px;color:var(--ink-3);margin-top:4px;letter-spacing:.08em;text-transform:uppercase}
 .iconbtn{
-  margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:12px;
-  display:grid;place-items:center;font-size:16px;
-  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s);
+  margin-left:auto;flex:0 0 auto;width:42px;height:42px;
+  display:grid;place-items:center;font-size:18px;line-height:1;
+  background:var(--card);border:2px solid var(--edge);box-shadow:3px 3px 0 0 var(--shadow);
 }
+.iconbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 var(--shadow)}
 
 /* ============================== hero ============================== */
 .hero{
-  position:relative;
-  background:
-    linear-gradient(170deg, #FFF8EC 0%, #FDF1E2 46%, #F6E7D6 100%);
-  border:1px solid rgba(255,255,255,.7);
-  border-radius:26px;
-  box-shadow:var(--shadow-m);
-  overflow:hidden;
+  position:relative;overflow:hidden;
+  background:var(--bg-2);
+  box-shadow:inset -4px -4px 0 0 var(--bev-d),inset 4px 4px 0 0 var(--bev-l),6px 6px 0 0 var(--shadow);
 }
-@media (prefers-color-scheme: dark){
-  :root[data-theme="auto"] .hero{
-    background:linear-gradient(170deg,#2A241E 0%,#221E1A 55%,#1B1917 100%);
-    border-color:rgba(255,255,255,.06);
-  }
+.hud{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:8px 10px;border-bottom:3px solid var(--edge);
+  background:var(--card-2);
 }
-:root[data-theme="dark"] .hero{
-  background:linear-gradient(170deg,#2A241E 0%,#221E1A 55%,#1B1917 100%);
-  border-color:rgba(255,255,255,.06);
+.hud-chip{
+  font-family:var(--font-px);font-size:9.5px;letter-spacing:.06em;
+  color:var(--ink-2);background:var(--bg-2);border:2px solid var(--edge-soft);
+  padding:3px 7px;white-space:nowrap;
 }
-.hero::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.55), transparent 60%);
-  mix-blend-mode:soft-light;
-}
-.hero-grid{position:relative;z-index:1;display:grid;gap:0;padding:8px 8px 16px}
-@media (min-width:820px){
-  .hero-grid{grid-template-columns:1.12fr .88fr;align-items:center;padding:14px 22px 20px 14px;gap:10px}
+.hud-chip.live{color:var(--green-d);border-color:var(--green);background:var(--green-l)}
+.hud-dot{width:6px;height:6px;background:var(--green);display:inline-block;margin-right:4px;
+  animation:blink 1.6s steps(2,end) infinite;vertical-align:1px}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.hud-spacer{margin-left:auto}
+.hero-grid{position:relative;z-index:1;display:grid;gap:0;padding:6px 8px 12px}
+@media (min-width:860px){
+  .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;padding:12px 20px 18px 12px;gap:12px}
 }
 .roomwrap{position:relative;padding:2px 4px 0}
-@media (max-width:819px){.roomwrap{width:100%;max-width:500px;margin:0 auto}}
-.room{display:block;width:100%;height:auto;overflow:visible}
-.room [data-room]{cursor:pointer}
-.room [data-room]:hover{filter:drop-shadow(0 8px 12px rgba(60,40,20,.22)) brightness(1.035)}
-.room [data-room]:active{filter:brightness(.97)}
+@media (max-width:859px){.roomwrap{width:100%;max-width:520px;margin:0 auto}}
+.room{display:block;width:100%;height:auto;overflow:visible;shape-rendering:crispEdges}
+.room [data-room]{cursor:pointer;transition:filter .15s steps(3,end)}
+.room [data-room]:hover{filter:brightness(1.06) drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.room [data-room]:active{filter:brightness(.94)}
 .roomhint{
   display:flex;justify-content:center;gap:6px;flex-wrap:wrap;
-  margin:-2px 0 4px;font-size:11.5px;color:#A08A70;letter-spacing:-.01em;
+  margin:2px 0 4px;font-family:var(--font-px);font-size:9.5px;color:var(--ink-3);
 }
 .roomhint span{
-  background:rgba(255,255,255,.72);border:1px solid rgba(200,175,140,.35);
-  padding:3px 9px;border-radius:99px;white-space:nowrap;
+  background:var(--card);border:2px solid var(--edge-soft);
+  padding:3px 8px;white-space:nowrap;
 }
 
-.heropanel{display:grid;gap:10px;padding:0 8px 4px}
-@media (min-width:820px){.heropanel{padding:0}}
+.heropanel{display:grid;gap:10px;padding:0 6px 4px}
+@media (min-width:860px){.heropanel{padding:0}}
 
 /* speech bubble */
 .bubble{
-  position:relative;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px 16px 16px 5px;
+  position:relative;background:var(--card);
+  border:3px solid var(--edge);
+  box-shadow:inset -3px -3px 0 0 var(--bev-d),4px 4px 0 0 var(--shadow);
   padding:11px 13px 12px;
-  box-shadow:var(--shadow-s);
-  transform-origin:12% 100%;
+  transform-origin:14% 100%;
 }
 .bubble::before{
-  content:"";position:absolute;left:16px;bottom:-8px;
-  width:14px;height:14px;background:var(--card);
-  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  transform:rotate(45deg);border-radius:0 0 3px 0;
+  content:"";position:absolute;left:22px;bottom:-11px;width:14px;height:11px;
+  background:var(--card);
+  border-left:3px solid var(--edge);border-bottom:3px solid var(--edge);
+  clip-path:polygon(0 0,100% 0,0 100%);
 }
-.bubble.pop{animation:pop .42s cubic-bezier(.2,1.5,.4,1)}
-@keyframes pop{0%{transform:scale(.93) translateY(3px)}60%{transform:scale(1.025)}100%{transform:scale(1)}}
+.bubble.pop{animation:pop .34s steps(4,end)}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 .bubble-who{
   display:inline-flex;align-items:center;gap:5px;
-  font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--grass-d);
-  background:var(--grass-l);border-radius:99px;padding:2px 8px;margin-bottom:5px;
+  font-family:var(--font-px);font-size:9.5px;letter-spacing:.04em;color:var(--green-d);
+  background:var(--green-l);border:2px solid var(--green);padding:1px 6px;margin-bottom:7px;
 }
-.bubble p{font-size:13.5px;line-height:1.45;letter-spacing:-.02em;color:var(--ink);font-weight:600}
+.bubble p{font-size:13.5px;line-height:1.5;letter-spacing:-.02em;color:var(--ink);font-weight:600}
 .bubble p,.card-title,.card-sub,.brief-main,.brief li,.sheet-sub,.bullets li,.row dd,.empty p,.sheet-head h2{word-break:keep-all;overflow-wrap:break-word}
 
 /* weather */
 .wx{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:10px 12px;box-shadow:var(--shadow-s);
-  transition:transform .16s ease, box-shadow .16s ease;
-  cursor:pointer;
+  background:var(--card);border:2px solid var(--edge);
+  box-shadow:3px 3px 0 0 var(--shadow);
+  padding:9px 11px;cursor:pointer;
 }
-.wx:hover{transform:translateY(-1px);box-shadow:var(--shadow-m)}
-.wx-icon{font-size:26px;line-height:1}
-.wx-temp{font-size:19px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:baseline;gap:4px}
-.wx-temp small{font-size:12.5px;font-weight:700;color:var(--ink-3)}
-.wx-cond{font-size:11.5px;color:var(--ink-2);margin-top:1px}
+.wx:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 var(--shadow)}
+.wx-icon{font-size:24px;line-height:1}
+.wx-temp{font-family:var(--font-px);font-size:17px;font-weight:700;display:flex;align-items:baseline;gap:4px}
+.wx-temp small{font-size:11px;font-weight:400;color:var(--ink-3)}
+.wx-cond{font-size:11px;color:var(--ink-2);margin-top:2px}
 .wx-chips{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
 .wx-chips span{
-  font-size:10.5px;font-weight:700;color:var(--ink-2);
-  background:var(--bg-soft);border-radius:99px;padding:3px 8px;white-space:nowrap;
+  font-family:var(--font-px);font-size:8.5px;color:var(--ink-2);
+  background:var(--bg-2);border:2px solid var(--edge-soft);padding:2px 5px;white-space:nowrap;
 }
-.wx-chips .pm10{color:#9A6A12;background:#FDF0D8}
-.wx-chips .pm25{color:#2E7D4F;background:#E4F5EB}
+.wx-chips .pm10{color:#8A5C0E;background:#FBEAC7;border-color:#EFD9A6}
+.wx-chips .pm25{color:#226E45;background:#DDF3E4;border-color:#B6E2C7}
+:root[data-theme="dark"] .wx-chips .pm10{color:#F0C070;background:#3A2E17;border-color:#5C4823}
+:root[data-theme="dark"] .wx-chips .pm25{color:#8CEBA6;background:#16362A;border-color:#2A5C44}
 
 /* briefing */
 .brief{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:11px 13px 12px;box-shadow:var(--shadow-s);
+  background:var(--card);border:2px solid var(--edge);
+  box-shadow:3px 3px 0 0 var(--shadow);
+  padding:10px 12px 12px;
 }
 .brief-label{
   display:flex;align-items:center;gap:6px;
-  font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--peach);
+  font-family:var(--font-px);font-size:9px;letter-spacing:.12em;color:var(--peach);
   text-transform:uppercase;margin-bottom:6px;
 }
-.brief-label::before{content:"";width:14px;height:2.5px;border-radius:2px;background:var(--peach)}
-.brief-main{font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:var(--ink)}
-.brief ul{margin-top:7px;display:grid;gap:5px}
-.brief li{
-  position:relative;padding-left:13px;font-size:11.8px;line-height:1.45;color:var(--ink-2);
-}
-.brief li::before{
-  content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;
-  background:var(--line-2);
-}
+.brief-label::before{content:"";width:6px;height:6px;background:var(--peach)}
+.brief-main{font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:var(--ink)}
+.brief ul{margin-top:7px;display:grid;gap:4px}
+.brief li{position:relative;padding-left:12px;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+.brief li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;background:var(--edge-soft)}
+
+/* pixel progress */
+.prog{margin-top:10px;padding-top:9px;border-top:2px dashed var(--edge-soft)}
+.prog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.prog-label{font-family:var(--font-px);font-size:9px;letter-spacing:.08em;color:var(--ink-2)}
+.prog-num{font-family:var(--font-px);font-size:11px;color:var(--ink-2)}
+.prog-num b{font-size:13px;color:var(--green-d);font-weight:700}
+.prog-bar{display:flex;gap:2px;height:10px}
+.prog-seg{flex:1 1 0;background:var(--bg-2);border:1px solid var(--edge-soft);min-width:2px}
+.prog-seg.on{background:var(--green);border-color:var(--green-d)}
+.prog-seg.me{background:var(--gold);border-color:#B8860B}
+.prog-note{font-size:10.5px;color:var(--ink-3);margin-top:5px;line-height:1.4}
 
 /* ============================== stats ============================== */
-.stats{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
-  margin:14px 0 12px;
-}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 12px}
 .stat{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:9px 4px 8px;text-align:center;box-shadow:var(--shadow-s);
-  transition:transform .15s ease, border-color .15s ease, background .15s ease;
-  position:relative;overflow:hidden;
+  background:var(--card);border:2px solid var(--edge);box-shadow:3px 3px 0 0 var(--shadow);
+  padding:8px 2px 7px;text-align:center;position:relative;overflow:hidden;
 }
-.stat:hover{transform:translateY(-1px)}
-.stat .n{display:block;font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
-.stat .l{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:2px;letter-spacing:-.02em}
+.stat:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 var(--shadow)}
+.stat .n{display:block;font-family:var(--font-px);font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{display:block;font-family:var(--font-px);font-size:8.5px;color:var(--ink-3);margin-top:4px;letter-spacing:-.01em}
 .stat[data-status="all"] .n{color:var(--ink)}
 .stat[data-status="active"] .n{color:var(--ok)}
 .stat[data-status="wait"] .n{color:var(--warn)}
-.stat[data-status="need"] .n{color:var(--danger)}
+.stat[data-status="need"] .n{color:var(--red)}
 .stat[data-status="done"] .n{color:var(--done)}
-.stat.on{border-color:currentColor;background:var(--bg-soft)}
-.stat.on[data-status="all"]{border-color:var(--ink-3)}
+.stat.on{background:var(--bg-2);border-color:currentColor;box-shadow:inset 0 -4px 0 0 currentColor,3px 3px 0 0 var(--shadow)}
+.stat.on[data-status="all"]{border-color:var(--ink-2)}
 .stat.on[data-status="active"]{border-color:var(--ok)}
 .stat.on[data-status="wait"]{border-color:var(--warn)}
-.stat.on[data-status="need"]{border-color:var(--danger)}
+.stat.on[data-status="need"]{border-color:var(--red)}
 .stat.on[data-status="done"]{border-color:var(--done)}
-.stat::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:currentColor;
-  opacity:0;transition:opacity .15s;
-}
-.stat.on::after{opacity:.9}
 
 /* ============================== toolbar ============================== */
 .toolbar{
   position:sticky;top:0;z-index:30;
-  margin:0 -16px 12px;padding:8px 16px 9px;
+  margin:0 -16px 14px;padding:8px 16px 10px;
   background:var(--toolbar);
-  -webkit-backdrop-filter:saturate(180%) blur(16px);
-  backdrop-filter:saturate(180%) blur(16px);
-  border-bottom:1px solid transparent;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:2px solid transparent;
   transition:border-color .2s;
 }
-.toolbar.stuck{border-bottom-color:var(--line)}
+.toolbar.stuck{border-bottom-color:var(--edge-soft)}
 .search{
   position:relative;display:flex;align-items:center;
-  background:var(--card);border:1px solid var(--line);border-radius:13px;
-  box-shadow:var(--shadow-s);margin-bottom:8px;
+  background:var(--card);border:2px solid var(--edge);box-shadow:3px 3px 0 0 var(--shadow);
+  margin-bottom:9px;
 }
-.search svg{position:absolute;left:11px;width:16px;height:16px;stroke:var(--ink-3);fill:none;stroke-width:2}
+.search svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:2.5}
 .search input{
-  flex:1;min-width:0;border:0;background:none;padding:10px 36px 10px 34px;
-  font:inherit;font-size:13.5px;color:var(--ink);outline:none;border-radius:13px;
+  flex:1;min-width:0;border:0;background:none;padding:9px 36px 9px 33px;
+  font:inherit;font-size:13px;color:var(--ink);outline:none;
 }
 .search input::placeholder{color:var(--ink-3)}
 .search input[type="search"]::-webkit-search-cancel-button,
 .search input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .search .clear{
-  position:absolute;right:6px;width:26px;height:26px;border-radius:50%;
-  display:none;place-items:center;color:var(--ink-3);font-size:15px;line-height:1;
+  position:absolute;right:6px;width:24px;height:24px;display:none;place-items:center;
+  color:var(--ink-2);font-size:14px;line-height:1;background:var(--bg-2);border:2px solid var(--edge-soft);
 }
 .search.has-value .clear{display:grid}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{
-  flex:0 0 auto;padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:700;
-  color:var(--ink-2);background:var(--card);border:1px solid var(--line);
-  box-shadow:var(--shadow-s);white-space:nowrap;letter-spacing:-.02em;
-  transition:all .16s ease;
+  flex:0 0 auto;padding:6px 11px;font-family:var(--font-px);font-size:10.5px;
+  color:var(--ink-2);background:var(--card);border:2px solid var(--edge);box-shadow:2px 2px 0 0 var(--shadow);
+  white-space:nowrap;letter-spacing:-.01em;
 }
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{
-  background:var(--ink);color:var(--bg);border-color:var(--ink);
-}
-.tab .cnt{font-size:10.5px;opacity:.6;margin-left:3px;font-weight:700}
+.tab:active{transform:translate(1px,1px);box-shadow:1px 1px 0 0 var(--shadow)}
+.tab[aria-selected="true"]{background:var(--green);color:#FFFDF3;border-color:var(--edge);box-shadow:2px 2px 0 0 var(--shadow)}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#0C1310}
+.tab .cnt{font-size:9px;opacity:.75;margin-left:3px}
 
 /* ============================== sections / cards ============================== */
-#sections{display:grid;gap:18px}
-.section{scroll-margin-top:104px}
+#sections{display:grid;gap:20px}
+.section{scroll-margin-top:112px}
 .sec-head{display:flex;align-items:center;gap:8px;margin:0 2px 9px}
 .sec-ico{
-  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
-  font-size:13px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s);
+  width:28px;height:28px;display:grid;place-items:center;font-size:13px;
+  background:var(--card);border:2px solid var(--edge);box-shadow:2px 2px 0 0 var(--shadow);
 }
-.sec-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.03em}
+.sec-head h2{font-family:var(--font-px);font-size:13px;font-weight:700;letter-spacing:-.01em}
 .sec-head .cnt{
-  font-size:11px;font-weight:800;color:var(--ink-3);
-  background:var(--bg-soft);border-radius:99px;padding:1px 7px;
+  font-family:var(--font-px);font-size:9.5px;color:var(--ink-2);
+  background:var(--bg-2);border:2px solid var(--edge-soft);padding:1px 5px;
 }
-.sec-line{flex:1;height:1px;background:var(--line)}
+.sec-line{flex:1;height:3px;
+  background-image:repeating-linear-gradient(90deg,var(--edge-soft) 0 4px,transparent 4px 8px);
+}
 .cards{display:grid;gap:10px}
 @media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
 
 .card{
-  position:relative;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:12px 13px 11px;box-shadow:var(--shadow-s);
-  display:flex;flex-direction:column;gap:6px;text-align:left;
-  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;
+  background:var(--card);border:2px solid var(--edge);
+  box-shadow:3px 3px 0 0 var(--shadow);
+  padding:11px 12px 10px;
   cursor:pointer;overflow:hidden;
+  transition:transform .1s steps(2,end),box-shadow .1s steps(2,end);
 }
-.card::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);
-  opacity:.85;
-}
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-m);border-color:var(--line-2)}
-.card:active{transform:translateY(0)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent)}
+.card::after{content:"";position:absolute;left:0;top:0;width:6px;height:6px;background:var(--edge)}
+.card:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 0 var(--shadow)}
+.card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 var(--shadow)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .card-ico{
-  width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;
-  background:var(--bg-soft);
+  width:24px;height:24px;display:grid;place-items:center;font-size:12px;
+  background:var(--bg-2);border:2px solid var(--edge-soft);
 }
 .badge{
-  font-size:10px;font-weight:800;letter-spacing:-.01em;
-  padding:3px 8px;border-radius:99px;white-space:nowrap;
+  font-family:var(--font-px);font-size:8.5px;letter-spacing:-.01em;padding:3px 6px;white-space:nowrap;
+  border:2px solid currentColor;
 }
-.badge.need{animation:needPulse 2.4s ease-in-out infinite}
-@keyframes needPulse{0%,100%{opacity:1}50%{opacity:.62}}
-.card-title{font-size:14px;font-weight:800;letter-spacing:-.025em;line-height:1.35;color:var(--ink)}
-.card-sub{font-size:11.8px;line-height:1.45;color:var(--ink-2);letter-spacing:-.015em}
+.badge.need{animation:needPulse 1.8s steps(2,end) infinite}
+@keyframes needPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.card-title{font-family:var(--font-px);font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45;color:var(--ink)}
+.card-sub{font-size:11.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.015em}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
 .chip{
-  font-size:10px;font-weight:700;color:var(--ink-2);
-  background:var(--bg-soft);border-radius:99px;padding:2.5px 7px;white-space:nowrap;
+  font-family:var(--font-px);font-size:8.5px;color:var(--ink-2);
+  background:var(--bg-2);border:1px solid var(--edge-soft);padding:2px 5px;white-space:nowrap;
 }
 .card-more{
-  margin-top:auto;padding-top:6px;
-  font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em;
+  margin-top:auto;padding-top:6px;font-family:var(--font-px);font-size:9px;color:var(--ink-3);
   display:flex;align-items:center;gap:3px;
 }
-.card.flash{animation:flash 1.5s ease}
-@keyframes flash{
-  0%,100%{box-shadow:var(--shadow-s)}
-  12%,60%{box-shadow:0 0 0 3px rgba(70,169,107,.35), var(--shadow-m);border-color:var(--grass)}
-}
-.section.flash .sec-head h2{color:var(--grass-d)}
+.card.flash{animation:flash 1.2s steps(3,end)}
+@keyframes flash{0%,100%{box-shadow:3px 3px 0 0 var(--shadow)}40%{box-shadow:0 0 0 3px var(--green),4px 4px 0 0 var(--shadow)}}
 .empty{
-  text-align:center;padding:44px 18px;color:var(--ink-3);
-  background:var(--card);border:1px dashed var(--line-2);border-radius:18px;
+  text-align:center;padding:40px 18px;color:var(--ink-3);
+  background:var(--card);border:2px dashed var(--edge-soft);box-shadow:3px 3px 0 0 var(--shadow);
 }
-.empty .e-ico{font-size:32px;display:block;margin-bottom:8px;opacity:.75}
-.empty p{font-size:13px;line-height:1.55}
+.empty .e-ico{font-size:30px;display:block;margin-bottom:8px}
+.empty p{font-size:12.5px;line-height:1.6}
 .empty button{
-  margin-top:12px;font-size:12.5px;font-weight:800;color:var(--grass-d);
-  border-bottom:1.5px solid currentColor;padding-bottom:1px;
+  margin-top:12px;font-family:var(--font-px);font-size:10.5px;color:#FFFDF3;
+  background:var(--green-d);border:2px solid var(--edge);padding:6px 10px;
 }
 
 /* ============================== footer ============================== */
 .footer{
-  margin-top:26px;padding:16px 4px 4px;border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
-  font-size:11px;color:var(--ink-3);letter-spacing:-.01em;
+  margin-top:28px;padding:14px 2px 4px;border-top:3px dashed var(--edge-soft);
+  display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+  font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em;
 }
-.footer b{color:var(--ink-2);font-weight:700}
-.footer .dot{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
+.footer b{color:var(--ink-2);font-weight:700;font-family:var(--font-px);font-size:10px}
+.footer .dot{width:4px;height:4px;background:var(--edge-soft)}
 .install{
   margin-left:auto;display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;font-weight:800;color:var(--grass-d);
-  background:var(--grass-l);border-radius:99px;padding:5px 10px;
+  font-family:var(--font-px);font-size:9px;color:var(--green-d);
+  background:var(--green-l);border:2px solid var(--green);padding:4px 7px;
 }
 
 /* ============================== sheet ============================== */
 .backdrop{
-  position:fixed;inset:0;z-index:80;background:rgba(40,30,18,.34);
-  opacity:0;pointer-events:none;transition:opacity .24s ease;
-  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  position:fixed;inset:0;z-index:80;background:rgba(30,22,12,.46);
+  opacity:0;pointer-events:none;transition:opacity .2s steps(3,end);
 }
 .backdrop.on{opacity:1;pointer-events:auto}
 .sheet{
   position:fixed;z-index:90;left:0;right:0;bottom:0;
   max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;
   background:var(--card);
-  border-radius:22px 22px 0 0;
-  box-shadow:var(--shadow-l);
+  border-top:3px solid var(--edge);border-left:3px solid var(--edge);border-right:3px solid var(--edge);
+  box-shadow:0 -6px 0 0 var(--shadow);
   transform:translateY(102%);
   visibility:hidden;
-  transition:transform .3s cubic-bezier(.32,.72,0,1),visibility .3s;
+  transition:transform .24s steps(4,end),visibility .24s;
   padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));
 }
 .sheet.on{transform:translateY(0);visibility:visible}
 @media (min-width:640px){
   .sheet{
     left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);
-    border-radius:22px;transform:translate(-50%,-46%) scale(.96);opacity:0;
-    max-height:80vh;transition:transform .26s ease,opacity .2s ease,visibility .26s;
+    border:3px solid var(--edge);box-shadow:8px 8px 0 0 var(--shadow);
+    transform:translate(-50%,-46%) scale(.97);opacity:0;max-height:80vh;
+    transition:transform .2s steps(3,end),opacity .16s steps(3,end),visibility .2s;
     padding-bottom:22px;
   }
   .sheet.on{transform:translate(-50%,-50%) scale(1);opacity:1}
 }
-.sheet-grab{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:9px auto 2px}
+.sheet-grab{width:46px;height:5px;background:var(--edge-soft);margin:9px auto 2px}
 @media (min-width:640px){.sheet-grab{display:none}}
-.sheet-in{padding:12px 20px 4px}
+.sheet-in{padding:12px 18px 4px}
 .sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
-.sheet-head h2{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.35;flex:1}
+.sheet-head h2{font-family:var(--font-px);font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.5;flex:1}
 .sheet-close{
-  flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
-  background:var(--bg-soft);color:var(--ink-2);font-size:15px;line-height:1;
+  flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;
+  background:var(--bg-2);border:2px solid var(--edge);color:var(--ink-2);font-size:14px;line-height:1;
 }
-.sheet-sub{font-size:12.5px;color:var(--ink-2);margin:-4px 0 12px;line-height:1.5}
-.rows{display:grid;gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
-.row{display:grid;grid-template-columns:86px 1fr;gap:10px;background:var(--card-2);padding:9px 11px}
-.row dt{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em}
-.row dd{margin:0;font-size:12.5px;color:var(--ink);line-height:1.5;letter-spacing:-.015em}
+.sheet-close:active{transform:translate(1px,1px)}
+.sheet-sub{font-size:12px;color:var(--ink-2);margin:-4px 0 12px;line-height:1.55}
+.rows{display:grid;gap:2px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:88px 1fr;gap:10px;background:var(--bg-2);padding:8px 10px;border:1px solid var(--edge-soft)}
+.row dt{font-family:var(--font-px);font-size:9.5px;color:var(--ink-3);letter-spacing:-.01em;padding-top:2px}
+.row dd{margin:0;font-size:12px;color:var(--ink);line-height:1.55;letter-spacing:-.015em}
 .bullets{display:grid;gap:7px;margin:0 0 14px}
-.bullets li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
-.bullets li::before{
-  content:"";position:absolute;left:3px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--grass);
-  opacity:.65;
-}
+.bullets li{position:relative;padding-left:13px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.bullets li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;background:var(--green)}
 .linkbtn{
   display:flex;align-items:center;justify-content:center;gap:6px;
-  background:var(--grass);color:#fff;font-weight:800;font-size:13.5px;
-  border-radius:13px;padding:12px;text-decoration:none;letter-spacing:-.02em;
-  box-shadow:0 8px 18px rgba(70,169,107,.28);
+  background:var(--green);color:#FFFDF3;font-family:var(--font-px);font-size:11px;
+  border:2px solid var(--edge);padding:11px;text-decoration:none;letter-spacing:-.01em;
+  box-shadow:3px 3px 0 0 var(--shadow);
 }
-.sheet-foot{padding:0 20px}
+:root[data-theme="dark"] .linkbtn{color:#0C1310}
+.linkbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 var(--shadow)}
+.sheet-foot{padding:0 18px}
 
 /* toast */
 .toast{
   position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:95;
   transform:translate(-50%,16px);opacity:0;pointer-events:none;
-  background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;
-  padding:9px 15px;border-radius:99px;box-shadow:var(--shadow-m);
-  transition:opacity .22s ease, transform .22s ease;white-space:nowrap;max-width:90vw;
-  overflow:hidden;text-overflow:ellipsis;
+  background:var(--ink);color:var(--bg);
+  font-family:var(--font-px);font-size:10px;padding:8px 13px;
+  border:2px solid var(--edge);box-shadow:4px 4px 0 0 var(--shadow);
+  transition:opacity .18s steps(3,end),transform .18s steps(3,end);
+  white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* character animation */
-.pickle-body{animation:floaty 4.2s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes floaty{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-4px)}
+/* ============================== room art ============================== */
+.room .wall-l{fill:var(--wall-l)}
+.room .wall-r{fill:var(--wall-r)}
+.room .wall-corner{fill:var(--wall-corner)}
+.room .cap-l{fill:var(--cap-l)}
+.room .cap-r{fill:var(--cap-r)}
+.room .brick{fill:var(--brick)}
+.room .brick-r{fill:var(--brick-r)}
+.room .wall-seam-l,.room .wall-seam-r{fill:var(--seam)}
+.room .skirting-l{fill:var(--skirt-l)}
+.room .skirting-r{fill:var(--skirt-r)}
+.room .fl-shade{fill:var(--fl-shade)}
+.room .fl-a{fill:var(--fl-a)}
+.room .fl-b{fill:var(--fl-b)}
+.room .plinth-l{fill:var(--plinth-l)}
+.room .plinth-r{fill:var(--plinth-r)}
+.room .win-outer{fill:var(--win-outer)}
+.room .win-frame{fill:var(--win-frame)}
+.room .win-glass{fill:var(--win-glass)}
+.room .win-sun{fill:var(--win-sun)}
+.room .win-cloud{fill:var(--win-cloud)}
+.room .win-moon{fill:var(--win-moon)}
+.room .win-star{fill:var(--win-star)}
+.room .win-glint{fill:var(--win-glint);opacity:.9}
+.room .win-sill{fill:var(--win-sill)}
+.room .win-sill-top{fill:var(--win-sill-top)}
+.room .scene-night{display:none}
+:root[data-theme="dark"] .room .scene-day{display:none}
+:root[data-theme="dark"] .room .scene-night{display:block}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"] .room .scene-day{display:none}
+  :root[data-theme="auto"] .room .scene-night{display:block}
 }
+.room .cal-shadow{fill:var(--cal-shadow)}
+.room .cal-body{fill:var(--cal-body)}
+.room .cal-head{fill:var(--cal-head)}
+.room .cal-ring{fill:var(--cal-ring)}
+.room .cal-day{fill:var(--cal-day)}
+.room .cal-today{fill:var(--cal-today)}
+.room .cal-line{fill:var(--cal-line)}
+.room .clock-rim{fill:var(--clock-rim)}
+.room .clock-face{fill:var(--clock-face)}
+.room .clock-tick{fill:var(--clock-tick)}
+.room .hand-h rect,.room .hand-m rect{fill:var(--clock-hand)}
+.room .clock-pin{fill:var(--clock-pin)}
+.room .wire{stroke:var(--wire);fill:var(--wire)}
+.room .bulb{fill:var(--bulb)}
+.room .bulb-glow{fill:var(--bulb-glow)}
+.room .rug-a{fill:var(--rug-a)}
+.room .rug-b{fill:var(--rug-b)}
+.room .rug-dot{fill:var(--rug-dot)}
+.room .pot{fill:var(--pot)}
+.room .pot-l{fill:var(--pot-l)}
+.room .pot-rim{fill:var(--pot-rim)}
+.room .leaf{fill:var(--leaf)}
+.room .leaf-d{fill:var(--leaf-d)}
+.room .leaf-l{fill:var(--leaf-l)}
+.room .stem{fill:var(--stem)}
+.room .bx-t{fill:var(--bx-t)}
+.room .bx-l{fill:var(--bx-l)}
+.room .bx-r{fill:var(--bx-r)}
+.room .bx-t-hl{fill:var(--bx-t2)}
+.room .bx-t2{fill:var(--bx-t2)}
+.room .bx-l2{fill:var(--bx-l2)}
+.room .bx-r2{fill:var(--bx-r2)}
+.room .bx-t2-hl{fill:var(--bx-t)}
+.room .bx-tape{fill:var(--bx-tape)}
+.room .bx-tape2{fill:var(--bx-tape)}
+.room .bx-label{fill:var(--bx-label)}
+.room .desk-top{fill:var(--desk-top)}
+.room .desk-front{fill:var(--desk-front)}
+.room .desk-front-d{fill:var(--desk-front-d)}
+.room .desk-edge{fill:var(--desk-top)}
+.room .leg-l{fill:var(--leg-l)}
+.room .leg-r{fill:var(--leg-r)}
+.room .mon-bezel{fill:var(--mon-bezel)}
+.room .mon-bezel-d{fill:var(--mon-bezel-d)}
+.room .mon-screen{fill:var(--mon-screen)}
+.room .mon-ui-1{fill:var(--mon-ui-1)}
+.room .mon-ui-2{fill:var(--mon-ui-2)}
+.room .mon-ui-3{fill:var(--mon-ui-3)}
+.room .mon-stand{fill:var(--mon-stand);stroke:var(--mon-stand)}
+.room .kbd{fill:var(--kbd)}
+.room .kbd-key{fill:var(--kbd-key)}
+.room .mug{fill:var(--mug)}
+.room .mug-top{fill:var(--mug-top)}
+.room .mug-d{fill:var(--mug-d)}
+.room .paper{fill:var(--paper)}
+.room .paper-line{fill:var(--paper-line)}
+.room .lamp-pool{fill:var(--lamp-pool)}
+.room .lamp-cone{fill:var(--lamp-cone)}
+.room .desk-hl{fill:var(--desk-hl)}
+.room .bx-hl{fill:var(--bx-hl)}
+.room .mon-outline{fill:var(--edge)}
+.room .ol-desk{stroke:var(--desk-out);stroke-width:3;stroke-linejoin:miter}
+.room .ol-bx{stroke:var(--bx-out);stroke-width:3;stroke-linejoin:miter}
+.room .ol-edge{stroke:var(--edge);stroke-width:2.5;stroke-linejoin:miter}
+.room .lamp-foot{fill:var(--lamp-foot)}
+.room .lamp-pole{fill:var(--lamp-pole)}
+.room .lamp-shade{fill:var(--lamp-shade)}
+.room .lamp-shade-l{fill:var(--lamp-shade-l)}
+.room .lamp-shade-d{fill:var(--lamp-shade-d)}
+.room .ch-face{fill:var(--ch-face)}
+.room .ch-body{fill:var(--ch-body)}
+.room .ch-light{fill:var(--ch-light)}
+.room .ch-dark{fill:var(--ch-dark)}
+.room .ch-eye{fill:var(--ch-eye)}
+.room .ch-glint{fill:var(--ch-glint)}
+.room .ch-cheek{fill:var(--ch-cheek)}
+.room .ch-mouth{fill:var(--ch-mouth)}
+.room .ch-sprout{fill:var(--ch-sprout)}
+.room .ch-sprout-d{fill:var(--ch-sprout-d)}
+.room .ch-shadow{fill:var(--ch-shadow)}
+.room .shadow{fill:var(--shadow-soft)}
+.room .dust-a{fill:var(--dust-a);animation:dust 5s steps(3,end) infinite}
+.room .dust-b{fill:var(--dust-b);animation:dust 6.5s steps(3,end) infinite reverse}
+@keyframes dust{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.9;transform:translateY(-6px)}}
+.room .ch-body-group{animation:floaty 3.2s steps(6,end) infinite;transform-origin:360px 548px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
-  .bubble.pop{animation:none}
 }
 </style>
 </head>
@@ -498,306 +865,1130 @@ a{color:inherit}
   <!-- ░░ topbar ░░ -->
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">ㅍ</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" role="presentation">
+          <rect x="6" y="0" width="4" height="2" fill="#5BB86F"/>
+          <rect x="3" y="1" width="3" height="2" fill="#7CC98F"/>
+          <rect x="10" y="1" width="3" height="2" fill="#7CC98F"/>
+          <rect x="1" y="4" width="14" height="3" fill="#5BB86F"/>
+          <rect x="2" y="7" width="3" height="6" fill="#5BB86F"/>
+          <rect x="11" y="7" width="3" height="6" fill="#5BB86F"/>
+          <rect x="5" y="8" width="2" height="3" fill="#1D2B22"/>
+          <rect x="9" y="8" width="2" height="3" fill="#1D2B22"/>
+          <rect x="6" y="12" width="4" height="1" fill="#1D2B22"/>
+          <rect x="1" y="13" width="14" height="2" fill="#5BB86F"/>
+        </svg>
+      </span>
       <div>
         <h1 id="appTitle">피클 대시보드</h1>
-        <p id="appSubtitle">오늘 챙길 것만 모았어요</p>
+        <p id="appSubtitle">PIXEL ROOM · 오늘 챙길 것만</p>
       </div>
     </div>
     <button class="iconbtn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기" title="테마 바꾸기">🌙</button>
   </header>
 
   <!-- ░░ hero ░░ -->
-  <section class="hero" aria-label="피클의 방">
+  <section class="hero px" aria-label="피클의 방">
+    <div class="hud">
+      <span class="hud-chip live"><span class="hud-dot"></span>PICKLE'S ROOM</span>
+      <span class="hud-chip" id="hudDate">11.30 MON</span>
+      <span class="hud-chip hud-spacer" id="hudStage">🎮 STAGE 1</span>
+    </div>
     <div class="hero-grid">
 
       <div class="roomwrap">
-        <svg class="room" id="room" viewBox="46 34 668 528" role="img" aria-label="아이소메트릭 방 그림. 책상, 택배 상자, 벽면 달력과 시계, 창문과 화분, 피클 캐릭터가 있습니다.">
-          <defs>
-            <linearGradient id="gWallL" x1="0.1" y1="0" x2="0.5" y2="1">
-              <stop offset="0" stop-color="#FEF5E9"/><stop offset="1" stop-color="#F3E2CB"/>
-            </linearGradient>
-            <linearGradient id="gWallR" x1="0.1" y1="0" x2="0.6" y2="1">
-              <stop offset="0" stop-color="#F7EAD8"/><stop offset="1" stop-color="#EAD5B8"/>
-            </linearGradient>
-            <linearGradient id="gFloor" x1="0" y1="0" x2="0.15" y2="1">
-              <stop offset="0" stop-color="#F2E1C7"/><stop offset="1" stop-color="#E2C9A6"/>
-            </linearGradient>
-            <linearGradient id="gSky" x1="0" y1="0" x2="0.4" y2="1">
-              <stop offset="0" stop-color="#B9E6F7"/><stop offset="1" stop-color="#EAF9FD"/>
-            </linearGradient>
-            <linearGradient id="gScreen" x1="0" y1="0" x2="0.5" y2="1">
-              <stop offset="0" stop-color="#40536B"/><stop offset="1" stop-color="#27333F"/>
-            </linearGradient>
-            <linearGradient id="gDeskTop" x1="0" y1="0" x2="0.4" y2="1">
-              <stop offset="0" stop-color="#F0CB9B"/><stop offset="1" stop-color="#E0B47F"/>
-            </linearGradient>
-            <linearGradient id="gPot" x1="0" y1="0" x2="0.5" y2="1">
-              <stop offset="0" stop-color="#F0A98D"/><stop offset="1" stop-color="#D98A6E"/>
-            </linearGradient>
-            <radialGradient id="gSunGlow">
-              <stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/>
-              <stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
-              <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#8A6A45" flood-opacity=".20"/>
-            </filter>
-          </defs>
-
-          <!-- floor + walls -->
-          <polygon points="380,250 90,395 90,195 380,50" fill="url(#gWallL)"/>
-          <polygon points="380,250 670,395 670,195 380,50" fill="url(#gWallR)"/>
-          <path d="M380 250 V50" stroke="#E0C9A9" stroke-width="2" opacity=".55"/>
-
-          <!-- string lights -->
-          <path d="M92 197 Q 235 92 380 54 Q 525 92 668 197" fill="none" stroke="#E6D2B6" stroke-width="1.4" stroke-dasharray="3 4" opacity=".85"/>
-          <g fill="#FFE49B">
-            <circle cx="120" cy="187" r="3.4"/><circle cx="170" cy="162" r="3.4"/><circle cx="220" cy="137" r="3.4"/>
-            <circle cx="270" cy="112" r="3.4"/><circle cx="320" cy="88" r="3.4"/>
-            <circle cx="440" cy="88" r="3.4"/><circle cx="490" cy="113" r="3.4"/><circle cx="540" cy="138" r="3.4"/>
-            <circle cx="590" cy="163" r="3.4"/><circle cx="640" cy="188" r="3.4"/>
-          </g>
-          <g fill="#FFE49B" opacity=".22">
-            <circle cx="120" cy="187" r="9"/><circle cx="170" cy="162" r="9"/><circle cx="220" cy="137" r="9"/>
-            <circle cx="270" cy="112" r="9"/><circle cx="320" cy="88" r="9"/>
-            <circle cx="440" cy="88" r="9"/><circle cx="490" cy="113" r="9"/><circle cx="540" cy="138" r="9"/>
-            <circle cx="590" cy="163" r="9"/><circle cx="640" cy="188" r="9"/>
-          </g>
-
-          <!-- window (left wall) -->
-          <g class="hot" data-room="weather" tabindex="0" role="button" aria-label="창문 — 오늘 날씨 자세히 보기">
-            <title>창문 · 오늘 날씨</title>
-            <polygon points="332,100 200,166 200,258 332,192" fill="#EBD5B6" opacity=".5"/>
-            <polygon points="328,102 204,164 204,254 328,192" fill="#FFFBF4" stroke="#E5CDAB" stroke-width="3" stroke-linejoin="round"/>
-            <polygon points="321,112 211,167 211,245 321,190" fill="url(#gSky)"/>
-            <circle cx="248" cy="143" r="22" fill="url(#gSunGlow)"/>
-            <circle cx="248" cy="143" r="11" fill="#FFD98A"/>
-            <g fill="#FFFFFF" opacity=".9">
-              <ellipse cx="240" cy="205" rx="15" ry="5.5"/><ellipse cx="252" cy="201" rx="10" ry="5"/>
-              <ellipse cx="296" cy="180" rx="12" ry="4.5"/>
-            </g>
-            <line x1="266" y1="137" x2="266" y2="218" stroke="#FFFBF4" stroke-width="4"/>
-            <line x1="206" y1="210" x2="326" y2="147" stroke="#FFFBF4" stroke-width="4"/>
-            <polygon points="204,254 328,192 336,197 212,259" fill="#F0DABB" stroke="#E5CDAB" stroke-width="1.5" stroke-linejoin="round"/>
-          </g>
-
-          <!-- calendar (right wall) -->
-          <g class="hot" data-room="life" tabindex="0" role="button" aria-label="벽면 달력 — 생활·일정 보기" transform="matrix(1,0.5,0,-1,380,250)">
-            <title>벽면 달력 · 오늘 일정과 알림</title>
-            <rect x="48" y="106" width="110" height="84" rx="7" fill="#FFFBF4" stroke="#E7D3B7" stroke-width="2"/>
-            <rect x="48" y="167" width="110" height="23" rx="7" fill="#FF9A74"/>
-            <rect x="48" y="167" width="110" height="10" fill="#FF9A74"/>
-            <g fill="#FFF0E8">
-              <circle cx="70" cy="181" r="2.6"/><circle cx="103" cy="181" r="2.6"/><circle cx="136" cy="181" r="2.6"/>
-            </g>
-            <g fill="#E8DAC6">
-              <rect x="58" y="152" width="13" height="9" rx="2.5"/><rect x="76" y="152" width="13" height="9" rx="2.5"/>
-              <rect x="94" y="152" width="13" height="9" rx="2.5"/><rect x="112" y="152" width="13" height="9" rx="2.5"/>
-              <rect x="130" y="152" width="13" height="9" rx="2.5"/>
-              <rect x="58" y="137" width="13" height="9" rx="2.5"/><rect x="76" y="137" width="13" height="9" rx="2.5"/>
-              <rect x="94" y="137" width="13" height="9" rx="2.5"/><rect x="112" y="137" width="13" height="9" rx="2.5"/>
-              <rect x="130" y="137" width="13" height="9" rx="2.5"/>
-              <rect x="58" y="122" width="13" height="9" rx="2.5"/><rect x="76" y="122" width="13" height="9" rx="2.5"/>
-              <rect x="112" y="122" width="13" height="9" rx="2.5"/><rect x="130" y="122" width="13" height="9" rx="2.5"/>
-            </g>
-            <rect x="94" y="122" width="13" height="9" rx="2.5" fill="#FF9A74"/>
-          </g>
-
-          <!-- clock (right wall) -->
-          <g transform="matrix(1,0.5,0,-1,380,250)">
-            <g class="hot" data-room="life" tabindex="0" role="button" aria-label="벽시계 — 생활·일정 보기">
-              <title>벽시계 · 생활·일정</title>
-              <circle cx="230" cy="165" r="30" fill="#FFFBF4" stroke="#E7D3B7" stroke-width="3"/>
-              <g stroke="#E6D2B7" stroke-width="2" stroke-linecap="round">
-                <line x1="230" y1="185" x2="230" y2="189"/>
-                <line x1="250" y1="165" x2="254" y2="165"/>
-                <line x1="230" y1="141" x2="230" y2="145"/>
-                <line x1="206" y1="165" x2="210" y2="165"/>
-              </g>
-              <line id="handH" x1="230" y1="165" x2="230" y2="179" stroke="#6B5B49" stroke-width="3.6" stroke-linecap="round"/>
-              <line id="handM" x1="230" y1="165" x2="230" y2="185" stroke="#6B5B49" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="230" cy="165" r="3" fill="#C9A98A"/>
-            </g>
-          </g>
-
-          <!-- floor -->
-          <polygon points="380,250 670,395 380,540 90,395" fill="url(#gFloor)"/>
-          <g stroke="#DEC5A2" stroke-width="1.4" opacity=".55">
-            <line x1="380" y1="250" x2="90" y2="395"/>
-            <line x1="438" y1="279" x2="148" y2="424"/>
-            <line x1="496" y1="308" x2="206" y2="453"/>
-            <line x1="554" y1="337" x2="264" y2="482"/>
-            <line x1="612" y1="366" x2="322" y2="511"/>
-            <line x1="670" y1="395" x2="380" y2="540"/>
-          </g>
-          <polygon points="380,250 90,395 90,383 380,238" fill="#EBD3B2"/>
-          <polygon points="380,250 670,395 670,383 380,238" fill="#E5CBAA"/>
-
-          <!-- rug -->
-          <polygon points="380,335 500,395 380,455 260,395" fill="#FCE0E4"/>
-          <polygon points="380,348 484,395 380,442 276,395" fill="#FDECEE"/>
-          <polygon points="380,348 484,395 380,442 276,395" fill="none" stroke="#F5C6CD" stroke-width="2" stroke-dasharray="6 6"/>
-
-          <!-- plant -->
-          <g class="hot" data-room="weather" tabindex="0" role="button" aria-label="화분 — 오늘 날씨와 대기질 보기">
-            <title>화분 · 오늘 날씨·대기질</title>
-            <g stroke="#4E9A64" stroke-width="3" fill="none" stroke-linecap="round">
-              <path d="M150 366 q -4 -34 -22 -52"/>
-              <path d="M150 366 q 4 -38 24 -56"/>
-              <path d="M150 368 q 0 -30 2 -46"/>
-            </g>
-            <path d="M128 314 q -26 -8 -30 -30 q 26 2 30 30z" fill="#6FC387"/>
-            <path d="M174 310 q 24 -12 26 -34 q -26 6 -26 34z" fill="#5FB57A"/>
-            <path d="M152 322 q -14 -22 2 -36 q 14 16 -2 36z" fill="#83D197"/>
-            <path d="M124 340 q -22 -4 -28 -18 q 22 -2 28 18z" fill="#7CC98F"/>
-            <path d="M178 342 q 20 -8 24 -22 q -22 0 -24 22z" fill="#6FC387"/>
-            <polygon points="82,361 144,392 144,398 82,367" fill="#D98A6E"/>
-            <polygon points="198,365 144,392 144,398 198,371" fill="#E39579"/>
-            <polygon points="136,334 198,365 144,392 82,361" fill="url(#gPot)"/>
-            <polygon points="94,367 144,392 144,426 94,401" fill="#D98A6E"/>
-            <polygon points="186,371 144,392 144,426 186,405" fill="#E39579"/>
-          </g>
-
-          <!-- parcels -->
-          <g class="hot" data-room="delivery" tabindex="0" role="button" aria-label="택배 상자 — 체험단·배송 대기 보기">
-            <title>택배 상자 · 체험단·배송 대기</title>
-            <polygon points="192,324 254,355 254,409 192,378" fill="#CFA377"/>
-            <polygon points="316,324 254,355 254,409 316,378" fill="#B98D60"/>
-            <polygon points="254,293 316,324 254,355 192,324" fill="#DFB98F"/>
-            <polygon points="218,337 228,342 228,396 218,391" fill="#F0DCBE" opacity=".85"/>
-            <polygon points="276,327 246,312 246,342 276,357" fill="#F0DCBE" opacity=".7"/>
-            <polygon points="204,288 252,312 252,350 204,326" fill="#C99C6E"/>
-            <polygon points="300,288 252,312 252,350 300,326" fill="#B78B5E"/>
-            <polygon points="252,264 300,288 252,312 204,288" fill="#DFB98F"/>
-            <polygon points="243,301 253,306 253,344 243,339" fill="#F0DCBE" opacity=".85"/>
-            <polygon points="236,382 280,404 280,440 236,418" fill="#CB9F72"/>
-            <polygon points="324,382 280,404 280,440 324,418" fill="#B68A5D"/>
-            <polygon points="280,360 324,382 280,404 236,382" fill="#DFB98F"/>
-            <circle cx="302" cy="392" r="7" fill="#FFF4E4" opacity=".9"/>
-            <path d="M300 388 v6 M297 391 h6" stroke="#C08C58" stroke-width="1.6" stroke-linecap="round"/>
-          </g>
-
-          <!-- desk -->
-          <g class="hot" data-room="side" tabindex="0" role="button" aria-label="책상과 모니터 — 부수입·조사 보기" filter="url(#soft)">
-            <title>책상 · 부수입·조사 현황</title>
-            <polygon points="385,217.5 394,222 394,296 385,291.5" fill="#C08F5E"/>
-            <polygon points="403,217.5 394,222 394,296 403,291.5" fill="#B5834F"/>
-            <polygon points="544,297 553,301.5 553,375.5 544,371" fill="#C08F5E"/>
-            <polygon points="562,297 553,301.5 553,375.5 562,371" fill="#B5834F"/>
-            <polygon points="323,248.5 332,253 332,327 323,322.5" fill="#C08F5E"/>
-            <polygon points="341,248.5 332,253 332,327 341,322.5" fill="#B5834F"/>
-            <polygon points="482,328 491,332.5 491,406.5 482,402" fill="#C08F5E"/>
-            <polygon points="500,328 491,332.5 491,406.5 500,402" fill="#B5834F"/>
-            <polygon points="308,242 491,333.5 491,339.5 308,248" fill="#C99C6C"/>
-            <polygon points="577,290.5 491,333.5 491,339.5 577,296.5" fill="#B98A57"/>
-            <polygon points="394,199 577,290.5 491,333.5 308,242" fill="url(#gDeskTop)"/>
-          </g>
-
-          <!-- laptop -->
-          <g class="hot" data-room="side" tabindex="0" role="button" aria-label="노트북 — 부수입·조사 보기">
-            <title>노트북 · 부수입·조사</title>
-            <polygon points="430,295 492,326 492,330 430,299" fill="#CFC7BC"/>
-            <polygon points="530,307 492,326 492,330 530,311" fill="#C0B8AD"/>
-            <polygon points="468,276 530,307 492,326 430,295" fill="#E9E4DC"/>
-            <polygon points="468,276 530,307 492,326 430,295" fill="none" stroke="#D3CBC0" stroke-width="1.4"/>
-            <polygon points="474,283 516,304 496,314 454,293" fill="#D8D2C8"/>
-            <polygon points="468,276 530,307 534,271 472,240" fill="#5C6470"/>
-            <polygon points="474,272 526,298 529,277 477,251" fill="#95B6CE"/>
-            <polygon points="474,272 526,298 529,277 477,251" fill="none" stroke="#4C545F" stroke-width="1.2"/>
-          </g>
-
-          <!-- monitors -->
-          <g class="hot" data-room="side" tabindex="0" role="button" aria-label="듀얼 모니터 — 부수입·조사 보기">
-            <title>듀얼 모니터 · 부수입·조사</title>
-            <polygon points="397,178 469,213 469,261 397,226" fill="#3B4652"/>
-            <polygon points="395,178.5 465,213.5 465,257.5 395,222.5" fill="url(#gScreen)"/>
-            <polygon points="474,217 542,251 542,299 474,265" fill="#3B4652"/>
-            <polygon points="472,217 542,252 542,296 472,261" fill="url(#gScreen)"/>
-            <g transform="matrix(1,0.5,0,-1,335,272.5)">
-              <rect x="66" y="116" width="58" height="6" rx="3" fill="#7FD3A0" opacity=".9"/>
-              <rect x="66" y="104" width="40" height="5" rx="2.5" fill="#9FB4C9" opacity=".75"/>
-              <rect x="66" y="94" width="50" height="5" rx="2.5" fill="#9FB4C9" opacity=".55"/>
-              <rect x="66" y="84" width="30" height="5" rx="2.5" fill="#FFB48A" opacity=".8"/>
-            </g>
-            <g transform="matrix(1,0.5,0,-1,335,272.5)">
-              <rect x="142" y="118" width="54" height="4" rx="2" fill="#9FB4C9" opacity=".6"/>
-              <rect x="142" y="108" width="34" height="4" rx="2" fill="#9FB4C9" opacity=".45"/>
-              <rect x="142" y="92" width="8" height="10" rx="2" fill="#7FD3A0" opacity=".85"/>
-              <rect x="154" y="88" width="8" height="14" rx="2" fill="#FFD08A" opacity=".9"/>
-              <rect x="166" y="96" width="8" height="6" rx="2" fill="#8FB6E8" opacity=".9"/>
-              <rect x="178" y="84" width="8" height="18" rx="2" fill="#7FD3A0" opacity=".9"/>
-            </g>
-          </g>
-
-          <!-- desk props -->
-          <g>
-            <polygon points="364,266 396,282 396,290 364,274" fill="#E8B84B"/>
-            <polygon points="414,273 396,282 396,290 414,281" fill="#D9A63A"/>
-            <polygon points="382,257 414,273 396,282 364,266" fill="#FFD264"/>
-            <polygon points="364,262 396,278 396,284 364,268" fill="#7FB8D8"/>
-            <polygon points="414,269 396,278 396,284 414,275" fill="#6BA7C7"/>
-            <polygon points="382,253 414,269 396,278 364,262" fill="#A8D8EE"/>
-            <polygon points="314,225 332,234 332,250 314,241" fill="#5C8FC4"/>
-            <polygon points="350,225 332,234 332,250 350,241" fill="#4E7EB0"/>
-            <polygon points="332,216 350,225 332,234 314,225" fill="#6FA3D6"/>
-            <path d="M330 214 q -12 -16 -4 -26 q 12 6 6 24" fill="#6FC387"/>
-            <path d="M332 214 q 10 -18 22 -20 q -4 18 -22 22z" fill="#5FB57A"/>
-            <path d="M334 218 q 14 -6 18 -2 q -6 10 -18 4z" fill="#7CC98F"/>
-            <g>
-              <ellipse cx="412" cy="272" rx="9.5" ry="5" fill="#FFF7EC" stroke="#E3D2BB" stroke-width="1.4"/>
-              <path d="M403 272 v6 q 0 4 9 4 t 9 -4 v-6" fill="#FFF7EC" stroke="#E3D2BB" stroke-width="1.4"/>
-              <path d="M421 274 q 5 1 3 5" fill="none" stroke="#E3D2BB" stroke-width="1.4"/>
-              <ellipse cx="412" cy="271" rx="7" ry="3.4" fill="#C68A5A" opacity=".55"/>
-            </g>
-            <g>
-              <rect x="446" y="243" width="22" height="14" rx="3" fill="#FFE9A8" transform="rotate(-6 457 250)"/>
-              <rect x="452" y="236" width="20" height="12" rx="3" fill="#FFD3D3" transform="rotate(8 462 242)"/>
-            </g>
-          </g>
-
-          <!-- floor lamp -->
-          <g class="hot" data-room="life" tabindex="0" role="button" aria-label="조명 — 생활·일정 보기">
-            <title>스탠드 조명 · 생활·일정</title>
-            <circle cx="625" cy="280" r="34" fill="#FFE2A8" opacity=".30"/>
-            <ellipse cx="625" cy="403" rx="17" ry="7.5" fill="#E3C9A3"/>
-            <ellipse cx="625" cy="401" rx="11" ry="4.5" fill="#D3B78D"/>
-            <line x1="625" y1="400" x2="625" y2="262" stroke="#C4A276" stroke-width="3.4" stroke-linecap="round"/>
-            <polygon points="601,262 649,262 638,239 612,239" fill="#FBE3B4" stroke="#EFCB90" stroke-width="1.6" stroke-linejoin="round"/>
-            <ellipse cx="625" cy="262" rx="24" ry="6" fill="#FFF1CF"/>
-          </g>
-
-          <!-- 피클 캐릭터 -->
-          <g class="hot" id="pickle" data-room="pickle" tabindex="0" role="button" aria-label="피클 캐릭터 — 한마디 바꾸기" transform="translate(380,455)">
-            <title>피클 · 눌러서 한마디 바꾸기</title>
-            <ellipse cx="0" cy="4" rx="43" ry="13" fill="#B98A5E" opacity=".18"/>
-            <rect x="-58" y="-122" width="116" height="128" fill="#000000" opacity="0"/>
-            <g class="pickle-body">
-              <path d="M-20 -104 v-14" stroke="#4F9C67" stroke-width="6" stroke-linecap="round" fill="none"/>
-              <path d="M-20 -116 q -14 -6 -16 -18 q 16 2 16 18z" fill="#7CC98F"/>
-              <path d="M-20 -116 q 12 -8 16 -19 q -17 2 -16 19z" fill="#5FB57A"/>
-              <g stroke="#4FA96B" stroke-width="15" stroke-linecap="round" fill="none">
-                <path d="M-38 -96 H38"/>
-                <path d="M-28 -88 V-38"/>
-                <path d="M28 -88 V-38"/>
-                <path d="M-38 -30 H38"/>
-              </g>
-              <path d="M-38 -66 q -15 3 -17 15" stroke="#4FA96B" stroke-width="11" stroke-linecap="round" fill="none"/>
-              <path d="M38 -66 q 15 3 17 15" stroke="#4FA96B" stroke-width="11" stroke-linecap="round" fill="none"/>
-              <g stroke="#3E9461" stroke-width="13" stroke-linecap="round">
-                <path d="M-15 -30 V-9"/>
-                <path d="M15 -30 V-9"/>
-              </g>
-              <ellipse cx="-15" cy="-1" rx="11" ry="6.5" fill="#3E9461"/>
-              <ellipse cx="15" cy="-1" rx="11" ry="6.5" fill="#3E9461"/>
-              <ellipse cx="-31" cy="-54" rx="7.5" ry="5" fill="#F79AA6" opacity=".55"/>
-              <ellipse cx="31" cy="-54" rx="7.5" ry="5" fill="#F79AA6" opacity=".55"/>
-              <circle cx="-12" cy="-64" r="6.3" fill="#23392C"/>
-              <circle cx="12" cy="-64" r="6.3" fill="#23392C"/>
-              <circle cx="-14" cy="-66.2" r="2.2" fill="#FFFFFF" opacity=".95"/>
-              <circle cx="9.8" cy="-66.2" r="2.2" fill="#FFFFFF" opacity=".95"/>
-              <path d="M-9 -50 Q0 -41 9 -50" stroke="#23392C" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-            </g>
-          </g>
+        <svg class="room" id="room" viewBox="48 106 624 522" role="img" aria-label="픽셀 도트 아이소메트릭 방 그림. 책상과 듀얼 모니터, 택배 상자, 벽면 달력과 시계, 창문과 화분, 스탠드 조명, 피클 캐릭터가 있습니다.">
+<defs><clipPath id="clipW"><rect x="0" y="0" width="300" height="176"/></clipPath></defs>
+<polygon class="wall-l" points="360,300 60,450 60,274 360,124"/>
+<polygon class="wall-r" points="360,300 660,450 660,274 360,124"/>
+<g transform="matrix(-1,0.5,0,1,360,124)">
+<g clip-path="url(#clipW)">
+<rect class="brick" x="3" y="3" width="44" height="20"/>
+<rect class="brick" x="53" y="3" width="44" height="20"/>
+<rect class="brick" x="103" y="3" width="44" height="20"/>
+<rect class="brick" x="153" y="3" width="44" height="20"/>
+<rect class="brick" x="203" y="3" width="44" height="20"/>
+<rect class="brick" x="253" y="3" width="44" height="20"/>
+<rect class="brick" x="3" y="29" width="19" height="20"/>
+<rect class="brick" x="28" y="29" width="44" height="20"/>
+<rect class="brick" x="78" y="29" width="44" height="20"/>
+<rect class="brick" x="128" y="29" width="44" height="20"/>
+<rect class="brick" x="178" y="29" width="44" height="20"/>
+<rect class="brick" x="228" y="29" width="44" height="20"/>
+<rect class="brick" x="278" y="29" width="19" height="20"/>
+<rect class="brick" x="3" y="55" width="44" height="20"/>
+<rect class="brick" x="53" y="55" width="44" height="20"/>
+<rect class="brick" x="103" y="55" width="44" height="20"/>
+<rect class="brick" x="153" y="55" width="44" height="20"/>
+<rect class="brick" x="203" y="55" width="44" height="20"/>
+<rect class="brick" x="253" y="55" width="44" height="20"/>
+<rect class="brick" x="3" y="81" width="19" height="20"/>
+<rect class="brick" x="28" y="81" width="44" height="20"/>
+<rect class="brick" x="78" y="81" width="44" height="20"/>
+<rect class="brick" x="128" y="81" width="44" height="20"/>
+<rect class="brick" x="178" y="81" width="44" height="20"/>
+<rect class="brick" x="228" y="81" width="44" height="20"/>
+<rect class="brick" x="278" y="81" width="19" height="20"/>
+<rect class="brick" x="3" y="107" width="44" height="20"/>
+<rect class="brick" x="53" y="107" width="44" height="20"/>
+<rect class="brick" x="103" y="107" width="44" height="20"/>
+<rect class="brick" x="153" y="107" width="44" height="20"/>
+<rect class="brick" x="203" y="107" width="44" height="20"/>
+<rect class="brick" x="253" y="107" width="44" height="20"/>
+<rect class="brick" x="3" y="133" width="19" height="20"/>
+<rect class="brick" x="28" y="133" width="44" height="20"/>
+<rect class="brick" x="78" y="133" width="44" height="20"/>
+<rect class="brick" x="128" y="133" width="44" height="20"/>
+<rect class="brick" x="178" y="133" width="44" height="20"/>
+<rect class="brick" x="228" y="133" width="44" height="20"/>
+<rect class="brick" x="278" y="133" width="19" height="20"/>
+<rect class="brick" x="3" y="159" width="44" height="14"/>
+<rect class="brick" x="53" y="159" width="44" height="14"/>
+<rect class="brick" x="103" y="159" width="44" height="14"/>
+<rect class="brick" x="153" y="159" width="44" height="14"/>
+<rect class="brick" x="203" y="159" width="44" height="14"/>
+<rect class="brick" x="253" y="159" width="44" height="14"/>
+</g>
+<rect class="win-outer" x="87" y="31" width="180" height="126"/>
+<rect class="win-frame" x="96" y="40" width="162" height="108"/>
+<rect class="win-glass" x="103" y="47" width="148" height="94"/>
+<g class="scene-day">
+<rect class="win-sun" x="116" y="54" width="24" height="24"/>
+<rect class="win-sun" x="112" y="48" width="6" height="6"/>
+<rect class="win-sun" x="140" y="48" width="6" height="6"/>
+<rect class="win-sun" x="112" y="78" width="6" height="6"/>
+<rect class="win-sun" x="140" y="78" width="6" height="6"/>
+<rect class="win-cloud" x="148" y="62" width="50" height="9"/>
+<rect class="win-cloud" x="156" y="54" width="32" height="9"/>
+<rect class="win-cloud" x="196" y="112" width="38" height="8"/>
+</g>
+<g class="scene-night">
+<rect class="win-moon" x="120" y="52" width="28" height="28"/>
+<rect class="win-glass" x="132" y="46" width="16" height="7"/>
+<rect class="win-glass" x="132" y="79" width="16" height="7"/>
+<rect class="win-star" x="168" y="60" width="4" height="4"/>
+<rect class="win-star" x="196" y="52" width="4" height="4"/>
+<rect class="win-star" x="216" y="84" width="4" height="4"/>
+<rect class="win-star" x="176" y="122" width="4" height="4"/>
+<rect class="win-star" x="150" y="88" width="4" height="4"/>
+<rect class="win-star" x="208" y="124" width="4" height="4"/>
+</g>
+<rect class="win-frame" x="103" y="88" width="148" height="6"/>
+<rect class="win-frame" x="172" y="47" width="6" height="94"/>
+<rect class="win-glint" x="104" y="48" width="5" height="5"/>
+<rect class="win-glint" x="250" y="130" width="5" height="5"/>
+<rect class="win-sill" x="83" y="148" width="188" height="11"/>
+<rect class="win-sill-top" x="83" y="148" width="188" height="4"/>
+<line class="wire" x1="0" y1="10" x2="3" y2="10.4" stroke-width="2"/>
+<line class="wire" x1="3" y1="10.4" x2="6" y2="10.8" stroke-width="2"/>
+<line class="wire" x1="6" y1="10.8" x2="9" y2="11.1" stroke-width="2"/>
+<line class="wire" x1="9" y1="11.1" x2="12" y2="11.5" stroke-width="2"/>
+<line class="wire" x1="12" y1="11.5" x2="15" y2="11.9" stroke-width="2"/>
+<line class="wire" x1="15" y1="11.9" x2="18" y2="12.2" stroke-width="2"/>
+<line class="wire" x1="18" y1="12.2" x2="21" y2="12.6" stroke-width="2"/>
+<line class="wire" x1="21" y1="12.6" x2="24" y2="13" stroke-width="2"/>
+<line class="wire" x1="24" y1="13" x2="27" y2="13.3" stroke-width="2"/>
+<line class="wire" x1="27" y1="13.3" x2="30" y2="13.7" stroke-width="2"/>
+<line class="wire" x1="30" y1="13.7" x2="33" y2="14.1" stroke-width="2"/>
+<line class="wire" x1="33" y1="14.1" x2="36" y2="14.4" stroke-width="2"/>
+<line class="wire" x1="36" y1="14.4" x2="39" y2="14.8" stroke-width="2"/>
+<line class="wire" x1="39" y1="14.8" x2="42" y2="15.1" stroke-width="2"/>
+<line class="wire" x1="42" y1="15.1" x2="45" y2="15.4" stroke-width="2"/>
+<line class="wire" x1="45" y1="15.4" x2="48" y2="15.8" stroke-width="2"/>
+<line class="wire" x1="48" y1="15.8" x2="51" y2="16.1" stroke-width="2"/>
+<line class="wire" x1="51" y1="16.1" x2="54" y2="16.4" stroke-width="2"/>
+<line class="wire" x1="54" y1="16.4" x2="57" y2="16.7" stroke-width="2"/>
+<line class="wire" x1="57" y1="16.7" x2="60" y2="17.1" stroke-width="2"/>
+<line class="wire" x1="60" y1="17.1" x2="63" y2="17.4" stroke-width="2"/>
+<line class="wire" x1="63" y1="17.4" x2="66" y2="17.6" stroke-width="2"/>
+<line class="wire" x1="66" y1="17.6" x2="69" y2="17.9" stroke-width="2"/>
+<line class="wire" x1="69" y1="17.9" x2="72" y2="18.2" stroke-width="2"/>
+<line class="wire" x1="72" y1="18.2" x2="75" y2="18.5" stroke-width="2"/>
+<line class="wire" x1="75" y1="18.5" x2="78" y2="18.7" stroke-width="2"/>
+<line class="wire" x1="78" y1="18.7" x2="81" y2="19" stroke-width="2"/>
+<line class="wire" x1="81" y1="19" x2="84" y2="19.2" stroke-width="2"/>
+<line class="wire" x1="84" y1="19.2" x2="87" y2="19.5" stroke-width="2"/>
+<line class="wire" x1="87" y1="19.5" x2="90" y2="19.7" stroke-width="2"/>
+<line class="wire" x1="90" y1="19.7" x2="93" y2="19.9" stroke-width="2"/>
+<line class="wire" x1="93" y1="19.9" x2="96" y2="20.1" stroke-width="2"/>
+<line class="wire" x1="96" y1="20.1" x2="99" y2="20.3" stroke-width="2"/>
+<line class="wire" x1="99" y1="20.3" x2="102" y2="20.5" stroke-width="2"/>
+<line class="wire" x1="102" y1="20.5" x2="105" y2="20.7" stroke-width="2"/>
+<line class="wire" x1="105" y1="20.7" x2="108" y2="20.9" stroke-width="2"/>
+<line class="wire" x1="108" y1="20.9" x2="111" y2="21" stroke-width="2"/>
+<line class="wire" x1="111" y1="21" x2="114" y2="21.2" stroke-width="2"/>
+<line class="wire" x1="114" y1="21.2" x2="117" y2="21.3" stroke-width="2"/>
+<line class="wire" x1="117" y1="21.3" x2="120" y2="21.4" stroke-width="2"/>
+<line class="wire" x1="120" y1="21.4" x2="123" y2="21.5" stroke-width="2"/>
+<line class="wire" x1="123" y1="21.5" x2="126" y2="21.6" stroke-width="2"/>
+<line class="wire" x1="126" y1="21.6" x2="129" y2="21.7" stroke-width="2"/>
+<line class="wire" x1="129" y1="21.7" x2="132" y2="21.8" stroke-width="2"/>
+<line class="wire" x1="132" y1="21.8" x2="135" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="135" y1="21.9" x2="138" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="138" y1="21.9" x2="141" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="141" y1="21.9" x2="144" y2="22" stroke-width="2"/>
+<line class="wire" x1="144" y1="22" x2="147" y2="22" stroke-width="2"/>
+<line class="wire" x1="147" y1="22" x2="150" y2="22" stroke-width="2"/>
+<line class="wire" x1="150" y1="22" x2="153" y2="22" stroke-width="2"/>
+<line class="wire" x1="153" y1="22" x2="156" y2="22" stroke-width="2"/>
+<line class="wire" x1="156" y1="22" x2="159" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="159" y1="21.9" x2="162" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="162" y1="21.9" x2="165" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="165" y1="21.9" x2="168" y2="21.8" stroke-width="2"/>
+<line class="wire" x1="168" y1="21.8" x2="171" y2="21.7" stroke-width="2"/>
+<line class="wire" x1="171" y1="21.7" x2="174" y2="21.6" stroke-width="2"/>
+<line class="wire" x1="174" y1="21.6" x2="177" y2="21.5" stroke-width="2"/>
+<line class="wire" x1="177" y1="21.5" x2="180" y2="21.4" stroke-width="2"/>
+<line class="wire" x1="180" y1="21.4" x2="183" y2="21.3" stroke-width="2"/>
+<line class="wire" x1="183" y1="21.3" x2="186" y2="21.2" stroke-width="2"/>
+<line class="wire" x1="186" y1="21.2" x2="189" y2="21" stroke-width="2"/>
+<line class="wire" x1="189" y1="21" x2="192" y2="20.9" stroke-width="2"/>
+<line class="wire" x1="192" y1="20.9" x2="195" y2="20.7" stroke-width="2"/>
+<line class="wire" x1="195" y1="20.7" x2="198" y2="20.5" stroke-width="2"/>
+<line class="wire" x1="198" y1="20.5" x2="201" y2="20.3" stroke-width="2"/>
+<line class="wire" x1="201" y1="20.3" x2="204" y2="20.1" stroke-width="2"/>
+<line class="wire" x1="204" y1="20.1" x2="207" y2="19.9" stroke-width="2"/>
+<line class="wire" x1="207" y1="19.9" x2="210" y2="19.7" stroke-width="2"/>
+<line class="wire" x1="210" y1="19.7" x2="213" y2="19.5" stroke-width="2"/>
+<line class="wire" x1="213" y1="19.5" x2="216" y2="19.2" stroke-width="2"/>
+<line class="wire" x1="216" y1="19.2" x2="219" y2="19" stroke-width="2"/>
+<line class="wire" x1="219" y1="19" x2="222" y2="18.7" stroke-width="2"/>
+<line class="wire" x1="222" y1="18.7" x2="225" y2="18.5" stroke-width="2"/>
+<line class="wire" x1="225" y1="18.5" x2="228" y2="18.2" stroke-width="2"/>
+<line class="wire" x1="228" y1="18.2" x2="231" y2="17.9" stroke-width="2"/>
+<line class="wire" x1="231" y1="17.9" x2="234" y2="17.6" stroke-width="2"/>
+<line class="wire" x1="234" y1="17.6" x2="237" y2="17.4" stroke-width="2"/>
+<line class="wire" x1="237" y1="17.4" x2="240" y2="17.1" stroke-width="2"/>
+<line class="wire" x1="240" y1="17.1" x2="243" y2="16.7" stroke-width="2"/>
+<line class="wire" x1="243" y1="16.7" x2="246" y2="16.4" stroke-width="2"/>
+<line class="wire" x1="246" y1="16.4" x2="249" y2="16.1" stroke-width="2"/>
+<line class="wire" x1="249" y1="16.1" x2="252" y2="15.8" stroke-width="2"/>
+<line class="wire" x1="252" y1="15.8" x2="255" y2="15.4" stroke-width="2"/>
+<line class="wire" x1="255" y1="15.4" x2="258" y2="15.1" stroke-width="2"/>
+<line class="wire" x1="258" y1="15.1" x2="261" y2="14.8" stroke-width="2"/>
+<line class="wire" x1="261" y1="14.8" x2="264" y2="14.4" stroke-width="2"/>
+<line class="wire" x1="264" y1="14.4" x2="267" y2="14.1" stroke-width="2"/>
+<line class="wire" x1="267" y1="14.1" x2="270" y2="13.7" stroke-width="2"/>
+<line class="wire" x1="270" y1="13.7" x2="273" y2="13.3" stroke-width="2"/>
+<line class="wire" x1="273" y1="13.3" x2="276" y2="13" stroke-width="2"/>
+<line class="wire" x1="276" y1="13" x2="279" y2="12.6" stroke-width="2"/>
+<line class="wire" x1="279" y1="12.6" x2="282" y2="12.2" stroke-width="2"/>
+<line class="wire" x1="282" y1="12.2" x2="285" y2="11.9" stroke-width="2"/>
+<line class="wire" x1="285" y1="11.9" x2="288" y2="11.5" stroke-width="2"/>
+<line class="wire" x1="288" y1="11.5" x2="291" y2="11.1" stroke-width="2"/>
+<line class="wire" x1="291" y1="11.1" x2="294" y2="10.8" stroke-width="2"/>
+<line class="wire" x1="294" y1="10.8" x2="297" y2="10.4" stroke-width="2"/>
+<line class="wire" x1="297" y1="10.4" x2="300" y2="10" stroke-width="2"/>
+<rect class="wire" x="-2" y="9" width="5" height="3"/>
+<rect class="bulb-glow" x="-5" y="12" width="11" height="10"/>
+<rect class="bulb" x="-2" y="13" width="5" height="6"/>
+<rect class="wire" x="13" y="10.9" width="5" height="3"/>
+<rect class="bulb-glow" x="10" y="13.9" width="11" height="10"/>
+<rect class="bulb" x="13" y="14.9" width="5" height="6"/>
+<rect class="wire" x="28" y="12.7" width="5" height="3"/>
+<rect class="bulb-glow" x="25" y="15.7" width="11" height="10"/>
+<rect class="bulb" x="28" y="16.7" width="5" height="6"/>
+<rect class="wire" x="43" y="14.4" width="5" height="3"/>
+<rect class="bulb-glow" x="40" y="17.4" width="11" height="10"/>
+<rect class="bulb" x="43" y="18.4" width="5" height="6"/>
+<rect class="wire" x="58" y="16.1" width="5" height="3"/>
+<rect class="bulb-glow" x="55" y="19.1" width="11" height="10"/>
+<rect class="bulb" x="58" y="20.1" width="5" height="6"/>
+<rect class="wire" x="73" y="17.5" width="5" height="3"/>
+<rect class="bulb-glow" x="70" y="20.5" width="11" height="10"/>
+<rect class="bulb" x="73" y="21.5" width="5" height="6"/>
+<rect class="wire" x="88" y="18.7" width="5" height="3"/>
+<rect class="bulb-glow" x="85" y="21.7" width="11" height="10"/>
+<rect class="bulb" x="88" y="22.7" width="5" height="6"/>
+<rect class="wire" x="103" y="19.7" width="5" height="3"/>
+<rect class="bulb-glow" x="100" y="22.7" width="11" height="10"/>
+<rect class="bulb" x="103" y="23.7" width="5" height="6"/>
+<rect class="wire" x="118" y="20.4" width="5" height="3"/>
+<rect class="bulb-glow" x="115" y="23.4" width="11" height="10"/>
+<rect class="bulb" x="118" y="24.4" width="5" height="6"/>
+<rect class="wire" x="133" y="20.9" width="5" height="3"/>
+<rect class="bulb-glow" x="130" y="23.9" width="11" height="10"/>
+<rect class="bulb" x="133" y="24.9" width="5" height="6"/>
+<rect class="wire" x="148" y="21" width="5" height="3"/>
+<rect class="bulb-glow" x="145" y="24" width="11" height="10"/>
+<rect class="bulb" x="148" y="25" width="5" height="6"/>
+<rect class="wire" x="163" y="20.9" width="5" height="3"/>
+<rect class="bulb-glow" x="160" y="23.9" width="11" height="10"/>
+<rect class="bulb" x="163" y="24.9" width="5" height="6"/>
+<rect class="wire" x="178" y="20.4" width="5" height="3"/>
+<rect class="bulb-glow" x="175" y="23.4" width="11" height="10"/>
+<rect class="bulb" x="178" y="24.4" width="5" height="6"/>
+<rect class="wire" x="193" y="19.7" width="5" height="3"/>
+<rect class="bulb-glow" x="190" y="22.7" width="11" height="10"/>
+<rect class="bulb" x="193" y="23.7" width="5" height="6"/>
+<rect class="wire" x="208" y="18.7" width="5" height="3"/>
+<rect class="bulb-glow" x="205" y="21.7" width="11" height="10"/>
+<rect class="bulb" x="208" y="22.7" width="5" height="6"/>
+<rect class="wire" x="223" y="17.5" width="5" height="3"/>
+<rect class="bulb-glow" x="220" y="20.5" width="11" height="10"/>
+<rect class="bulb" x="223" y="21.5" width="5" height="6"/>
+<rect class="wire" x="238" y="16.1" width="5" height="3"/>
+<rect class="bulb-glow" x="235" y="19.1" width="11" height="10"/>
+<rect class="bulb" x="238" y="20.1" width="5" height="6"/>
+<rect class="wire" x="253" y="14.4" width="5" height="3"/>
+<rect class="bulb-glow" x="250" y="17.4" width="11" height="10"/>
+<rect class="bulb" x="253" y="18.4" width="5" height="6"/>
+<rect class="wire" x="268" y="12.7" width="5" height="3"/>
+<rect class="bulb-glow" x="265" y="15.7" width="11" height="10"/>
+<rect class="bulb" x="268" y="16.7" width="5" height="6"/>
+<rect class="wire" x="283" y="10.9" width="5" height="3"/>
+<rect class="bulb-glow" x="280" y="13.9" width="11" height="10"/>
+<rect class="bulb" x="283" y="14.9" width="5" height="6"/>
+<rect class="wire" x="298" y="9" width="5" height="3"/>
+<rect class="bulb-glow" x="295" y="12" width="11" height="10"/>
+<rect class="bulb" x="298" y="13" width="5" height="6"/>
+</g>
+<g transform="matrix(1,0.5,0,1,360,124)">
+<g clip-path="url(#clipW)">
+<rect class="brick-r" x="3" y="3" width="44" height="20"/>
+<rect class="brick-r" x="53" y="3" width="44" height="20"/>
+<rect class="brick-r" x="103" y="3" width="44" height="20"/>
+<rect class="brick-r" x="153" y="3" width="44" height="20"/>
+<rect class="brick-r" x="203" y="3" width="44" height="20"/>
+<rect class="brick-r" x="253" y="3" width="44" height="20"/>
+<rect class="brick-r" x="3" y="29" width="19" height="20"/>
+<rect class="brick-r" x="28" y="29" width="44" height="20"/>
+<rect class="brick-r" x="78" y="29" width="44" height="20"/>
+<rect class="brick-r" x="128" y="29" width="44" height="20"/>
+<rect class="brick-r" x="178" y="29" width="44" height="20"/>
+<rect class="brick-r" x="228" y="29" width="44" height="20"/>
+<rect class="brick-r" x="278" y="29" width="19" height="20"/>
+<rect class="brick-r" x="3" y="55" width="44" height="20"/>
+<rect class="brick-r" x="53" y="55" width="44" height="20"/>
+<rect class="brick-r" x="103" y="55" width="44" height="20"/>
+<rect class="brick-r" x="153" y="55" width="44" height="20"/>
+<rect class="brick-r" x="203" y="55" width="44" height="20"/>
+<rect class="brick-r" x="253" y="55" width="44" height="20"/>
+<rect class="brick-r" x="3" y="81" width="19" height="20"/>
+<rect class="brick-r" x="28" y="81" width="44" height="20"/>
+<rect class="brick-r" x="78" y="81" width="44" height="20"/>
+<rect class="brick-r" x="128" y="81" width="44" height="20"/>
+<rect class="brick-r" x="178" y="81" width="44" height="20"/>
+<rect class="brick-r" x="228" y="81" width="44" height="20"/>
+<rect class="brick-r" x="278" y="81" width="19" height="20"/>
+<rect class="brick-r" x="3" y="107" width="44" height="20"/>
+<rect class="brick-r" x="53" y="107" width="44" height="20"/>
+<rect class="brick-r" x="103" y="107" width="44" height="20"/>
+<rect class="brick-r" x="153" y="107" width="44" height="20"/>
+<rect class="brick-r" x="203" y="107" width="44" height="20"/>
+<rect class="brick-r" x="253" y="107" width="44" height="20"/>
+<rect class="brick-r" x="3" y="133" width="19" height="20"/>
+<rect class="brick-r" x="28" y="133" width="44" height="20"/>
+<rect class="brick-r" x="78" y="133" width="44" height="20"/>
+<rect class="brick-r" x="128" y="133" width="44" height="20"/>
+<rect class="brick-r" x="178" y="133" width="44" height="20"/>
+<rect class="brick-r" x="228" y="133" width="44" height="20"/>
+<rect class="brick-r" x="278" y="133" width="19" height="20"/>
+<rect class="brick-r" x="3" y="159" width="44" height="14"/>
+<rect class="brick-r" x="53" y="159" width="44" height="14"/>
+<rect class="brick-r" x="103" y="159" width="44" height="14"/>
+<rect class="brick-r" x="153" y="159" width="44" height="14"/>
+<rect class="brick-r" x="203" y="159" width="44" height="14"/>
+<rect class="brick-r" x="253" y="159" width="44" height="14"/>
+</g>
+<rect class="cal-shadow" x="25" y="21" width="148" height="120"/>
+<rect class="cal-body" x="30" y="26" width="138" height="110"/>
+<rect class="cal-head" x="30" y="26" width="138" height="24"/>
+<rect class="cal-ring" x="50" y="17" width="7" height="13"/>
+<rect class="cal-ring" x="94" y="17" width="7" height="13"/>
+<rect class="cal-ring" x="138" y="17" width="7" height="13"/>
+<rect class="cal-day" x="41" y="58" width="14" height="12"/>
+<rect class="cal-day" x="63" y="58" width="14" height="12"/>
+<rect class="cal-day" x="85" y="58" width="14" height="12"/>
+<rect class="cal-day" x="107" y="58" width="14" height="12"/>
+<rect class="cal-day" x="129" y="58" width="14" height="12"/>
+<rect class="cal-day" x="41" y="77" width="14" height="12"/>
+<rect class="cal-day" x="63" y="77" width="14" height="12"/>
+<rect class="cal-today" x="85" y="77" width="14" height="12"/>
+<rect class="cal-day" x="107" y="77" width="14" height="12"/>
+<rect class="cal-day" x="129" y="77" width="14" height="12"/>
+<rect class="cal-day" x="41" y="96" width="14" height="12"/>
+<rect class="cal-day" x="63" y="96" width="14" height="12"/>
+<rect class="cal-day" x="85" y="96" width="14" height="12"/>
+<rect class="cal-day" x="107" y="96" width="14" height="12"/>
+<rect class="cal-day" x="129" y="96" width="14" height="12"/>
+<rect class="cal-line" x="37" y="56" width="2" height="72"/>
+<rect class="clock-rim" x="198" y="32" width="16" height="1"/>
+<rect class="clock-rim" x="195" y="33" width="22" height="1"/>
+<rect class="clock-rim" x="193" y="34" width="26" height="1"/>
+<rect class="clock-rim" x="191" y="35" width="30" height="1"/>
+<rect class="clock-rim" x="189" y="36" width="34" height="1"/>
+<rect class="clock-rim" x="188" y="37" width="36" height="1"/>
+<rect class="clock-rim" x="186" y="38" width="40" height="1"/>
+<rect class="clock-rim" x="185" y="39" width="42" height="1"/>
+<rect class="clock-rim" x="184" y="40" width="44" height="1"/>
+<rect class="clock-rim" x="183" y="41" width="46" height="1"/>
+<rect class="clock-rim" x="182" y="42" width="48" height="1"/>
+<rect class="clock-rim" x="181" y="43" width="50" height="1"/>
+<rect class="clock-rim" x="180" y="44" width="52" height="1"/>
+<rect class="clock-rim" x="180" y="45" width="52" height="1"/>
+<rect class="clock-rim" x="179" y="46" width="54" height="1"/>
+<rect class="clock-rim" x="178" y="47" width="56" height="1"/>
+<rect class="clock-rim" x="178" y="48" width="56" height="1"/>
+<rect class="clock-rim" x="177" y="49" width="58" height="1"/>
+<rect class="clock-rim" x="177" y="50" width="58" height="1"/>
+<rect class="clock-rim" x="176" y="51" width="60" height="1"/>
+<rect class="clock-rim" x="176" y="52" width="60" height="1"/>
+<rect class="clock-rim" x="175" y="53" width="62" height="1"/>
+<rect class="clock-rim" x="175" y="54" width="62" height="1"/>
+<rect class="clock-rim" x="175" y="55" width="62" height="1"/>
+<rect class="clock-rim" x="174" y="56" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="57" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="58" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="59" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="60" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="61" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="62" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="63" width="64" height="1"/>
+<rect class="clock-rim" x="173" y="64" width="66" height="1"/>
+<rect class="clock-rim" x="174" y="65" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="66" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="67" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="68" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="69" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="70" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="71" width="64" height="1"/>
+<rect class="clock-rim" x="174" y="72" width="64" height="1"/>
+<rect class="clock-rim" x="175" y="73" width="62" height="1"/>
+<rect class="clock-rim" x="175" y="74" width="62" height="1"/>
+<rect class="clock-rim" x="175" y="75" width="62" height="1"/>
+<rect class="clock-rim" x="176" y="76" width="60" height="1"/>
+<rect class="clock-rim" x="176" y="77" width="60" height="1"/>
+<rect class="clock-rim" x="177" y="78" width="58" height="1"/>
+<rect class="clock-rim" x="177" y="79" width="58" height="1"/>
+<rect class="clock-rim" x="178" y="80" width="56" height="1"/>
+<rect class="clock-rim" x="178" y="81" width="56" height="1"/>
+<rect class="clock-rim" x="179" y="82" width="54" height="1"/>
+<rect class="clock-rim" x="180" y="83" width="52" height="1"/>
+<rect class="clock-rim" x="180" y="84" width="52" height="1"/>
+<rect class="clock-rim" x="181" y="85" width="50" height="1"/>
+<rect class="clock-rim" x="182" y="86" width="48" height="1"/>
+<rect class="clock-rim" x="183" y="87" width="46" height="1"/>
+<rect class="clock-rim" x="184" y="88" width="44" height="1"/>
+<rect class="clock-rim" x="185" y="89" width="42" height="1"/>
+<rect class="clock-rim" x="186" y="90" width="40" height="1"/>
+<rect class="clock-rim" x="188" y="91" width="36" height="1"/>
+<rect class="clock-rim" x="189" y="92" width="34" height="1"/>
+<rect class="clock-rim" x="191" y="93" width="30" height="1"/>
+<rect class="clock-rim" x="193" y="94" width="26" height="1"/>
+<rect class="clock-rim" x="195" y="95" width="22" height="1"/>
+<rect class="clock-rim" x="198" y="96" width="16" height="1"/>
+<rect class="clock-face" x="199" y="38" width="14" height="1"/>
+<rect class="clock-face" x="196" y="39" width="20" height="1"/>
+<rect class="clock-face" x="194" y="40" width="24" height="1"/>
+<rect class="clock-face" x="192" y="41" width="28" height="1"/>
+<rect class="clock-face" x="191" y="42" width="30" height="1"/>
+<rect class="clock-face" x="190" y="43" width="32" height="1"/>
+<rect class="clock-face" x="188" y="44" width="36" height="1"/>
+<rect class="clock-face" x="187" y="45" width="38" height="1"/>
+<rect class="clock-face" x="186" y="46" width="40" height="1"/>
+<rect class="clock-face" x="186" y="47" width="40" height="1"/>
+<rect class="clock-face" x="185" y="48" width="42" height="1"/>
+<rect class="clock-face" x="184" y="49" width="44" height="1"/>
+<rect class="clock-face" x="183" y="50" width="46" height="1"/>
+<rect class="clock-face" x="183" y="51" width="46" height="1"/>
+<rect class="clock-face" x="182" y="52" width="48" height="1"/>
+<rect class="clock-face" x="182" y="53" width="48" height="1"/>
+<rect class="clock-face" x="181" y="54" width="50" height="1"/>
+<rect class="clock-face" x="181" y="55" width="50" height="1"/>
+<rect class="clock-face" x="181" y="56" width="50" height="1"/>
+<rect class="clock-face" x="180" y="57" width="52" height="1"/>
+<rect class="clock-face" x="180" y="58" width="52" height="1"/>
+<rect class="clock-face" x="180" y="59" width="52" height="1"/>
+<rect class="clock-face" x="180" y="60" width="52" height="1"/>
+<rect class="clock-face" x="180" y="61" width="52" height="1"/>
+<rect class="clock-face" x="180" y="62" width="52" height="1"/>
+<rect class="clock-face" x="180" y="63" width="52" height="1"/>
+<rect class="clock-face" x="179" y="64" width="54" height="1"/>
+<rect class="clock-face" x="180" y="65" width="52" height="1"/>
+<rect class="clock-face" x="180" y="66" width="52" height="1"/>
+<rect class="clock-face" x="180" y="67" width="52" height="1"/>
+<rect class="clock-face" x="180" y="68" width="52" height="1"/>
+<rect class="clock-face" x="180" y="69" width="52" height="1"/>
+<rect class="clock-face" x="180" y="70" width="52" height="1"/>
+<rect class="clock-face" x="180" y="71" width="52" height="1"/>
+<rect class="clock-face" x="181" y="72" width="50" height="1"/>
+<rect class="clock-face" x="181" y="73" width="50" height="1"/>
+<rect class="clock-face" x="181" y="74" width="50" height="1"/>
+<rect class="clock-face" x="182" y="75" width="48" height="1"/>
+<rect class="clock-face" x="182" y="76" width="48" height="1"/>
+<rect class="clock-face" x="183" y="77" width="46" height="1"/>
+<rect class="clock-face" x="183" y="78" width="46" height="1"/>
+<rect class="clock-face" x="184" y="79" width="44" height="1"/>
+<rect class="clock-face" x="185" y="80" width="42" height="1"/>
+<rect class="clock-face" x="186" y="81" width="40" height="1"/>
+<rect class="clock-face" x="186" y="82" width="40" height="1"/>
+<rect class="clock-face" x="187" y="83" width="38" height="1"/>
+<rect class="clock-face" x="188" y="84" width="36" height="1"/>
+<rect class="clock-face" x="190" y="85" width="32" height="1"/>
+<rect class="clock-face" x="191" y="86" width="30" height="1"/>
+<rect class="clock-face" x="192" y="87" width="28" height="1"/>
+<rect class="clock-face" x="194" y="88" width="24" height="1"/>
+<rect class="clock-face" x="196" y="89" width="20" height="1"/>
+<rect class="clock-face" x="199" y="90" width="14" height="1"/>
+<rect class="clock-tick" x="222" y="61" width="6" height="6"/>
+<rect class="clock-tick" x="203" y="80" width="6" height="6"/>
+<rect class="clock-tick" x="184" y="61" width="6" height="6"/>
+<rect class="clock-tick" x="203" y="42" width="6" height="6"/>
+<g id="handH" class="hand-h"><rect x="204" y="52" width="5" height="14"/></g>
+<g id="handM" class="hand-m"><rect x="204" y="46" width="4" height="20"/></g>
+<rect class="clock-pin" x="201" y="59" width="10" height="10"/>
+<line class="wire" x1="0" y1="10" x2="3" y2="10.4" stroke-width="2"/>
+<line class="wire" x1="3" y1="10.4" x2="6" y2="10.8" stroke-width="2"/>
+<line class="wire" x1="6" y1="10.8" x2="9" y2="11.1" stroke-width="2"/>
+<line class="wire" x1="9" y1="11.1" x2="12" y2="11.5" stroke-width="2"/>
+<line class="wire" x1="12" y1="11.5" x2="15" y2="11.9" stroke-width="2"/>
+<line class="wire" x1="15" y1="11.9" x2="18" y2="12.2" stroke-width="2"/>
+<line class="wire" x1="18" y1="12.2" x2="21" y2="12.6" stroke-width="2"/>
+<line class="wire" x1="21" y1="12.6" x2="24" y2="13" stroke-width="2"/>
+<line class="wire" x1="24" y1="13" x2="27" y2="13.3" stroke-width="2"/>
+<line class="wire" x1="27" y1="13.3" x2="30" y2="13.7" stroke-width="2"/>
+<line class="wire" x1="30" y1="13.7" x2="33" y2="14.1" stroke-width="2"/>
+<line class="wire" x1="33" y1="14.1" x2="36" y2="14.4" stroke-width="2"/>
+<line class="wire" x1="36" y1="14.4" x2="39" y2="14.8" stroke-width="2"/>
+<line class="wire" x1="39" y1="14.8" x2="42" y2="15.1" stroke-width="2"/>
+<line class="wire" x1="42" y1="15.1" x2="45" y2="15.4" stroke-width="2"/>
+<line class="wire" x1="45" y1="15.4" x2="48" y2="15.8" stroke-width="2"/>
+<line class="wire" x1="48" y1="15.8" x2="51" y2="16.1" stroke-width="2"/>
+<line class="wire" x1="51" y1="16.1" x2="54" y2="16.4" stroke-width="2"/>
+<line class="wire" x1="54" y1="16.4" x2="57" y2="16.7" stroke-width="2"/>
+<line class="wire" x1="57" y1="16.7" x2="60" y2="17.1" stroke-width="2"/>
+<line class="wire" x1="60" y1="17.1" x2="63" y2="17.4" stroke-width="2"/>
+<line class="wire" x1="63" y1="17.4" x2="66" y2="17.6" stroke-width="2"/>
+<line class="wire" x1="66" y1="17.6" x2="69" y2="17.9" stroke-width="2"/>
+<line class="wire" x1="69" y1="17.9" x2="72" y2="18.2" stroke-width="2"/>
+<line class="wire" x1="72" y1="18.2" x2="75" y2="18.5" stroke-width="2"/>
+<line class="wire" x1="75" y1="18.5" x2="78" y2="18.7" stroke-width="2"/>
+<line class="wire" x1="78" y1="18.7" x2="81" y2="19" stroke-width="2"/>
+<line class="wire" x1="81" y1="19" x2="84" y2="19.2" stroke-width="2"/>
+<line class="wire" x1="84" y1="19.2" x2="87" y2="19.5" stroke-width="2"/>
+<line class="wire" x1="87" y1="19.5" x2="90" y2="19.7" stroke-width="2"/>
+<line class="wire" x1="90" y1="19.7" x2="93" y2="19.9" stroke-width="2"/>
+<line class="wire" x1="93" y1="19.9" x2="96" y2="20.1" stroke-width="2"/>
+<line class="wire" x1="96" y1="20.1" x2="99" y2="20.3" stroke-width="2"/>
+<line class="wire" x1="99" y1="20.3" x2="102" y2="20.5" stroke-width="2"/>
+<line class="wire" x1="102" y1="20.5" x2="105" y2="20.7" stroke-width="2"/>
+<line class="wire" x1="105" y1="20.7" x2="108" y2="20.9" stroke-width="2"/>
+<line class="wire" x1="108" y1="20.9" x2="111" y2="21" stroke-width="2"/>
+<line class="wire" x1="111" y1="21" x2="114" y2="21.2" stroke-width="2"/>
+<line class="wire" x1="114" y1="21.2" x2="117" y2="21.3" stroke-width="2"/>
+<line class="wire" x1="117" y1="21.3" x2="120" y2="21.4" stroke-width="2"/>
+<line class="wire" x1="120" y1="21.4" x2="123" y2="21.5" stroke-width="2"/>
+<line class="wire" x1="123" y1="21.5" x2="126" y2="21.6" stroke-width="2"/>
+<line class="wire" x1="126" y1="21.6" x2="129" y2="21.7" stroke-width="2"/>
+<line class="wire" x1="129" y1="21.7" x2="132" y2="21.8" stroke-width="2"/>
+<line class="wire" x1="132" y1="21.8" x2="135" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="135" y1="21.9" x2="138" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="138" y1="21.9" x2="141" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="141" y1="21.9" x2="144" y2="22" stroke-width="2"/>
+<line class="wire" x1="144" y1="22" x2="147" y2="22" stroke-width="2"/>
+<line class="wire" x1="147" y1="22" x2="150" y2="22" stroke-width="2"/>
+<line class="wire" x1="150" y1="22" x2="153" y2="22" stroke-width="2"/>
+<line class="wire" x1="153" y1="22" x2="156" y2="22" stroke-width="2"/>
+<line class="wire" x1="156" y1="22" x2="159" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="159" y1="21.9" x2="162" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="162" y1="21.9" x2="165" y2="21.9" stroke-width="2"/>
+<line class="wire" x1="165" y1="21.9" x2="168" y2="21.8" stroke-width="2"/>
+<line class="wire" x1="168" y1="21.8" x2="171" y2="21.7" stroke-width="2"/>
+<line class="wire" x1="171" y1="21.7" x2="174" y2="21.6" stroke-width="2"/>
+<line class="wire" x1="174" y1="21.6" x2="177" y2="21.5" stroke-width="2"/>
+<line class="wire" x1="177" y1="21.5" x2="180" y2="21.4" stroke-width="2"/>
+<line class="wire" x1="180" y1="21.4" x2="183" y2="21.3" stroke-width="2"/>
+<line class="wire" x1="183" y1="21.3" x2="186" y2="21.2" stroke-width="2"/>
+<line class="wire" x1="186" y1="21.2" x2="189" y2="21" stroke-width="2"/>
+<line class="wire" x1="189" y1="21" x2="192" y2="20.9" stroke-width="2"/>
+<line class="wire" x1="192" y1="20.9" x2="195" y2="20.7" stroke-width="2"/>
+<line class="wire" x1="195" y1="20.7" x2="198" y2="20.5" stroke-width="2"/>
+<line class="wire" x1="198" y1="20.5" x2="201" y2="20.3" stroke-width="2"/>
+<line class="wire" x1="201" y1="20.3" x2="204" y2="20.1" stroke-width="2"/>
+<line class="wire" x1="204" y1="20.1" x2="207" y2="19.9" stroke-width="2"/>
+<line class="wire" x1="207" y1="19.9" x2="210" y2="19.7" stroke-width="2"/>
+<line class="wire" x1="210" y1="19.7" x2="213" y2="19.5" stroke-width="2"/>
+<line class="wire" x1="213" y1="19.5" x2="216" y2="19.2" stroke-width="2"/>
+<line class="wire" x1="216" y1="19.2" x2="219" y2="19" stroke-width="2"/>
+<line class="wire" x1="219" y1="19" x2="222" y2="18.7" stroke-width="2"/>
+<line class="wire" x1="222" y1="18.7" x2="225" y2="18.5" stroke-width="2"/>
+<line class="wire" x1="225" y1="18.5" x2="228" y2="18.2" stroke-width="2"/>
+<line class="wire" x1="228" y1="18.2" x2="231" y2="17.9" stroke-width="2"/>
+<line class="wire" x1="231" y1="17.9" x2="234" y2="17.6" stroke-width="2"/>
+<line class="wire" x1="234" y1="17.6" x2="237" y2="17.4" stroke-width="2"/>
+<line class="wire" x1="237" y1="17.4" x2="240" y2="17.1" stroke-width="2"/>
+<line class="wire" x1="240" y1="17.1" x2="243" y2="16.7" stroke-width="2"/>
+<line class="wire" x1="243" y1="16.7" x2="246" y2="16.4" stroke-width="2"/>
+<line class="wire" x1="246" y1="16.4" x2="249" y2="16.1" stroke-width="2"/>
+<line class="wire" x1="249" y1="16.1" x2="252" y2="15.8" stroke-width="2"/>
+<line class="wire" x1="252" y1="15.8" x2="255" y2="15.4" stroke-width="2"/>
+<line class="wire" x1="255" y1="15.4" x2="258" y2="15.1" stroke-width="2"/>
+<line class="wire" x1="258" y1="15.1" x2="261" y2="14.8" stroke-width="2"/>
+<line class="wire" x1="261" y1="14.8" x2="264" y2="14.4" stroke-width="2"/>
+<line class="wire" x1="264" y1="14.4" x2="267" y2="14.1" stroke-width="2"/>
+<line class="wire" x1="267" y1="14.1" x2="270" y2="13.7" stroke-width="2"/>
+<line class="wire" x1="270" y1="13.7" x2="273" y2="13.3" stroke-width="2"/>
+<line class="wire" x1="273" y1="13.3" x2="276" y2="13" stroke-width="2"/>
+<line class="wire" x1="276" y1="13" x2="279" y2="12.6" stroke-width="2"/>
+<line class="wire" x1="279" y1="12.6" x2="282" y2="12.2" stroke-width="2"/>
+<line class="wire" x1="282" y1="12.2" x2="285" y2="11.9" stroke-width="2"/>
+<line class="wire" x1="285" y1="11.9" x2="288" y2="11.5" stroke-width="2"/>
+<line class="wire" x1="288" y1="11.5" x2="291" y2="11.1" stroke-width="2"/>
+<line class="wire" x1="291" y1="11.1" x2="294" y2="10.8" stroke-width="2"/>
+<line class="wire" x1="294" y1="10.8" x2="297" y2="10.4" stroke-width="2"/>
+<line class="wire" x1="297" y1="10.4" x2="300" y2="10" stroke-width="2"/>
+<rect class="wire" x="-2" y="9" width="5" height="3"/>
+<rect class="bulb-glow" x="-5" y="12" width="11" height="10"/>
+<rect class="bulb" x="-2" y="13" width="5" height="6"/>
+<rect class="wire" x="13" y="10.9" width="5" height="3"/>
+<rect class="bulb-glow" x="10" y="13.9" width="11" height="10"/>
+<rect class="bulb" x="13" y="14.9" width="5" height="6"/>
+<rect class="wire" x="28" y="12.7" width="5" height="3"/>
+<rect class="bulb-glow" x="25" y="15.7" width="11" height="10"/>
+<rect class="bulb" x="28" y="16.7" width="5" height="6"/>
+<rect class="wire" x="43" y="14.4" width="5" height="3"/>
+<rect class="bulb-glow" x="40" y="17.4" width="11" height="10"/>
+<rect class="bulb" x="43" y="18.4" width="5" height="6"/>
+<rect class="wire" x="58" y="16.1" width="5" height="3"/>
+<rect class="bulb-glow" x="55" y="19.1" width="11" height="10"/>
+<rect class="bulb" x="58" y="20.1" width="5" height="6"/>
+<rect class="wire" x="73" y="17.5" width="5" height="3"/>
+<rect class="bulb-glow" x="70" y="20.5" width="11" height="10"/>
+<rect class="bulb" x="73" y="21.5" width="5" height="6"/>
+<rect class="wire" x="88" y="18.7" width="5" height="3"/>
+<rect class="bulb-glow" x="85" y="21.7" width="11" height="10"/>
+<rect class="bulb" x="88" y="22.7" width="5" height="6"/>
+<rect class="wire" x="103" y="19.7" width="5" height="3"/>
+<rect class="bulb-glow" x="100" y="22.7" width="11" height="10"/>
+<rect class="bulb" x="103" y="23.7" width="5" height="6"/>
+<rect class="wire" x="118" y="20.4" width="5" height="3"/>
+<rect class="bulb-glow" x="115" y="23.4" width="11" height="10"/>
+<rect class="bulb" x="118" y="24.4" width="5" height="6"/>
+<rect class="wire" x="133" y="20.9" width="5" height="3"/>
+<rect class="bulb-glow" x="130" y="23.9" width="11" height="10"/>
+<rect class="bulb" x="133" y="24.9" width="5" height="6"/>
+<rect class="wire" x="148" y="21" width="5" height="3"/>
+<rect class="bulb-glow" x="145" y="24" width="11" height="10"/>
+<rect class="bulb" x="148" y="25" width="5" height="6"/>
+<rect class="wire" x="163" y="20.9" width="5" height="3"/>
+<rect class="bulb-glow" x="160" y="23.9" width="11" height="10"/>
+<rect class="bulb" x="163" y="24.9" width="5" height="6"/>
+<rect class="wire" x="178" y="20.4" width="5" height="3"/>
+<rect class="bulb-glow" x="175" y="23.4" width="11" height="10"/>
+<rect class="bulb" x="178" y="24.4" width="5" height="6"/>
+<rect class="wire" x="193" y="19.7" width="5" height="3"/>
+<rect class="bulb-glow" x="190" y="22.7" width="11" height="10"/>
+<rect class="bulb" x="193" y="23.7" width="5" height="6"/>
+<rect class="wire" x="208" y="18.7" width="5" height="3"/>
+<rect class="bulb-glow" x="205" y="21.7" width="11" height="10"/>
+<rect class="bulb" x="208" y="22.7" width="5" height="6"/>
+<rect class="wire" x="223" y="17.5" width="5" height="3"/>
+<rect class="bulb-glow" x="220" y="20.5" width="11" height="10"/>
+<rect class="bulb" x="223" y="21.5" width="5" height="6"/>
+<rect class="wire" x="238" y="16.1" width="5" height="3"/>
+<rect class="bulb-glow" x="235" y="19.1" width="11" height="10"/>
+<rect class="bulb" x="238" y="20.1" width="5" height="6"/>
+<rect class="wire" x="253" y="14.4" width="5" height="3"/>
+<rect class="bulb-glow" x="250" y="17.4" width="11" height="10"/>
+<rect class="bulb" x="253" y="18.4" width="5" height="6"/>
+<rect class="wire" x="268" y="12.7" width="5" height="3"/>
+<rect class="bulb-glow" x="265" y="15.7" width="11" height="10"/>
+<rect class="bulb" x="268" y="16.7" width="5" height="6"/>
+<rect class="wire" x="283" y="10.9" width="5" height="3"/>
+<rect class="bulb-glow" x="280" y="13.9" width="11" height="10"/>
+<rect class="bulb" x="283" y="14.9" width="5" height="6"/>
+<rect class="wire" x="298" y="9" width="5" height="3"/>
+<rect class="bulb-glow" x="295" y="12" width="11" height="10"/>
+<rect class="bulb" x="298" y="13" width="5" height="6"/>
+</g>
+<polygon class="cap-l" points="360,124 60,274 60,282 360,132"/>
+<polygon class="cap-r" points="360,124 660,274 660,282 360,132"/>
+<rect class="wall-corner" x="357" y="124" width="5" height="176"/>
+<polygon class="wall-seam-l" points="360,300 60,450 60,444 360,294"/>
+<polygon class="wall-seam-r" points="360,300 660,450 660,444 360,294"/>
+<polygon class="skirting-l" points="360,294 60,444 60,434 360,284"/>
+<polygon class="skirting-r" points="360,294 660,444 660,434 360,284"/>
+<polygon class="fl-a" points="360,300 390,315 360,330 330,315"/>
+<polygon class="fl-b" points="330,315 360,330 330,345 300,330"/>
+<polygon class="fl-a" points="300,330 330,345 300,360 270,345"/>
+<polygon class="fl-b" points="270,345 300,360 270,375 240,360"/>
+<polygon class="fl-a" points="240,360 270,375 240,390 210,375"/>
+<polygon class="fl-b" points="210,375 240,390 210,405 180,390"/>
+<polygon class="fl-a" points="180,390 210,405 180,420 150,405"/>
+<polygon class="fl-b" points="150,405 180,420 150,435 120,420"/>
+<polygon class="fl-a" points="120,420 150,435 120,450 90,435"/>
+<polygon class="fl-b" points="90,435 120,450 90,465 60,450"/>
+<polygon class="fl-b" points="390,315 420,330 390,345 360,330"/>
+<polygon class="fl-a" points="360,330 390,345 360,360 330,345"/>
+<polygon class="fl-b" points="330,345 360,360 330,375 300,360"/>
+<polygon class="fl-a" points="300,360 330,375 300,390 270,375"/>
+<polygon class="fl-b" points="270,375 300,390 270,405 240,390"/>
+<polygon class="fl-a" points="240,390 270,405 240,420 210,405"/>
+<polygon class="fl-b" points="210,405 240,420 210,435 180,420"/>
+<polygon class="fl-a" points="180,420 210,435 180,450 150,435"/>
+<polygon class="fl-b" points="150,435 180,450 150,465 120,450"/>
+<polygon class="fl-a" points="120,450 150,465 120,480 90,465"/>
+<polygon class="fl-a" points="420,330 450,345 420,360 390,345"/>
+<polygon class="fl-b" points="390,345 420,360 390,375 360,360"/>
+<polygon class="fl-a" points="360,360 390,375 360,390 330,375"/>
+<polygon class="fl-b" points="330,375 360,390 330,405 300,390"/>
+<polygon class="fl-a" points="300,390 330,405 300,420 270,405"/>
+<polygon class="fl-b" points="270,405 300,420 270,435 240,420"/>
+<polygon class="fl-a" points="240,420 270,435 240,450 210,435"/>
+<polygon class="fl-b" points="210,435 240,450 210,465 180,450"/>
+<polygon class="fl-a" points="180,450 210,465 180,480 150,465"/>
+<polygon class="fl-b" points="150,465 180,480 150,495 120,480"/>
+<polygon class="fl-b" points="450,345 480,360 450,375 420,360"/>
+<polygon class="fl-a" points="420,360 450,375 420,390 390,375"/>
+<polygon class="fl-b" points="390,375 420,390 390,405 360,390"/>
+<polygon class="fl-a" points="360,390 390,405 360,420 330,405"/>
+<polygon class="fl-b" points="330,405 360,420 330,435 300,420"/>
+<polygon class="fl-a" points="300,420 330,435 300,450 270,435"/>
+<polygon class="fl-b" points="270,435 300,450 270,465 240,450"/>
+<polygon class="fl-a" points="240,450 270,465 240,480 210,465"/>
+<polygon class="fl-b" points="210,465 240,480 210,495 180,480"/>
+<polygon class="fl-a" points="180,480 210,495 180,510 150,495"/>
+<polygon class="fl-a" points="480,360 510,375 480,390 450,375"/>
+<polygon class="fl-b" points="450,375 480,390 450,405 420,390"/>
+<polygon class="fl-a" points="420,390 450,405 420,420 390,405"/>
+<polygon class="fl-b" points="390,405 420,420 390,435 360,420"/>
+<polygon class="fl-a" points="360,420 390,435 360,450 330,435"/>
+<polygon class="fl-b" points="330,435 360,450 330,465 300,450"/>
+<polygon class="fl-a" points="300,450 330,465 300,480 270,465"/>
+<polygon class="fl-b" points="270,465 300,480 270,495 240,480"/>
+<polygon class="fl-a" points="240,480 270,495 240,510 210,495"/>
+<polygon class="fl-b" points="210,495 240,510 210,525 180,510"/>
+<polygon class="fl-b" points="510,375 540,390 510,405 480,390"/>
+<polygon class="fl-a" points="480,390 510,405 480,420 450,405"/>
+<polygon class="fl-b" points="450,405 480,420 450,435 420,420"/>
+<polygon class="fl-a" points="420,420 450,435 420,450 390,435"/>
+<polygon class="fl-b" points="390,435 420,450 390,465 360,450"/>
+<polygon class="fl-a" points="360,450 390,465 360,480 330,465"/>
+<polygon class="fl-b" points="330,465 360,480 330,495 300,480"/>
+<polygon class="fl-a" points="300,480 330,495 300,510 270,495"/>
+<polygon class="fl-b" points="270,495 300,510 270,525 240,510"/>
+<polygon class="fl-a" points="240,510 270,525 240,540 210,525"/>
+<polygon class="fl-a" points="540,390 570,405 540,420 510,405"/>
+<polygon class="fl-b" points="510,405 540,420 510,435 480,420"/>
+<polygon class="fl-a" points="480,420 510,435 480,450 450,435"/>
+<polygon class="fl-b" points="450,435 480,450 450,465 420,450"/>
+<polygon class="fl-a" points="420,450 450,465 420,480 390,465"/>
+<polygon class="fl-b" points="390,465 420,480 390,495 360,480"/>
+<polygon class="fl-a" points="360,480 390,495 360,510 330,495"/>
+<polygon class="fl-b" points="330,495 360,510 330,525 300,510"/>
+<polygon class="fl-a" points="300,510 330,525 300,540 270,525"/>
+<polygon class="fl-b" points="270,525 300,540 270,555 240,540"/>
+<polygon class="fl-b" points="570,405 600,420 570,435 540,420"/>
+<polygon class="fl-a" points="540,420 570,435 540,450 510,435"/>
+<polygon class="fl-b" points="510,435 540,450 510,465 480,450"/>
+<polygon class="fl-a" points="480,450 510,465 480,480 450,465"/>
+<polygon class="fl-b" points="450,465 480,480 450,495 420,480"/>
+<polygon class="fl-a" points="420,480 450,495 420,510 390,495"/>
+<polygon class="fl-b" points="390,495 420,510 390,525 360,510"/>
+<polygon class="fl-a" points="360,510 390,525 360,540 330,525"/>
+<polygon class="fl-b" points="330,525 360,540 330,555 300,540"/>
+<polygon class="fl-a" points="300,540 330,555 300,570 270,555"/>
+<polygon class="fl-a" points="600,420 630,435 600,450 570,435"/>
+<polygon class="fl-b" points="570,435 600,450 570,465 540,450"/>
+<polygon class="fl-a" points="540,450 570,465 540,480 510,465"/>
+<polygon class="fl-b" points="510,465 540,480 510,495 480,480"/>
+<polygon class="fl-a" points="480,480 510,495 480,510 450,495"/>
+<polygon class="fl-b" points="450,495 480,510 450,525 420,510"/>
+<polygon class="fl-a" points="420,510 450,525 420,540 390,525"/>
+<polygon class="fl-b" points="390,525 420,540 390,555 360,540"/>
+<polygon class="fl-a" points="360,540 390,555 360,570 330,555"/>
+<polygon class="fl-b" points="330,555 360,570 330,585 300,570"/>
+<polygon class="fl-b" points="630,435 660,450 630,465 600,450"/>
+<polygon class="fl-a" points="600,450 630,465 600,480 570,465"/>
+<polygon class="fl-b" points="570,465 600,480 570,495 540,480"/>
+<polygon class="fl-a" points="540,480 570,495 540,510 510,495"/>
+<polygon class="fl-b" points="510,495 540,510 510,525 480,510"/>
+<polygon class="fl-a" points="480,510 510,525 480,540 450,525"/>
+<polygon class="fl-b" points="450,525 480,540 450,555 420,540"/>
+<polygon class="fl-a" points="420,540 450,555 420,570 390,555"/>
+<polygon class="fl-b" points="390,555 420,570 390,585 360,570"/>
+<polygon class="fl-a" points="360,570 390,585 360,600 330,585"/>
+<polygon class="plinth-l" points="60,450 360,600 360,613 60,463"/>
+<polygon class="plinth-r" points="360,600 660,450 660,463 360,613"/>
+<rect class="fl-shade" x="358" y="299" width="4" height="3"/>
+<rect class="fl-shade" x="352" y="302" width="4" height="3"/>
+<rect class="fl-shade" x="346" y="305" width="4" height="3"/>
+<rect class="fl-shade" x="340" y="308" width="4" height="3"/>
+<rect class="fl-shade" x="328" y="314" width="4" height="3"/>
+<rect class="fl-shade" x="322" y="317" width="4" height="3"/>
+<rect class="fl-shade" x="310" y="323" width="4" height="3"/>
+<rect class="fl-shade" x="304" y="326" width="4" height="3"/>
+<rect class="fl-shade" x="298" y="329" width="4" height="3"/>
+<rect class="fl-shade" x="286" y="335" width="4" height="3"/>
+<rect class="fl-shade" x="280" y="338" width="4" height="3"/>
+<rect class="fl-shade" x="268" y="344" width="4" height="3"/>
+<rect class="fl-shade" x="262" y="347" width="4" height="3"/>
+<rect class="fl-shade" x="256" y="350" width="4" height="3"/>
+<rect class="fl-shade" x="244" y="356" width="4" height="3"/>
+<rect class="fl-shade" x="238" y="359" width="4" height="3"/>
+<rect class="fl-shade" x="226" y="365" width="4" height="3"/>
+<rect class="fl-shade" x="220" y="368" width="4" height="3"/>
+<rect class="fl-shade" x="214" y="371" width="4" height="3"/>
+<rect class="fl-shade" x="202" y="377" width="4" height="3"/>
+<rect class="fl-shade" x="196" y="380" width="4" height="3"/>
+<rect class="fl-shade" x="184" y="386" width="4" height="3"/>
+<rect class="fl-shade" x="178" y="389" width="4" height="3"/>
+<rect class="fl-shade" x="172" y="392" width="4" height="3"/>
+<rect class="fl-shade" x="160" y="398" width="4" height="3"/>
+<rect class="fl-shade" x="154" y="401" width="4" height="3"/>
+<rect class="fl-shade" x="142" y="407" width="4" height="3"/>
+<rect class="fl-shade" x="136" y="410" width="4" height="3"/>
+<rect class="fl-shade" x="124" y="416" width="4" height="3"/>
+<rect class="fl-shade" x="118" y="419" width="4" height="3"/>
+<rect class="fl-shade" x="112" y="422" width="4" height="3"/>
+<rect class="fl-shade" x="100" y="428" width="4" height="3"/>
+<rect class="fl-shade" x="94" y="431" width="4" height="3"/>
+<rect class="fl-shade" x="82" y="437" width="4" height="3"/>
+<rect class="fl-shade" x="76" y="440" width="4" height="3"/>
+<rect class="fl-shade" x="70" y="443" width="4" height="3"/>
+<rect class="fl-shade" x="364" y="302" width="4" height="3"/>
+<rect class="fl-shade" x="358" y="305" width="4" height="3"/>
+<rect class="fl-shade" x="346" y="311" width="4" height="3"/>
+<rect class="fl-shade" x="340" y="314" width="4" height="3"/>
+<rect class="fl-shade" x="334" y="317" width="4" height="3"/>
+<rect class="fl-shade" x="322" y="323" width="4" height="3"/>
+<rect class="fl-shade" x="316" y="326" width="4" height="3"/>
+<rect class="fl-shade" x="310" y="329" width="4" height="3"/>
+<rect class="fl-shade" x="298" y="335" width="4" height="3"/>
+<rect class="fl-shade" x="292" y="338" width="4" height="3"/>
+<rect class="fl-shade" x="274" y="347" width="4" height="3"/>
+<rect class="fl-shade" x="268" y="350" width="4" height="3"/>
+<rect class="fl-shade" x="256" y="356" width="4" height="3"/>
+<rect class="fl-shade" x="250" y="359" width="4" height="3"/>
+<rect class="fl-shade" x="244" y="362" width="4" height="3"/>
+<rect class="fl-shade" x="232" y="368" width="4" height="3"/>
+<rect class="fl-shade" x="226" y="371" width="4" height="3"/>
+<rect class="fl-shade" x="220" y="374" width="4" height="3"/>
+<rect class="fl-shade" x="208" y="380" width="4" height="3"/>
+<rect class="fl-shade" x="202" y="383" width="4" height="3"/>
+<rect class="fl-shade" x="196" y="386" width="4" height="3"/>
+<rect class="fl-shade" x="184" y="392" width="4" height="3"/>
+<rect class="fl-shade" x="178" y="395" width="4" height="3"/>
+<rect class="fl-shade" x="172" y="398" width="4" height="3"/>
+<rect class="fl-shade" x="160" y="404" width="4" height="3"/>
+<rect class="fl-shade" x="154" y="407" width="4" height="3"/>
+<rect class="fl-shade" x="148" y="410" width="4" height="3"/>
+<rect class="fl-shade" x="136" y="416" width="4" height="3"/>
+<rect class="fl-shade" x="130" y="419" width="4" height="3"/>
+<rect class="fl-shade" x="118" y="425" width="4" height="3"/>
+<rect class="fl-shade" x="112" y="428" width="4" height="3"/>
+<rect class="fl-shade" x="106" y="431" width="4" height="3"/>
+<rect class="fl-shade" x="94" y="437" width="4" height="3"/>
+<rect class="fl-shade" x="88" y="440" width="4" height="3"/>
+<rect class="fl-shade" x="82" y="443" width="4" height="3"/>
+<rect class="fl-shade" x="70" y="449" width="4" height="3"/>
+<rect class="fl-shade" x="364" y="308" width="4" height="3"/>
+<rect class="fl-shade" x="358" y="311" width="4" height="3"/>
+<rect class="fl-shade" x="352" y="314" width="4" height="3"/>
+<rect class="fl-shade" x="334" y="323" width="4" height="3"/>
+<rect class="fl-shade" x="328" y="326" width="4" height="3"/>
+<rect class="fl-shade" x="304" y="338" width="4" height="3"/>
+<rect class="fl-shade" x="280" y="350" width="4" height="3"/>
+<rect class="fl-shade" x="274" y="353" width="4" height="3"/>
+<rect class="fl-shade" x="256" y="362" width="4" height="3"/>
+<rect class="fl-shade" x="250" y="365" width="4" height="3"/>
+<rect class="fl-shade" x="226" y="377" width="4" height="3"/>
+<rect class="fl-shade" x="202" y="389" width="4" height="3"/>
+<rect class="fl-shade" x="196" y="392" width="4" height="3"/>
+<rect class="fl-shade" x="172" y="404" width="4" height="3"/>
+<rect class="fl-shade" x="148" y="416" width="4" height="3"/>
+<rect class="fl-shade" x="142" y="419" width="4" height="3"/>
+<rect class="fl-shade" x="124" y="428" width="4" height="3"/>
+<rect class="fl-shade" x="118" y="431" width="4" height="3"/>
+<rect class="fl-shade" x="94" y="443" width="4" height="3"/>
+<rect class="fl-shade" x="376" y="308" width="4" height="3"/>
+<rect class="fl-shade" x="346" y="323" width="4" height="3"/>
+<rect class="fl-shade" x="316" y="338" width="4" height="3"/>
+<rect class="fl-shade" x="286" y="353" width="4" height="3"/>
+<rect class="fl-shade" x="256" y="368" width="4" height="3"/>
+<rect class="fl-shade" x="226" y="383" width="4" height="3"/>
+<rect class="fl-shade" x="196" y="398" width="4" height="3"/>
+<rect class="fl-shade" x="166" y="413" width="4" height="3"/>
+<rect class="fl-shade" x="136" y="428" width="4" height="3"/>
+<rect class="fl-shade" x="106" y="443" width="4" height="3"/>
+<rect class="fl-shade" x="382" y="311" width="4" height="3"/>
+<rect class="fl-shade" x="376" y="314" width="4" height="3"/>
+<rect class="fl-shade" x="370" y="317" width="4" height="3"/>
+<rect class="fl-shade" x="334" y="335" width="4" height="3"/>
+<rect class="fl-shade" x="298" y="353" width="4" height="3"/>
+<rect class="fl-shade" x="262" y="371" width="4" height="3"/>
+<rect class="fl-shade" x="226" y="389" width="4" height="3"/>
+<rect class="fl-shade" x="190" y="407" width="4" height="3"/>
+<rect class="fl-shade" x="154" y="425" width="4" height="3"/>
+<rect class="fl-shade" x="118" y="443" width="4" height="3"/>
+<rect class="fl-shade" x="88" y="458" width="4" height="3"/>
+<rect class="fl-shade" x="382" y="317" width="4" height="3"/>
+<rect class="fl-shade" x="394" y="317" width="4" height="3"/>
+<rect class="fl-shade" x="388" y="320" width="4" height="3"/>
+<rect class="fl-shade" x="382" y="323" width="4" height="3"/>
+<rect class="fl-shade" x="400" y="320" width="4" height="3"/>
+<rect class="fl-shade" x="394" y="323" width="4" height="3"/>
+<rect class="fl-shade" x="412" y="326" width="4" height="3"/>
+<rect class="fl-shade" x="406" y="329" width="4" height="3"/>
+<rect class="fl-shade" x="400" y="332" width="4" height="3"/>
+<rect class="fl-shade" x="418" y="329" width="4" height="3"/>
+<rect class="fl-shade" x="412" y="332" width="4" height="3"/>
+<rect class="fl-shade" x="424" y="332" width="4" height="3"/>
+<rect class="fl-shade" x="418" y="335" width="4" height="3"/>
+<rect class="fl-shade" x="412" y="338" width="4" height="3"/>
+<rect class="fl-shade" x="430" y="335" width="4" height="3"/>
+<rect class="fl-shade" x="424" y="338" width="4" height="3"/>
+<rect class="fl-shade" x="424" y="344" width="4" height="3"/>
+<rect class="fl-shade" x="418" y="347" width="4" height="3"/>
+<rect class="fl-shade" x="442" y="341" width="4" height="3"/>
+<rect class="fl-shade" x="436" y="344" width="4" height="3"/>
+<rect class="fl-shade" x="448" y="344" width="4" height="3"/>
+<rect class="fl-shade" x="442" y="347" width="4" height="3"/>
+<rect class="fl-shade" x="430" y="353" width="4" height="3"/>
+<rect class="fl-shade" x="448" y="350" width="4" height="3"/>
+<rect class="fl-shade" x="442" y="353" width="4" height="3"/>
+<rect class="fl-shade" x="460" y="350" width="4" height="3"/>
+<rect class="fl-shade" x="454" y="353" width="4" height="3"/>
+<rect class="fl-shade" x="466" y="353" width="4" height="3"/>
+<rect class="fl-shade" x="454" y="359" width="4" height="3"/>
+<rect class="fl-shade" x="472" y="356" width="4" height="3"/>
+<rect class="fl-shade" x="466" y="359" width="4" height="3"/>
+<rect class="fl-shade" x="448" y="368" width="4" height="3"/>
+<rect class="fl-shade" x="478" y="359" width="4" height="3"/>
+<rect class="fl-shade" x="472" y="362" width="4" height="3"/>
+<rect class="fl-shade" x="466" y="365" width="4" height="3"/>
+<rect class="fl-shade" x="478" y="365" width="4" height="3"/>
+<rect class="fl-shade" x="460" y="374" width="4" height="3"/>
+<rect class="fl-shade" x="490" y="365" width="4" height="3"/>
+<rect class="fl-shade" x="484" y="368" width="4" height="3"/>
+<rect class="fl-shade" x="496" y="368" width="4" height="3"/>
+<rect class="fl-shade" x="484" y="374" width="4" height="3"/>
+<rect class="fl-shade" x="472" y="380" width="4" height="3"/>
+<rect class="fl-shade" x="496" y="374" width="4" height="3"/>
+<rect class="fl-shade" x="508" y="374" width="4" height="3"/>
+<rect class="fl-shade" x="502" y="377" width="4" height="3"/>
+<rect class="fl-shade" x="496" y="380" width="4" height="3"/>
+<rect class="fl-shade" x="484" y="386" width="4" height="3"/>
+<rect class="fl-shade" x="514" y="377" width="4" height="3"/>
+<rect class="fl-shade" x="508" y="380" width="4" height="3"/>
+<rect class="fl-shade" x="496" y="386" width="4" height="3"/>
+<rect class="fl-shade" x="514" y="383" width="4" height="3"/>
+<rect class="fl-shade" x="508" y="386" width="4" height="3"/>
+<rect class="fl-shade" x="496" y="392" width="4" height="3"/>
+<rect class="fl-shade" x="526" y="383" width="4" height="3"/>
+<rect class="fl-shade" x="508" y="392" width="4" height="3"/>
+<rect class="fl-shade" x="526" y="389" width="4" height="3"/>
+<rect class="fl-shade" x="508" y="398" width="4" height="3"/>
+<rect class="fl-shade" x="538" y="389" width="4" height="3"/>
+<rect class="fl-shade" x="532" y="392" width="4" height="3"/>
+<rect class="fl-shade" x="526" y="395" width="4" height="3"/>
+<rect class="fl-shade" x="544" y="392" width="4" height="3"/>
+<rect class="fl-shade" x="538" y="395" width="4" height="3"/>
+<rect class="fl-shade" x="520" y="404" width="4" height="3"/>
+<rect class="fl-shade" x="544" y="398" width="4" height="3"/>
+<rect class="fl-shade" x="538" y="401" width="4" height="3"/>
+<rect class="fl-shade" x="556" y="398" width="4" height="3"/>
+<rect class="fl-shade" x="532" y="410" width="4" height="3"/>
+<rect class="fl-shade" x="562" y="401" width="4" height="3"/>
+<rect class="fl-shade" x="556" y="404" width="4" height="3"/>
+<rect class="fl-shade" x="550" y="407" width="4" height="3"/>
+<rect class="fl-shade" x="562" y="407" width="4" height="3"/>
+<rect class="fl-shade" x="574" y="407" width="4" height="3"/>
+<rect class="fl-shade" x="568" y="410" width="4" height="3"/>
+<rect class="fl-shade" x="580" y="410" width="4" height="3"/>
+<rect class="fl-shade" x="574" y="413" width="4" height="3"/>
+<rect class="fl-shade" x="568" y="416" width="4" height="3"/>
+<rect class="fl-shade" x="562" y="419" width="4" height="3"/>
+<rect class="fl-shade" x="586" y="413" width="4" height="3"/>
+<rect class="fl-shade" x="592" y="416" width="4" height="3"/>
+<rect class="fl-shade" x="586" y="419" width="4" height="3"/>
+<rect class="fl-shade" x="580" y="422" width="4" height="3"/>
+<rect class="fl-shade" x="574" y="425" width="4" height="3"/>
+<rect class="fl-shade" x="592" y="422" width="4" height="3"/>
+<rect class="fl-shade" x="604" y="422" width="4" height="3"/>
+<rect class="fl-shade" x="598" y="425" width="4" height="3"/>
+<rect class="fl-shade" x="592" y="428" width="4" height="3"/>
+<rect class="fl-shade" x="610" y="425" width="4" height="3"/>
+<rect class="fl-shade" x="604" y="428" width="4" height="3"/>
+<rect class="fl-shade" x="622" y="431" width="4" height="3"/>
+<rect class="fl-shade" x="616" y="434" width="4" height="3"/>
+<rect class="fl-shade" x="610" y="437" width="4" height="3"/>
+<rect class="fl-shade" x="628" y="434" width="4" height="3"/>
+<rect class="fl-shade" x="622" y="437" width="4" height="3"/>
+<rect class="fl-shade" x="634" y="437" width="4" height="3"/>
+<rect class="fl-shade" x="628" y="440" width="4" height="3"/>
+<rect class="fl-shade" x="622" y="443" width="4" height="3"/>
+<rect class="fl-shade" x="640" y="440" width="4" height="3"/>
+<rect class="fl-shade" x="634" y="443" width="4" height="3"/>
+<rect class="fl-shade" x="634" y="449" width="4" height="3"/>
+<rect class="fl-shade" x="652" y="446" width="4" height="3"/>
+<rect class="fl-shade" x="646" y="449" width="4" height="3"/>
+<polygon class="rug-a" points="332,360 540,464 388,540 180,436"/>
+<polygon class="rug-b" points="332,374 512,464 388,526 208,436"/>
+<rect class="rug-dot" x="339" y="400" width="6" height="6"/>
+<rect class="rug-dot" x="379" y="420" width="6" height="6"/>
+<rect class="rug-dot" x="419" y="440" width="6" height="6"/>
+<rect class="rug-dot" x="459" y="460" width="6" height="6"/>
+<rect class="rug-dot" x="285" y="411" width="6" height="6"/>
+<rect class="rug-dot" x="325" y="431" width="6" height="6"/>
+<rect class="rug-dot" x="365" y="451" width="6" height="6"/>
+<rect class="rug-dot" x="405" y="471" width="6" height="6"/>
+<rect class="rug-dot" x="263" y="438" width="6" height="6"/>
+<rect class="rug-dot" x="303" y="458" width="6" height="6"/>
+<rect class="rug-dot" x="343" y="478" width="6" height="6"/>
+<rect class="rug-dot" x="383" y="498" width="6" height="6"/>
+<ellipse class="shadow" cx="206" cy="403" rx="27" ry="10.8"/>
+<rect class="leaf-l" x="202" y="332" width="12" height="32"/>
+<rect class="leaf" x="184" y="346" width="12" height="28"/>
+<rect class="leaf" x="216" y="342" width="12" height="30"/>
+<rect class="leaf-d" x="174" y="370" width="14" height="24"/>
+<rect class="leaf-d" x="224" y="374" width="14" height="24"/>
+<rect class="leaf-l" x="194" y="316" width="12" height="22"/>
+<rect class="leaf" x="208" y="320" width="10" height="18"/>
+<rect class="leaf-l" x="182" y="326" width="9" height="20"/>
+<rect class="leaf-d" x="220" y="328" width="9" height="18"/>
+<rect class="stem" x="204" y="338" width="4" height="38"/>
+<polygon class="pot" points="180,376 232,376 225,402 187,402"/>
+<polygon class="pot-l" points="180,376 199,376 197,402 187,402"/>
+<rect class="pot-rim" x="178" y="369" width="56" height="9"/>
+<g class="hot" data-room="delivery" tabindex="0" role="button" aria-label="택배 상자 — 체험단·배송 대기 보기">
+<title>택배 상자 · 체험단·배송 대기</title>
+<polygon class="bx-l ol-bx" points="252,370 300,394 300,448 252,424"/>
+<polygon class="bx-r ol-bx" points="300,394 340,374 340,428 300,448"/>
+<polygon class="bx-t ol-bx" points="292,350 340,374 300,394 252,370"/>
+<polygon class="bx-hl" points="292,350 321.8,364.9 281.8,384.9 252,370" stroke="none"/>
+<polygon class="bx-tape" points="314,358 352,379 352,386 314,365"/>
+<polygon class="bx-tape" points="272,374 290,396 290,448 272,426"/>
+<rect class="bx-label" x="278" y="410" width="9" height="6"/>
+<polygon class="bx-l2 ol-bx" points="218,426 258,446 258,486 218,466"/>
+<polygon class="bx-r2 ol-bx" points="258,446 290,430 290,470 258,486"/>
+<polygon class="bx-t2 ol-bx" points="250,410 290,430 258,446 218,426"/>
+<polygon class="bx-hl" points="250,410 274.8,422.4 242.8,438.4 218,426" stroke="none"/>
+<polygon class="bx-tape" points="268,416 300,434 300,439 268,421"/>
+<polygon class="bx-tape" points="235,429 250,448 250,486 235,467"/>
+</g>
+<g class="hot" data-room="life" tabindex="0" role="button" aria-label="스탠드 조명 — 생활·일정 보기">
+<title>스탠드 조명 · 생활·일정</title>
+<polygon class="lamp-pool" points="576,452 680,452 654,474 602,474"/>
+<polygon class="lamp-cone" points="610,344 646,344 680,452 576,452"/>
+<ellipse class="shadow" cx="628" cy="453" rx="18" ry="7"/>
+<rect class="lamp-foot ol-edge" x="615" y="446" width="26" height="6"/>
+<rect class="lamp-pole" x="625" y="340" width="6" height="106"/>
+<polygon class="lamp-shade ol-edge" points="606,340 650,340 643,312 613,312"/>
+<polygon class="lamp-shade-l" points="606,340 626,340 626,312 613,312"/>
+<rect class="lamp-shade-d" x="604" y="336" width="48" height="6"/>
+<rect class="lamp-shade-d" x="619" y="310" width="18" height="5"/>
+</g>
+<g class="hot" data-room="side" tabindex="0" role="button" aria-label="책상과 듀얼 모니터 — 부수입·조사 보기">
+<title>책상 · 부수입·조사 현황</title>
+<ellipse class="shadow" cx="520" cy="454" rx="98" ry="28"/>
+<rect class="leg-l ol-desk" x="491" y="355.5" width="9" height="52"/>
+<rect class="leg-r" x="496" y="355.5" width="4" height="52"/>
+<rect class="leg-l ol-desk" x="601" y="410.5" width="9" height="52"/>
+<rect class="leg-r" x="606" y="410.5" width="4" height="52"/>
+<rect class="leg-l ol-desk" x="541" y="440.5" width="9" height="52"/>
+<rect class="leg-r" x="546" y="440.5" width="4" height="52"/>
+<rect class="leg-l ol-desk" x="431" y="385.5" width="9" height="52"/>
+<rect class="leg-r" x="436" y="385.5" width="4" height="52"/>
+<polygon class="desk-front ol-desk" points="422,379 546,441 546,452 422,390"/>
+<polygon class="desk-front-d ol-desk" points="546,441 618,405 618,416 546,452"/>
+<polygon class="desk-top ol-desk" points="494,343 618,405 546,441 422,379"/>
+<polygon class="desk-hl" points="494,343 528,360 456,396 422,379" stroke="none"/>
+<g transform="matrix(1,0.5,0,-1,491,350.5)">
+<rect class="mon-outline" x="-2" y="-2" width="48" height="50"/>
+<rect class="mon-bezel" x="0" y="0" width="44" height="46"/>
+<rect class="mon-bezel-d" x="40" y="0" width="4" height="46"/>
+<rect class="mon-screen" x="4" y="4" width="35" height="35"/>
+<rect class="mon-ui-2" x="7" y="34" width="28" height="3"/>
+<rect class="mon-ui-3" x="7" y="8" width="28" height="3"/>
+<rect class="mon-ui-1" x="8" y="15" width="4" height="5"/>
+<rect class="mon-ui-2" x="15" y="15" width="4" height="5"/>
+<rect class="mon-ui-1" x="22" y="15" width="4" height="5"/>
+<rect class="mon-ui-2" x="29" y="15" width="4" height="5"/>
+<rect class="mon-ui-3" x="8" y="25" width="19" height="3"/>
+<rect class="mon-ui-3" x="8" y="31" width="11.8" height="3"/>
+<rect class="mon-ui-1" x="25" y="15" width="8" height="8"/>
+</g>
+<rect class="mon-stand" x="509" y="349.5" width="8" height="15"/>
+<rect class="mon-stand" x="502" y="363.5" width="22" height="5"/>
+<g transform="matrix(1,0.5,0,-1,541,375.5)">
+<rect class="mon-outline" x="-2" y="-2" width="50" height="46"/>
+<rect class="mon-bezel" x="0" y="0" width="46" height="42"/>
+<rect class="mon-bezel-d" x="42" y="0" width="4" height="42"/>
+<rect class="mon-screen" x="4" y="4" width="37" height="31"/>
+<rect class="mon-ui-2" x="7" y="30" width="30" height="3"/>
+<rect class="mon-ui-3" x="7" y="8" width="30" height="3"/>
+<rect class="mon-ui-1" x="8" y="15" width="4" height="5"/>
+<rect class="mon-ui-2" x="15" y="15" width="4" height="5"/>
+<rect class="mon-ui-1" x="22" y="15" width="4" height="5"/>
+<rect class="mon-ui-2" x="29" y="15" width="4" height="5"/>
+<rect class="mon-ui-3" x="8" y="25" width="20.4" height="3"/>
+<rect class="mon-ui-3" x="8" y="31" width="12.6" height="3"/>
+<rect class="mon-ui-1" x="27" y="15" width="8" height="8"/>
+</g>
+<rect class="mon-stand" x="560" y="375" width="8" height="15"/>
+<rect class="mon-stand" x="553" y="389" width="22" height="5"/>
+<polygon class="kbd ol-desk" points="526,397 562,415 547,422.5 511,404.5"/>
+<rect class="kbd-key" x="527" y="398.5" width="5" height="3"/>
+<rect class="kbd-key" x="521" y="401.5" width="5" height="3"/>
+<rect class="kbd-key" x="533.6" y="401.8" width="5" height="3"/>
+<rect class="kbd-key" x="527.6" y="404.8" width="5" height="3"/>
+<rect class="kbd-key" x="540.2" y="405.1" width="5" height="3"/>
+<rect class="kbd-key" x="534.2" y="408.1" width="5" height="3"/>
+<rect class="kbd-key" x="546.8" y="408.4" width="5" height="3"/>
+<rect class="kbd-key" x="540.8" y="411.4" width="5" height="3"/>
+<rect class="kbd-key" x="553.4" y="411.7" width="5" height="3"/>
+<rect class="kbd-key" x="547.4" y="414.7" width="5" height="3"/>
+<rect class="mug ol-desk" x="453" y="356" width="14" height="13"/>
+<rect class="mug-top" x="453" y="356" width="14" height="3"/>
+<rect class="mug-d" x="467" y="360" width="4" height="6"/>
+<polygon class="paper ol-desk" points="570,395 590,405 600,399 580,389"/>
+<rect class="paper-line" x="578" y="396" width="10" height="2"/>
+<rect class="paper-line" x="575" y="398" width="8" height="2"/>
+<rect class="pot ol-edge" x="596" y="392" width="12" height="13"/>
+<rect class="pot-rim" x="594" y="388" width="16" height="4"/>
+<rect class="leaf" x="600" y="378" width="5" height="12"/>
+<rect class="leaf-l" x="594" y="375" width="7" height="8"/>
+<rect class="leaf-d" x="605" y="373" width="7" height="9"/>
+</g>
+<g class="hot" data-room="pickle" id="pickle" tabindex="0" role="button" aria-label="피클 캐릭터 — 한마디 바꾸기">
+<title>피클 · 눌러서 한마디 바꾸기</title>
+<ellipse class="ch-shadow" cx="360" cy="548" rx="54" ry="15"/>
+<g class="ch-body-group">
+<rect class="ch-dark" x="326" y="538" width="24" height="8"/>
+<rect class="ch-dark" x="370" y="538" width="24" height="8"/>
+<rect class="ch-body" x="312" y="442" width="96" height="16"/>
+<rect class="ch-light" x="312" y="442" width="96" height="5"/>
+<rect class="ch-dark" x="312" y="453" width="96" height="5"/>
+<rect class="ch-body" x="312" y="453" width="16" height="82"/>
+<rect class="ch-body" x="392" y="453" width="16" height="82"/>
+<rect class="ch-light" x="312" y="453" width="5" height="82"/>
+<rect class="ch-dark" x="403" y="453" width="5" height="82"/>
+<rect class="ch-body" x="312" y="518" width="96" height="17"/>
+<rect class="ch-light" x="312" y="518" width="96" height="4"/>
+<rect class="ch-dark" x="312" y="530" width="96" height="5"/>
+<rect class="ch-face" x="330" y="460" width="60" height="56"/>
+<rect class="ch-eye" x="334" y="472" width="16" height="20"/>
+<rect class="ch-eye" x="370" y="472" width="16" height="20"/>
+<rect class="ch-glint" x="338" y="476" width="6" height="6"/>
+<rect class="ch-glint" x="374" y="476" width="6" height="6"/>
+<rect class="ch-cheek" x="328" y="496" width="10" height="6"/>
+<rect class="ch-cheek" x="382" y="496" width="10" height="6"/>
+<rect class="ch-mouth" x="351" y="498" width="5" height="6"/>
+<rect class="ch-mouth" x="356" y="503" width="9" height="4"/>
+<rect class="ch-mouth" x="365" y="498" width="5" height="6"/>
+<rect class="ch-sprout-d" x="357" y="428" width="6" height="14"/>
+<rect class="ch-sprout" x="340" y="420" width="16" height="8"/>
+<rect class="ch-sprout" x="366" y="416" width="16" height="8"/>
+</g>
+</g>
+<rect class="dust-a" x="296" y="250" width="5" height="5"/>
+<rect class="dust-b" x="470" y="196" width="4" height="4"/>
+<rect class="dust-a" x="600" y="232" width="6" height="6"/>
+<rect class="dust-b" x="240" y="330" width="4" height="4"/>
+<rect class="dust-a" x="620" y="386" width="4" height="4"/>
+<rect class="dust-b" x="420" y="170" width="4" height="4"/>
         </svg>
         <p class="roomhint"><span>방 안을 눌러 이동</span><span>피클을 눌러 한마디</span></p>
       </div>
@@ -805,7 +1996,7 @@ a{color:inherit}
       <div class="heropanel">
         <div class="bubble" id="bubble">
           <span class="bubble-who">🌱 피클</span>
-          <p id="bubbleText">오늘 응모 21건 끝냈어요. 이제 발표만 기다리면 돼요 🌱</p>
+          <p id="bubbleText">오늘 응모 26건 끝냈어요. 픽셀 게임방에서 쉬고 있어요 🌱</p>
         </div>
 
         <div class="wx" id="wxCard" data-room="weather" role="button" tabindex="0" aria-label="오늘 날씨 자세히 보기">
@@ -819,8 +2010,16 @@ a{color:inherit}
 
         <div class="brief">
           <p class="brief-label">오늘의 포인트</p>
-          <p class="brief-main" id="briefMain">기프티콘·설문 21건 응모 완료 · 21:00 KB증권 스탁뷰 첫 알림</p>
+          <p class="brief-main" id="briefMain">기프티콘·설문 26건 완료</p>
           <ul id="briefPoints"></ul>
+          <div class="prog" id="progWrap" hidden>
+            <div class="prog-top">
+              <span class="prog-label" id="progLabel">오늘 응모</span>
+              <span class="prog-num"><b id="progDone">0</b>/<span id="progTotal">0</span></span>
+            </div>
+            <div class="prog-bar" id="progBar" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-label="오늘 응모 진행률"></div>
+            <p class="prog-note" id="progNote"></p>
+          </div>
         </div>
       </div>
 
@@ -844,7 +2043,7 @@ a{color:inherit}
   <main id="sections"></main>
 
   <footer class="footer">
-    <span>마지막 업데이트 <b id="updatedAt">2026-11-30 15:40</b></span>
+    <span>마지막 업데이트 <b id="updatedAt">2026-11-30 16:20</b></span>
     <span class="dot"></span>
     <span id="refreshNote">매일 07:53 아침 브리핑 때 자동 갱신</span>
     <span class="install">홈 화면에 추가 ↗</span>
@@ -887,7 +2086,7 @@ a{color:inherit}
   const items = D.items || [];
   const countBy = (fn) => items.filter(fn).length;
   const stats = [
-    { id:"all",    label:"전체",     n: items.length },
+    { id:"all",    label:"전체",      n: items.length },
     { id:"active", label:"진행 중",   n: countBy(i => i.status === "active") },
     { id:"wait",   label:"대기 중",   n: countBy(i => i.status === "wait") },
     { id:"need",   label:"도움 필요", n: countBy(i => i.status === "need") },
@@ -895,15 +2094,19 @@ a{color:inherit}
   ];
 
   const state = { cat:"all", status:"all", q:"" };
-  let focusedCardId = null;
 
   /* ---------- 헤더/브리핑 ---------- */
   const m = D.meta || {};
-  if(m.appTitle) $("#appTitle").textContent = m.appTitle;
-  if(m.appSubtitle) $("#appSubtitle").textContent = m.appSubtitle;
+  if(m.appTitle) $("title").textContent = m.appTitle;
+  if(m.appSubtitle) $(".brand p").textContent = m.appSubtitle;
   if(m.updatedAt) $("#updatedAt").textContent = m.updatedAt;
   if(m.refreshNote) $("#refreshNote").textContent = m.refreshNote;
   document.title = (m.appTitle || "피클 대시보드");
+
+  const hd = new Date();
+  const DAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+  $("#hudDate").textContent = String(hd.getMonth()+1).padStart(2,"0") + "." +
+    String(hd.getDate()).padStart(2,"0") + " " + DAYS[hd.getDay()];
 
   const w = D.weather || {};
   if(w.tmax != null){
@@ -922,6 +2125,25 @@ a{color:inherit}
   if(D.briefing){
     if(D.briefing.headline) $("#briefMain").textContent = D.briefing.headline;
     $("#briefPoints").innerHTML = (D.briefing.points||[]).map(p => "<li>" + esc(p) + "</li>").join("");
+  }
+
+  /* ---------- 오늘 진행(픽셀 게이지) ---------- */
+  const pr = D.progress;
+  if(pr && pr.total > 0){
+    const box = $("#progWrap"), bar = $("#progBar");
+    box.hidden = false;
+    $("#progLabel").textContent = pr.label || "오늘 응모";
+    $("#progDone").textContent = pr.done;
+    $("#progTotal").textContent = pr.total;
+    bar.setAttribute("aria-valuemax", pr.total);
+    bar.setAttribute("aria-valuenow", pr.done);
+    let html = "";
+    for(let i = 0; i < pr.total; i++){
+      html += '<span class="prog-seg' + (i < pr.done ? " on" : "") + (i === pr.mineIndex ? " me" : "") + '"></span>';
+    }
+    bar.innerHTML = html;
+    if(pr.note) $("#progNote").textContent = pr.note;
+    else $("#progNote").hidden = true;
   }
 
   /* ---------- 피클 한마디 ---------- */
@@ -946,20 +2168,19 @@ a{color:inherit}
   function renderStats(){
     $("#stats").innerHTML = stats.map(s => {
       const on = state.status === s.id ? " on" : "";
-      const short = s.id === "need" ? "도움 필요" : s.label;
       return '<button class="stat' + on + '" type="button" data-status="' + s.id + '" aria-pressed="' + (state.status === s.id) + '">' +
-        '<span class="n">' + s.n + '</span><span class="l">' + esc(short) + '</span></button>';
+        '<span class="n">' + s.n + '</span><span class="l">' + esc(s.label) + '</span></button>';
     }).join("");
   }
 
   /* ---------- 탭 ---------- */
   function renderTabs(){
-    const tabs = [{ id:"all", label:"전체", icon:"✦" }].concat(D.categories || []);
+    const tabs = [{ id:"all", label:"ALL", icon:"" }].concat(D.categories || []);
     $("#tabs").innerHTML = tabs.map(t => {
       const n = t.id === "all" ? items.length : items.filter(i => i.cat === t.id).length;
       const sel = state.cat === t.id;
       return '<button class="tab" type="button" role="tab" data-cat="' + t.id + '" aria-selected="' + sel + '" tabindex="' + (sel ? 0 : -1) + '">' +
-        (t.id === "all" ? "" : esc(t.icon) + " ") + esc(t.label) + '<span class="cnt">' + n + '</span></button>';
+        (t.id === "all" ? "ALL" : esc(t.icon) + " " + esc(t.label)) + '<span class="cnt">' + n + '</span></button>';
     }).join("");
   }
 
@@ -969,7 +2190,7 @@ a{color:inherit}
     const st = STAT[it.status] || { label: it.status, color:"#888", bg:"#eee" };
     const chips = (it.chips || []).map(x => '<span class="chip">' + esc(x) + '</span>').join("");
     return '<article class="card" role="button" tabindex="0" data-id="' + esc(it.id) + '" ' +
-      'style="--accent:' + esc(c.color || "#46A96B") + '" aria-label="' + esc(it.title) + ' 자세히 보기">' +
+      'style="--accent:' + esc(c.color || "#3FA96B") + '" aria-label="' + esc(it.title) + ' 자세히 보기">' +
       '<div class="card-top">' +
         '<span class="card-ico" aria-hidden="true">' + esc(c.icon || "•") + '</span>' +
         '<span class="badge ' + esc(it.status) + '" style="color:' + esc(st.color) + ';background:' + esc(st.bg) + '">' + esc(st.label) + '</span>' +
@@ -998,7 +2219,7 @@ a{color:inherit}
       if(!list.length) return;
       html += '<section class="section" id="sec-' + c.id + '" data-cat="' + c.id + '">' +
         '<div class="sec-head">' +
-          '<span class="sec-ico" style="background:' + esc(c.color) + '1a">' + esc(c.icon) + '</span>' +
+          '<span class="sec-ico" style="background:' + esc(c.color) + '22">' + esc(c.icon) + '</span>' +
           '<h2>' + esc(c.label) + '</h2><span class="cnt">' + list.length + '</span>' +
           '<span class="sec-line"></span>' +
         '</div>' +
@@ -1016,12 +2237,7 @@ a{color:inherit}
   function renderAll(){ renderStats(); renderTabs(); renderSections(); }
 
   /* ---------- 필터 동작 ---------- */
-  function setCat(cat, opts){
-    state.cat = cat;
-    renderTabs();
-    renderSections();
-    if(!(opts && opts.silent)) return;
-  }
+  function setCat(cat){ state.cat = cat; renderTabs(); renderSections(); }
 
   function scrollToCat(cat){
     state.cat = cat;
@@ -1036,14 +2252,22 @@ a{color:inherit}
       el.scrollIntoView({ behavior:"smooth", block:"start" });
       el.classList.add("flash");
       const first = el.querySelector(".card");
-      if(first) setTimeout(() => first.classList.add("flash"), 160);
-      setTimeout(() => { el.classList.remove("flash"); if(first) first.classList.remove("flash"); }, 1900);
+      if(first) setTimeout(() => first.classList.add("flash"), 120);
+      setTimeout(() => { el.classList.remove("flash"); if(first) first.classList.remove("flash"); }, 1700);
     });
   }
 
   /* ---------- 상세 시트 ---------- */
   const sheet = $("#sheet"), backdrop = $("#backdrop");
   let lastFocus = null;
+
+  function showSheet(){
+    sheet.setAttribute("aria-hidden", "false");
+    sheet.classList.add("on");
+    backdrop.classList.add("on");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("#sheetClose").focus({ preventScroll:true }), 60);
+  }
 
   function openSheet(it){
     lastFocus = document.activeElement;
@@ -1056,18 +2280,15 @@ a{color:inherit}
     $("#sheetBody").innerHTML =
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' +
         '<span class="badge" style="color:' + esc(st.color) + ';background:' + esc(st.bg) + '">' + esc(st.label) + '</span>' +
-        '<span class="chip" style="background:' + esc((c.color||"#46A96B")) + '18;color:' + esc(c.color||"#46A96B") + '">' + esc(c.icon||"") + ' ' + esc(c.label||"") + '</span>' +
+        '<span class="chip" style="background:' + esc((c.color||"#3FA96B")) + '22;color:' + esc(c.color||"#3FA96B") + ';border-color:' + esc(c.color||"#3FA96B") + '">' +
+          esc(c.icon||"") + ' ' + esc(c.label||"") + '</span>' +
         (it.chips||[]).map(x => '<span class="chip">' + esc(x) + '</span>').join("") +
       '</div>' +
       (it.sub ? '<p class="sheet-sub">' + esc(it.sub) + '</p>' : '') +
       (rows ? '<dl class="rows">' + rows + '</dl>' : '') +
       (bl ? '<ul class="bullets">' + bl + '</ul>' : '') +
       (it.link ? '<div class="sheet-foot" style="padding:0"><a class="linkbtn" href="' + esc(it.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(it.link.label) + ' ↗</a></div>' : '');
-    sheet.setAttribute("aria-hidden", "false");
-    sheet.classList.add("on");
-    backdrop.classList.add("on");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => $("#sheetClose").focus({ preventScroll:true }), 60);
+    showSheet();
   }
 
   function closeSheet(){
@@ -1095,10 +2316,7 @@ a{color:inherit}
     $("#sheetTitle").textContent = "오늘 날씨";
     $("#sheetBody").innerHTML = '<dl class="rows">' + rows + '</dl>' +
       (ww.tip ? '<ul class="bullets"><li>' + esc(ww.tip) + '</li></ul>' : '');
-    sheet.setAttribute("aria-hidden","false");
-    sheet.classList.add("on"); backdrop.classList.add("on");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => $("#sheetClose").focus({ preventScroll:true }), 60);
+    showSheet();
   }
 
   /* ---------- 토스트 ---------- */
@@ -1121,10 +2339,7 @@ a{color:inherit}
       return;
     }
     const tab = e.target.closest(".tab");
-    if(tab){
-      setCat(tab.dataset.cat);
-      return;
-    }
+    if(tab){ setCat(tab.dataset.cat); return; }
     const card = e.target.closest(".card");
     if(card){
       const it = items.find(i => i.id === card.dataset.id);
@@ -1164,7 +2379,6 @@ a{color:inherit}
     }
   });
 
-  // 검색
   let qTimer = null;
   $("#q").addEventListener("input", (e) => {
     const v = e.target.value;
@@ -1177,7 +2391,7 @@ a{color:inherit}
     }, 130);
   });
 
-  // 방 오브젝트
+  /* ---------- 방 오브젝트 ---------- */
   function activateRoom(role){
     if(role === "pickle"){ nextLine(); return; }
     if(role === "weather"){ openWeather(); return; }
@@ -1194,7 +2408,7 @@ a{color:inherit}
   });
   $("#wxCard").addEventListener("click", openWeather);
 
-  // 테마
+  /* ---------- 테마 ---------- */
   const themeBtn = $("#themeBtn");
   const THEMES = { auto:"🌗", light:"☀️", dark:"🌙" };
   function applyTheme(t){
@@ -1203,7 +2417,7 @@ a{color:inherit}
     themeBtn.setAttribute("aria-label", "테마: " + ({auto:"자동",light:"밝게",dark:"어둡게"}[t]));
     try{ localStorage.setItem("pickle.theme", t); }catch(_){}
     const dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#16161A" : "#FBF6EE");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#12131A" : "#FBF3E0");
   }
   let savedTheme = "auto";
   try{ savedTheme = localStorage.getItem("pickle.theme") || "auto"; }catch(_){}
@@ -1214,26 +2428,23 @@ a{color:inherit}
     applyTheme(next);
   });
 
-  // 시계 바늘
+  /* ---------- 벽시계 ---------- */
   const handH = $("#handH"), handM = $("#handM");
   function tick(){
     if(!handH) return;
     const d = new Date();
     const h = d.getHours() % 12, mm = d.getMinutes();
-    handH.setAttribute("transform", "rotate(" + (-(h * 30 + mm * 0.5)) + " 230 165)");
-    handM.setAttribute("transform", "rotate(" + (-(mm * 6)) + " 230 165)");
+    handH.setAttribute("transform", "rotate(" + (-(h * 30 + mm * 0.5)) + " 236 108)");
+    handM.setAttribute("transform", "rotate(" + (-(mm * 6)) + " 236 108)");
   }
   tick(); setInterval(tick, 20000);
 
-  // 툴바 그림자
+  /* ---------- 툴바 그림자 ---------- */
   const tb = $("#toolbar");
-  const onScroll = () => {
-    const r = tb.getBoundingClientRect();
-    tb.classList.toggle("stuck", r.top <= 1);
-  };
+  const onScroll = () => { tb.classList.toggle("stuck", tb.getBoundingClientRect().top <= 1); };
   window.addEventListener("scroll", onScroll, { passive:true });
 
-  // 설치 안내
+  /* ---------- 설치 안내 ---------- */
   const isStandalone = window.navigator.standalone === true ||
     window.matchMedia("(display-mode: standalone)").matches;
   if(isStandalone){
