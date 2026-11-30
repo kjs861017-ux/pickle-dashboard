@@ -2459,8 +2459,8 @@ a{color:inherit}
     if(!handH) return;
     const d = new Date();
     const h = d.getHours() % 12, mm = d.getMinutes();
-    handH.setAttribute("transform", "rotate(" + (-(h * 30 + mm * 0.5)) + " 236 108)");
-    handM.setAttribute("transform", "rotate(" + (-(mm * 6)) + " 236 108)");
+    handH.setAttribute("transform", "rotate(" + (h * 30 + mm * 0.5) + " 206 64)");
+    handM.setAttribute("transform", "rotate(" + (mm * 6) + " 206 64)");
   }
   tick(); setInterval(tick, 20000);
 
