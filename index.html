@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>피클 대시보드</title>
 <meta name="description" content="오늘 챙길 것만 모은 개인 대시보드">
-<meta name="theme-color" content="#FBF3E0">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -30,18 +30,18 @@
 
 /* ============================== tokens ============================== */
 :root{
-  --bg:#FBF3E0;
-  --bg-2:#F4E7CC;
-  --card:#FFFCF3;
-  --card-2:#FFF6E2;
-  --ink:#2A241C;
-  --ink-2:#61533E;
-  --ink-3:#94836B;
-  --edge:#3B2F21;
-  --edge-soft:#D9C6A6;
-  --shadow:#CBB794;
+  --bg:#FFFFFF;
+  --bg-2:#F1F5F9;
+  --card:#FFFFFF;
+  --card-2:#F8FAFC;
+  --ink:#0F172A;
+  --ink-2:#475569;
+  --ink-3:#94A3B8;
+  --edge:#1E293B;
+  --edge-soft:#CBD5E1;
+  --shadow:#CBD5E1;
   --bev-l:#FFFFFF;
-  --bev-d:#F0E1C6;
+  --bev-d:#F1F5F9;
   --green:#3FA96B;
   --green-d:#2A7A4C;
   --green-l:#DFF3E5;
@@ -50,107 +50,107 @@
   --grape:#8A6BD0;
   --gold:#E0A72E;
   --red:#D1462F;
-  --done:#5E7A8C;
+  --done:#64748B;
   --st-active:#2E9E63;--st-active-bg:#E1F4E8;
   --st-wait:#B26C0A;--st-wait-bg:#FCEBCB;
   --st-need:#C33A25;--st-need-bg:#FCE1DA;
-  --st-done:#546E7F;--st-done-bg:#E4EDF1;
+  --st-done:#64748B;--st-done-bg:#EEF2F7;
   --ok:#2E9E63;
   --warn:#C07A12;
-  --toolbar:rgba(251,243,224,.92);
+  --toolbar:rgba(255,255,255,.92);
   --font-px:"Galmuri","DungGeunMo",ui-monospace,SFMono-Regular,Menlo,monospace;
 
   /* room — light */
-  --wall-l:#F7E8CD;
-  --wall-r:#EEDAB8;
-  --wall-corner:#DCC49E;
-  --cap-l:#E4CDA6;
-  --cap-r:#D6BC93;
-  --brick:#F1DFC1;
-  --brick-r:#E7D0AC;
-  --seam:#D8BF98;
-  --skirt-l:#E9D3AE;
-  --skirt-r:#DFC69F;
-  --fl-a:#E8D2AC;
-  --fl-b:#DFC59C;
-  --fl-seam:#CFAF83;
-  --fl-shade:rgba(122,86,44,.16);
-  --plinth-l:#C9A87B;
-  --plinth-r:#BC9A6F;
-  --win-outer:#8A6440;
-  --win-frame:#B98B5C;
+  --wall-l:#FFFFFF;
+  --wall-r:#F1F5F9;
+  --wall-corner:#E2E8F0;
+  --cap-l:#E2E8F0;
+  --cap-r:#CBD5E1;
+  --brick:#FFFFFF;
+  --brick-r:#F8FAFC;
+  --seam:#E2E8F0;
+  --skirt-l:#E2E8F0;
+  --skirt-r:#CBD5E1;
+  --fl-a:#FFFFFF;
+  --fl-b:#EEF2F7;
+  --fl-seam:#DDE5EE;
+  --fl-shade:rgba(30,41,59,.10);
+  --plinth-l:#CBD5E1;
+  --plinth-r:#94A3B8;
+  --win-outer:#334155;
+  --win-frame:#CBD5E1;
   --win-glass:#A9E7F6;
   --win-sun:#FFD466;
   --win-cloud:#FFFFFF;
   --win-moon:#F6E7A6;
   --win-star:#FFFFFF;
   --win-glint:#FFFFFF;
-  --win-sill:#C89B6A;
-  --win-sill-top:#E0B98C;
-  --cal-body:#FFFDF6;
+  --win-sill:#CBD5E1;
+  --win-sill-top:#F1F5F9;
+  --cal-body:#FFFFFF;
   --cal-head:#EF8455;
-  --cal-ring:#8A6440;
-  --cal-day:#E4D3B4;
+  --cal-ring:#94A3B8;
+  --cal-day:#E2E8F0;
   --cal-today:#3FA96B;
-  --cal-line:#E7D8BC;
-  --cal-shadow:#DCC59F;
-  --clock-rim:#8A6440;
-  --clock-face:#FFFDF6;
-  --clock-tick:#C9B191;
-  --clock-hand:#5C4A34;
-  --clock-pin:#B99A72;
-  --wire:#C7AC83;
+  --cal-line:#EEF2F7;
+  --cal-shadow:#CBD5E1;
+  --clock-rim:#334155;
+  --clock-face:#FFFFFF;
+  --clock-tick:#CBD5E1;
+  --clock-hand:#1E293B;
+  --clock-pin:#94A3B8;
+  --wire:#CBD5E1;
   --bulb:#FFE59B;
   --bulb-glow:rgba(255,220,140,.22);
-  --rug-a:#F5BFC7;
-  --rug-b:#FBDDE2;
-  --rug-dot:#F0A7B3;
-  --pot:#E49A73;
-  --pot-l:#F2B18D;
-  --pot-rim:#C97F5B;
+  --rug-a:#FBCFE8;
+  --rug-b:#FCE7F3;
+  --rug-dot:#F9A8D4;
+  --pot:#F1F5F9;
+  --pot-l:#FFFFFF;
+  --pot-rim:#CBD5E1;
   --leaf:#59B36B;
   --leaf-d:#3E8F55;
   --leaf-l:#8CD79A;
   --stem:#3E8F55;
-  --bx-t:#EDBF8C;
-  --bx-l:#D9A46B;
-  --bx-r:#C48C54;
-  --bx-t2:#E7B47C;
-  --bx-l2:#D19A61;
-  --bx-r2:#B9834B;
-  --bx-tape:#F7E6C8;
-  --bx-label:#FFF6E2;
-  --bx-hl:#F6D5AA;
-  --bx-out:#8A5F35;
-  --desk-top:#E3AC72;
-  --desk-hl:#F2C594;
-  --desk-out:#7A4F28;
-  --desk-front:#C48C54;
-  --desk-front-d:#A97442;
-  --leg-l:#B5804A;
-  --leg-r:#946634;
-  --mon-bezel:#3B4753;
-  --mon-bezel-d:#2A333C;
-  --mon-screen:#26313B;
+  --bx-t:#FFFFFF;
+  --bx-l:#F1F5F9;
+  --bx-r:#E2E8F0;
+  --bx-t2:#F8FAFC;
+  --bx-l2:#E9EEF5;
+  --bx-r2:#D8E1EC;
+  --bx-tape:#CBD5E1;
+  --bx-label:#F1F5F9;
+  --bx-hl:#FFFFFF;
+  --bx-out:#94A3B8;
+  --desk-top:#F8FAFC;
+  --desk-hl:#FFFFFF;
+  --desk-out:#64748B;
+  --desk-front:#F1F5F9;
+  --desk-front-d:#E2E8F0;
+  --leg-l:#CBD5E1;
+  --leg-r:#94A3B8;
+  --mon-bezel:#334155;
+  --mon-bezel-d:#1E293B;
+  --mon-screen:#1E293B;
   --mon-ui-1:#7CE38B;
-  --mon-ui-2:#8FA9BF;
-  --mon-ui-3:#4C6274;
-  --mon-stand:#59666F;
-  --kbd:#D6D9D2;
-  --kbd-key:#F3F4EF;
-  --mug:#FFF9EC;
-  --mug-top:#F0DFC4;
-  --mug-d:#DCC9AA;
-  --paper:#FFFDF6;
-  --paper-line:#D9CBB2;
-  --lamp-pool:rgba(255,206,120,.34);
-  --lamp-cone:rgba(255,206,120,.15);
-  --lamp-foot:#8A6A45;
-  --lamp-pole:#A98457;
-  --lamp-shade:#FFCF7C;
-  --lamp-shade-l:#FFE7B4;
-  --lamp-shade-d:#E0A74E;
-  --ch-face:#FFF8E6;
+  --mon-ui-2:#94A3B8;
+  --mon-ui-3:#475569;
+  --mon-stand:#94A3B8;
+  --kbd:#E2E8F0;
+  --kbd-key:#FFFFFF;
+  --mug:#FFFFFF;
+  --mug-top:#E2E8F0;
+  --mug-d:#CBD5E1;
+  --paper:#FFFFFF;
+  --paper-line:#CBD5E1;
+  --lamp-pool:rgba(255,206,120,.30);
+  --lamp-cone:rgba(255,206,120,.14);
+  --lamp-foot:#94A3B8;
+  --lamp-pole:#CBD5E1;
+  --lamp-shade:#FFFFFF;
+  --lamp-shade-l:#F8FAFC;
+  --lamp-shade-d:#CBD5E1;
+  --ch-face:#FFFFFF;
   --ch-body:#5BB86F;
   --ch-light:#8AD79B;
   --ch-dark:#3E8F55;
@@ -160,10 +160,10 @@
   --ch-mouth:#1D2B22;
   --ch-sprout:#7CC98F;
   --ch-sprout-d:#4F9C67;
-  --ch-shadow:rgba(120,85,50,.18);
-  --shadow-soft:rgba(120,85,50,.16);
-  --dust-a:rgba(255,228,166,.85);
-  --dust-b:rgba(160,214,180,.75);
+  --ch-shadow:rgba(15,23,42,.16);
+  --shadow-soft:rgba(15,23,42,.13);
+  --dust-a:rgba(148,163,184,.55);
+  --dust-b:rgba(94,234,168,.55);
 }
 :root[data-theme="dark"],@media (prefers-color-scheme: dark){}
 :root[data-theme="dark"]{
@@ -594,7 +594,7 @@ a{color:inherit}
   white-space:nowrap;letter-spacing:-.01em;
 }
 .tab:active{transform:translate(1px,1px);box-shadow:1px 1px 0 0 var(--shadow)}
-.tab[aria-selected="true"]{background:var(--green);color:#FFFDF3;border-color:var(--edge);box-shadow:2px 2px 0 0 var(--shadow)}
+.tab[aria-selected="true"]{background:var(--green);color:#FFFFFF;border-color:var(--edge);box-shadow:2px 2px 0 0 var(--shadow)}
 :root[data-theme="dark"] .tab[aria-selected="true"]{color:#0C1310}
 .tab .cnt{font-size:9px;opacity:.75;margin-left:3px}
 
@@ -665,7 +665,7 @@ a{color:inherit}
 .empty .e-ico{font-size:30px;display:block;margin-bottom:8px}
 .empty p{font-size:12.5px;line-height:1.6}
 .empty button{
-  margin-top:12px;font-family:var(--font-px);font-size:10.5px;color:#FFFDF3;
+  margin-top:12px;font-family:var(--font-px);font-size:10.5px;color:#FFFFFF;
   background:var(--green-d);border:2px solid var(--edge);padding:6px 10px;
 }
 
@@ -685,7 +685,7 @@ a{color:inherit}
 
 /* ============================== sheet ============================== */
 .backdrop{
-  position:fixed;inset:0;z-index:80;background:rgba(30,22,12,.46);
+  position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.45);
   opacity:0;pointer-events:none;transition:opacity .2s steps(3,end);
 }
 .backdrop.on{opacity:1;pointer-events:auto}
@@ -731,7 +731,7 @@ a{color:inherit}
 .bullets li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;background:var(--green)}
 .linkbtn{
   display:flex;align-items:center;justify-content:center;gap:6px;
-  background:var(--green);color:#FFFDF3;font-family:var(--font-px);font-size:11px;
+  background:var(--green);color:#FFFFFF;font-family:var(--font-px);font-size:11px;
   border:2px solid var(--edge);padding:11px;text-decoration:none;letter-spacing:-.01em;
   box-shadow:3px 3px 0 0 var(--shadow);
 }
@@ -2442,7 +2442,7 @@ a{color:inherit}
     themeBtn.setAttribute("aria-label", "테마: " + ({auto:"자동",light:"밝게",dark:"어둡게"}[t]));
     try{ localStorage.setItem("pickle.theme", t); }catch(_){}
     const dark = t === "dark" || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#12131A" : "#FBF3E0");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#12131A" : "#FFFFFF");
   }
   let savedTheme = "auto";
   try{ savedTheme = localStorage.getItem("pickle.theme") || "auto"; }catch(_){}
