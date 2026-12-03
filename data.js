@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-03 07:55",
+    updatedAt: "2026-12-03 10:18",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -127,6 +127,22 @@ window.DASHBOARD_DATA = {
     },
 
     /* ---------------- 이벤트 · 기프티콘 ---------------- */
+    {
+      id: "dec03-events",
+      cat: "event",
+      status: "done",
+      title: "12/3 응모 완료 1건",
+      sub: "핫딜헌터 1 (GS건설 자이 매거진)",
+      chips: ["12/3", "1건"],
+      rows: [
+        ["핫딜헌터 (10:05)", "1건 · GS건설 자이 매거진 '미래의 나의 일상을 부탁해' (~12/13 · GS25 5천원 100명 등)"],
+        ["합계", "1건"]
+      ],
+      bullets: [
+        "오전 10시 핫딜헌터 점검에서 무로그인·무공유 조건에 맞는 GS건설 자이 매거진 이벤트 1건을 응모 완료했습니다.",
+        "KTL 웹진 구독 이벤트는 기존 이메일이 이미 구독 중이라 제외됐어요."
+      ]
+    },
     {
       id: "dec02-win",
       cat: "event",
