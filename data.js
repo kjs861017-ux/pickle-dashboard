@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-04 07:55",
+    updatedAt: "2026-12-04 10:15",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -33,13 +33,13 @@ window.DASHBOARD_DATA = {
     tip: "아침 2℃로 쌀쌀하지만 낮엔 11℃ · 비 없이 맑아요 (주말 비 예보)"
   },
 
-  /* 어제(12/3) 응모 게이지 — total 칸 중 done 칸 채움 */
+  /* 오늘(12/4) 응모 게이지 — total 칸 중 done 칸 채움 */
   progress: {
-    label: "12/3 응모",
-    done: 6,
-    total: 6,
-    mineIndex: 6,
-    note: "핫딜헌터 1 · 슈투 1 · 돈버는개굴이 4건 모두 피클이 완료"
+    label: "12/4 응모",
+    done: 1,
+    total: 1,
+    mineIndex: 1,
+    note: "핫딜헌터 1건(한국과총 10대 과학기술뉴스) 피클이 완료"
   },
 
   briefing: {
