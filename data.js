@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-05 06:55",
+    updatedAt: "2026-12-05 10:12",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -36,10 +36,10 @@ window.DASHBOARD_DATA = {
   /* 오늘(12/5) 응모 게이지 — total 칸 중 done 칸 채움 */
   progress: {
     label: "12/5 응모",
-    done: 0,
-    total: 0,
+    done: 3,
+    total: 3,
     mineIndex: 0,
-    note: "어제(12/4) 16건 완료 · 오늘 10:00 핫딜헌터부터 6개 채널 순차 점검 예정"
+    note: "어제(12/4) 16건 완료 · 오늘 10:00 핫딜헌터 3건 응모 완료 (서초 10대 뉴스·광주교통공사 2건)"
   },
 
   briefing: {
