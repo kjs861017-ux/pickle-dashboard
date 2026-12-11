@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-11 12:31",
+    updatedAt: "2026-12-11 12:45",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -71,6 +71,30 @@ window.DASHBOARD_DATA = {
     { id: "wait",   label: "대기 중",   color: "#C07A12", bg: "#FDF0D8" },
     { id: "need",   label: "도움 필요", color: "#D1462F", bg: "#FDE6E1" },
     { id: "done",   label: "완료",      color: "#5E7A8C", bg: "#E7EEF2" }
+  ],
+
+  /* 기프티콘 당첨 발표 · 발송 캘린더 */
+  calendarEvents: [
+    { date: "2026-12-01", title: "AI 불씨 1주차 눈뜸퀴즈", reward: "CU 모바일상품권 3,000원", note: "당첨 수령 완료", status: "win" },
+    { date: "2026-12-02", title: "경남교육 온라인 이벤트", reward: "네이버페이 10,000원", note: "당첨 수령 완료", status: "win" },
+    { date: "2026-12-07", title: "서울시농수산식품공사 만족도 조사", reward: "서울사랑상품권 5,000원", note: "당첨 · 서울Pay+ 등록 완료", status: "win" },
+    { date: "2026-12-07", title: "구해줘아파트닷컴 이벤트", reward: "메가커피 아메리카노(HOT) 1잔", note: "당첨 · 12/9 배송완료", status: "win" },
+    { date: "2026-12-14", title: "국가가뭄정보포털 이벤트", reward: "기프티콘 추첨", note: "발표 예정", status: "wait" },
+    { date: "2026-12-16", title: "제주인놀다 이용자 만족도 조사", reward: "CU 모바일 5,000원 (선착순 400명)", note: "발송 예정", status: "wait" },
+    { date: "2026-12-16", title: "부산시설공단 SNS 만족도 조사", reward: "커피·디저트 15,000원 (100명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-18", title: "식품안전정보원 식품이력퀴즈", reward: "아이스아메리카노 (100명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-18", title: "코레일 철도역 이벤트", reward: "기프티콘 추첨", note: "발표 예정", status: "wait" },
+    { date: "2026-12-21", title: "EBS AI이솦 11월 역량 진단", reward: "GS25 5,000원 (전원 증정)", note: "발표 · 10일 내 수령정보 입력", status: "wait" },
+    { date: "2026-12-21", title: "스마트 양평톡톡 만족도 조사", reward: "네페 10,000원(300명) / 30,000원(30명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-21", title: "부산항만공사 부산항 10대 성과 투표", reward: "커피 기프티콘 (100명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-22", title: "사학연금공단 홍보성과측정 설문", reward: "투썸 아메리카노 (300명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-22", title: "아르떼라이브러리 개편 만족도 조사", reward: "네페 1만·5천·메가커피 (165명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-23", title: "경기아트센터 이벤트", reward: "기프티콘 추첨 (200명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-24", title: "문화체육관광부 K-공감 만족도 조사", reward: "배민 3만원(10명)+1만원(170명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-24", title: "서울시·다음 2026 서울시 10대 뉴스", reward: "BBQ/투썸 (350명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-27", title: "가톨릭신문·가톨릭굿뉴스 12월 POLL", reward: "커피 쿠폰 추첨", note: "결과 게재 예정", status: "wait" },
+    { date: "2026-12-31", title: "교육부 청년의 오늘이 더 빛날 수 있도록", reward: "기프티콘 추첨", note: "발표 예정", status: "wait" },
+    { date: "2027-01-14", title: "한국여성정책연구원 성인지 통계 퀴즈", reward: "기프티콘 추첨 (30명)", note: "발표 예정", status: "wait" }
   ],
 
   items: [
