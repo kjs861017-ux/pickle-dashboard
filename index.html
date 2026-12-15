@@ -982,6 +982,12 @@ a{color:inherit}
 }
 .act-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 0 var(--shadow)}
 .act-btn.primary{background:var(--green);color:#fff;border-color:var(--green-d)}
+.hide-done-btn{
+  flex:0 0 auto;font-family:var(--font-px);font-size:9.5px;line-height:1.2;
+  padding:6px 10px;border:2px solid var(--edge-soft);background:var(--card);color:var(--ink-2);
+  cursor:pointer;white-space:nowrap;
+}
+.hide-done-btn.on{border-color:var(--edge);background:var(--ink);color:var(--card)}
 .cal-empty-day{font-size:11.5px;color:var(--ink-3);padding:4px 2px}
 </style>
 </head>
@@ -2177,6 +2183,7 @@ a{color:inherit}
       <button class="clear" id="clearQ" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+    <button class="hide-done-btn" id="hideDoneBtn" type="button" aria-pressed="false">🙈 완료 숨김</button>
   </div>
 
   <!-- ░░ sections ░░ -->
@@ -2233,7 +2240,9 @@ a{color:inherit}
     { id:"done",   label:"완료",      n: countBy(i => i.status === "done") }
   ];
 
-  const state = { cat:"all", status:"all", q:"" };
+  let savedHideDone = false;
+  try{ savedHideDone = localStorage.getItem("pickle.hideDone") === "1"; }catch(_){}
+  const state = { cat:"all", status:"all", q:"", hideDone: savedHideDone };
 
   /* ---------- 헤더/브리핑 ---------- */
   const m = D.meta || {};
@@ -2306,11 +2315,25 @@ a{color:inherit}
 
   /* ---------- 요약 카운터 ---------- */
   function renderStats(){
-    $("#stats").innerHTML = stats.map(s => {
+    const curStats = [
+      { id:"all",    label:"전체",      n: items.length },
+      { id:"active", label:"진행 중",   n: countBy(i => i.status === "active") },
+      { id:"wait",   label:"대기 중",   n: countBy(i => i.status === "wait") },
+      { id:"need",   label:"도움 필요", n: countBy(i => i.status === "need") },
+      { id:"done",   label:"완료",      n: countBy(i => i.status === "done") }
+    ];
+    $("#stats").innerHTML = curStats.map(s => {
       const on = state.status === s.id ? " on" : "";
       return '<button class="stat' + on + '" type="button" data-status="' + s.id + '" aria-pressed="' + (state.status === s.id) + '">' +
         '<span class="n">' + s.n + '</span><span class="l">' + esc(s.label) + '</span></button>';
     }).join("");
+  }
+  function syncHideDoneBtn(){
+    const btn = $("#hideDoneBtn");
+    if(!btn) return;
+    btn.classList.toggle("on", state.hideDone);
+    btn.setAttribute("aria-pressed", state.hideDone ? "true" : "false");
+    btn.textContent = state.hideDone ? "👁️ 완료 보기" : "🙈 완료 숨김";
   }
 
   /* ---------- 탭 ---------- */
@@ -2343,6 +2366,7 @@ a{color:inherit}
   }
 
   function match(it){
+    if(state.hideDone && state.status !== "done" && it.status === "done") return false;
     if(state.status !== "all" && it.status !== state.status) return false;
     if(!state.q) return true;
     const hay = [it.title, it.sub, (it.chips||[]).join(" "), (it.rows||[]).map(r => r.join(" ")).join(" "), (it.bullets||[]).join(" "), (CAT[it.cat]||{}).label]
@@ -2374,7 +2398,7 @@ a{color:inherit}
     $("#sections").innerHTML = html;
   }
 
-  function renderAll(){ renderStats(); renderCalendar(); renderTabs(); renderSections(); }
+  function renderAll(){ renderStats(); renderCalendar(); renderTabs(); syncHideDoneBtn(); renderSections(); }
 
   /* ---------- 기프티콘 발표 달력 ---------- */
   const calEvents = D.calendarEvents || [];
@@ -2611,9 +2635,18 @@ a{color:inherit}
     }
     const reset = e.target.closest("#resetFilter");
     if(reset){
-      state.cat = "all"; state.status = "all"; state.q = "";
+      state.cat = "all"; state.status = "all"; state.q = ""; state.hideDone = false;
+      try{ localStorage.setItem("pickle.hideDone", "0"); }catch(_){}
       $("#q").value = ""; $("#searchBox").classList.remove("has-value");
       renderAll();
+      return;
+    }
+    const hdBtn = e.target.closest("#hideDoneBtn");
+    if(hdBtn){
+      state.hideDone = !state.hideDone;
+      try{ localStorage.setItem("pickle.hideDone", state.hideDone ? "1" : "0"); }catch(_){}
+      syncHideDoneBtn();
+      renderSections();
       return;
     }
     if(e.target.closest("#clearQ")){
