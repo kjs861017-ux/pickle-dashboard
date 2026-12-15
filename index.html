@@ -965,6 +965,23 @@ a{color:inherit}
 .cal-ev-st.win{color:var(--st-active);background:var(--st-active-bg)}
 .cal-ev-st.done{color:var(--st-done);background:var(--st-done-bg)}
 .cal-ev-st.lose{color:var(--st-done);background:var(--st-done-bg)}
+.cal-ev-actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.cal-act-btn{
+  font-family:var(--font-px);font-size:8.5px;line-height:1.2;padding:3px 7px;
+  border:1.5px solid var(--edge-soft);background:var(--card);color:var(--ink-2);cursor:pointer;
+}
+.cal-act-btn:active{transform:translate(1px,1px)}
+.cal-act-btn.on{border-color:var(--edge);background:var(--ink);color:var(--card);font-weight:700}
+.cal-act-btn.win.on{border-color:var(--green-d);background:var(--green);color:#fff}
+.cal-act-btn.lose.on{border-color:var(--st-done);background:var(--st-done);color:#fff}
+.sheet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:2px dashed var(--edge-soft)}
+.act-btn{
+  font-family:var(--font-px);font-size:10px;line-height:1.2;padding:8px 12px;
+  border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;
+  box-shadow:2px 2px 0 0 var(--shadow);
+}
+.act-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 0 var(--shadow)}
+.act-btn.primary{background:var(--green);color:#fff;border-color:var(--green-d)}
 .cal-empty-day{font-size:11.5px;color:var(--ink-3);padding:4px 2px}
 </style>
 </head>
@@ -2426,15 +2443,21 @@ a{color:inherit}
       (calState.sel === todayIso ? " (오늘)" : "");
     const ST_TXT = { win:"당첨 🎉", wait:"발표 예정", done:"발표 완료", lose:"미당첨" };
     const detailHTML = selList.length
-      ? '<div class="cal-ev-list">' + selList.map(ev =>
-          '<div class="cal-ev">' +
+      ? '<div class="cal-ev-list">' + selList.map(ev => {
+          const curSt = ev.status || "wait";
+          return '<div class="cal-ev">' +
             '<div class="cal-ev-main">' +
               '<div class="cal-ev-title">' + esc(ev.title) + '</div>' +
               '<div class="cal-ev-sub">' + esc(ev.reward) + (ev.note ? ' · ' + esc(ev.note) : '') + '</div>' +
+              '<div class="cal-ev-actions">' +
+                '<button type="button" class="cal-act-btn win' + (curSt === "win" ? " on" : "") + '" data-cal-set="win" data-cal-ev-date="' + esc(ev.date) + '" data-cal-ev-title="' + esc(ev.title) + '">🎉 당첨</button>' +
+                '<button type="button" class="cal-act-btn lose' + (curSt === "lose" ? " on" : "") + '" data-cal-set="lose" data-cal-ev-date="' + esc(ev.date) + '" data-cal-ev-title="' + esc(ev.title) + '">미당첨</button>' +
+                '<button type="button" class="cal-act-btn' + (curSt === "wait" ? " on" : "") + '" data-cal-set="wait" data-cal-ev-date="' + esc(ev.date) + '" data-cal-ev-title="' + esc(ev.title) + '">⏳ 대기</button>' +
+              '</div>' +
             '</div>' +
-            '<span class="cal-ev-st ' + esc(ev.status || "wait") + '">' + esc(ST_TXT[ev.status] || "발표 예정") + '</span>' +
-          '</div>'
-        ).join("") + '</div>'
+            '<span class="cal-ev-st ' + esc(curSt) + '">' + esc(ST_TXT[curSt] || "발표 예정") + '</span>' +
+          '</div>';
+        }).join("") + '</div>'
       : '<p class="cal-empty-day">이 날은 예정된 발표가 없어요. 표시된 날짜를 눌러 확인해 보세요.</p>';
 
     box.innerHTML =
@@ -2495,6 +2518,9 @@ a{color:inherit}
     const rows = (it.rows||[]).map(r =>
       '<div class="row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join("");
     const bl = (it.bullets||[]).map(b => '<li>' + esc(b) + '</li>').join("");
+    const actionBtns = it.status === "done"
+      ? '<div class="sheet-actions"><button type="button" class="act-btn" data-item-set="active" data-item-id="' + esc(it.id) + '">↩️ 진행 중으로 되돌리기</button></div>'
+      : '<div class="sheet-actions"><button type="button" class="act-btn primary" data-item-set="done" data-item-id="' + esc(it.id) + '">✅ 완료 처리</button></div>';
     $("#sheetBody").innerHTML =
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' +
         '<span class="badge" data-st="' + esc(it.status) + '">' + esc(st.label) + '</span>' +
@@ -2505,7 +2531,8 @@ a{color:inherit}
       (it.sub ? '<p class="sheet-sub">' + esc(it.sub) + '</p>' : '') +
       (rows ? '<dl class="rows">' + rows + '</dl>' : '') +
       (bl ? '<ul class="bullets">' + bl + '</ul>' : '') +
-      (it.link ? '<div class="sheet-foot" style="padding:0"><a class="linkbtn" href="' + esc(it.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(it.link.label) + ' ↗</a></div>' : '');
+      (it.link ? '<div class="sheet-foot" style="padding:0"><a class="linkbtn" href="' + esc(it.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(it.link.label) + ' ↗</a></div>' : '') +
+      actionBtns;
     showSheet();
   }
 
@@ -2700,7 +2727,89 @@ a{color:inherit}
     if(f) f.textContent = "웹앱으로 실행 중 ✓";
   }
 
+  /* ---------- Firebase 실시간 상태 동기화 ---------- */
+  const FB_DASH = "https://pickle-office-7ceb3-default-rtdb.firebaseio.com/dashboard";
+  function fbCalKey(date, title){
+    return String(date + "__" + title).replace(/[.#$\[\]\/]/g, "_").slice(0, 120);
+  }
+  function applyRemoteOverrides(remote){
+    if(!remote || typeof remote !== "object") return;
+    if(remote.items && typeof remote.items === "object"){
+      (D.items || []).forEach(it => {
+        const ov = remote.items[it.id];
+        if(ov && ov.status) it.status = ov.status;
+      });
+    }
+    if(remote.calendar && typeof remote.calendar === "object"){
+      (D.calendarEvents || []).forEach(ev => {
+        const k = fbCalKey(ev.date, ev.title);
+        const ov = remote.calendar[k];
+        if(ov && ov.status) ev.status = ov.status;
+      });
+    }
+  }
+  async function loadRemoteOverrides(){
+    try{
+      const res = await fetch(FB_DASH + ".json?t=" + Date.now());
+      if(!res.ok) return;
+      const data = await res.json();
+      if(data){
+        applyRemoteOverrides(data);
+        renderAll();
+      }
+    }catch(_){}
+  }
+  async function saveItemStatus(itemId, newStatus){
+    const it = (D.items || []).find(x => x.id === itemId);
+    if(!it) return;
+    it.status = newStatus;
+    renderAll();
+    openSheet(it);
+    toast(newStatus === "done" ? "완료 처리했어요 · 피클과 동기화 중..." : "진행 중으로 되돌렸어요...");
+    try{
+      const res = await fetch(FB_DASH + "/items/" + encodeURIComponent(itemId) + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus, title: it.title, updatedAt: new Date().toISOString() })
+      });
+      if(res.ok) toast(newStatus === "done" ? "완료 저장됨 (피클 연동 ✓)" : "상태 변경 저장됨 ✓");
+      else toast("저장에 실패했어요");
+    }catch(_){ toast("네트워크 오류로 저장 실패"); }
+  }
+  async function saveCalStatus(date, title, newStatus){
+    const ev = (D.calendarEvents || []).find(e => e.date === date && e.title === title);
+    if(!ev) return;
+    ev.status = newStatus;
+    renderCalendar();
+    const labelMap = { win:"당첨 🎉", lose:"미당첨", wait:"대기" };
+    toast((labelMap[newStatus] || newStatus) + " 저장 중...");
+    try{
+      const key = fbCalKey(date, title);
+      const res = await fetch(FB_DASH + "/calendar/" + encodeURIComponent(key) + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date, title, status: newStatus, updatedAt: new Date().toISOString() })
+      });
+      if(res.ok) toast((labelMap[newStatus] || newStatus) + " 저장됨 (피클 연동 ✓)");
+      else toast("저장에 실패했어요");
+    }catch(_){ toast("네트워크 오류로 저장 실패"); }
+  }
+
+  document.addEventListener("click", (e) => {
+    const itemBtn = e.target.closest("[data-item-set]");
+    if(itemBtn){
+      saveItemStatus(itemBtn.dataset.itemId, itemBtn.dataset.itemSet);
+      return;
+    }
+    const calSetBtn = e.target.closest("[data-cal-set]");
+    if(calSetBtn){
+      saveCalStatus(calSetBtn.dataset.calEvDate, calSetBtn.dataset.calEvTitle, calSetBtn.dataset.calSet);
+      return;
+    }
+  });
+
   renderAll();
+  loadRemoteOverrides();
 })();
 </script>
 </body>
