@@ -982,6 +982,7 @@ a{color:inherit}
 }
 .act-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 0 var(--shadow)}
 .act-btn.primary{background:var(--green);color:#fff;border-color:var(--green-d)}
+.act-btn.danger{color:var(--red);border-color:var(--red)}
 .hide-done-btn{
   flex:0 0 auto;font-family:var(--font-px);font-size:9.5px;line-height:1.2;
   padding:6px 10px;border:2px solid var(--edge-soft);background:var(--card);color:var(--ink-2);
@@ -2477,6 +2478,7 @@ a{color:inherit}
                 '<button type="button" class="cal-act-btn win' + (curSt === "win" ? " on" : "") + '" data-cal-set="win" data-cal-ev-date="' + esc(ev.date) + '" data-cal-ev-title="' + esc(ev.title) + '">🎉 당첨</button>' +
                 '<button type="button" class="cal-act-btn lose' + (curSt === "lose" ? " on" : "") + '" data-cal-set="lose" data-cal-ev-date="' + esc(ev.date) + '" data-cal-ev-title="' + esc(ev.title) + '">미당첨</button>' +
                 '<button type="button" class="cal-act-btn' + (curSt === "wait" ? " on" : "") + '" data-cal-set="wait" data-cal-ev-date="' + esc(ev.date) + '" data-cal-ev-title="' + esc(ev.title) + '">⏳ 대기</button>' +
+                '<button type="button" class="cal-act-btn" style="color:var(--red);border-color:var(--red)" data-cal-del="1" data-cal-ev-date="' + esc(ev.date) + '" data-cal-ev-title="' + esc(ev.title) + '">🗑️ 삭제</button>' +
               '</div>' +
             '</div>' +
             '<span class="cal-ev-st ' + esc(curSt) + '">' + esc(ST_TXT[curSt] || "발표 예정") + '</span>' +
@@ -2543,8 +2545,8 @@ a{color:inherit}
       '<div class="row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join("");
     const bl = (it.bullets||[]).map(b => '<li>' + esc(b) + '</li>').join("");
     const actionBtns = it.status === "done"
-      ? '<div class="sheet-actions"><button type="button" class="act-btn" data-item-set="active" data-item-id="' + esc(it.id) + '">↩️ 진행 중으로 되돌리기</button></div>'
-      : '<div class="sheet-actions"><button type="button" class="act-btn primary" data-item-set="done" data-item-id="' + esc(it.id) + '">✅ 완료 처리</button></div>';
+      ? '<div class="sheet-actions"><button type="button" class="act-btn" data-item-set="active" data-item-id="' + esc(it.id) + '">↩️ 진행 중으로 되돌리기</button><button type="button" class="act-btn danger" data-item-del="1" data-item-id="' + esc(it.id) + '">🗑️ 삭제</button></div>'
+      : '<div class="sheet-actions"><button type="button" class="act-btn primary" data-item-set="done" data-item-id="' + esc(it.id) + '">✅ 완료 처리</button><button type="button" class="act-btn danger" data-item-del="1" data-item-id="' + esc(it.id) + '">🗑️ 삭제</button></div>';
     $("#sheetBody").innerHTML =
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' +
         '<span class="badge" data-st="' + esc(it.status) + '">' + esc(st.label) + '</span>' +
@@ -2768,17 +2770,20 @@ a{color:inherit}
   function applyRemoteOverrides(remote){
     if(!remote || typeof remote !== "object") return;
     if(remote.items && typeof remote.items === "object"){
-      (D.items || []).forEach(it => {
-        const ov = remote.items[it.id];
-        if(ov && ov.status) it.status = ov.status;
-      });
+      for(let idx = items.length - 1; idx >= 0; idx--){
+        const ov = remote.items[items[idx].id];
+        if(ov && ov.deleted){ items.splice(idx, 1); continue; }
+        if(ov && ov.status) items[idx].status = ov.status;
+      }
     }
     if(remote.calendar && typeof remote.calendar === "object"){
-      (D.calendarEvents || []).forEach(ev => {
-        const k = fbCalKey(ev.date, ev.title);
+      const calArr = D.calendarEvents || [];
+      for(let idx = calArr.length - 1; idx >= 0; idx--){
+        const k = fbCalKey(calArr[idx].date, calArr[idx].title);
         const ov = remote.calendar[k];
-        if(ov && ov.status) ev.status = ov.status;
-      });
+        if(ov && ov.deleted){ calArr.splice(idx, 1); continue; }
+        if(ov && ov.status) calArr[idx].status = ov.status;
+      }
     }
   }
   async function loadRemoteOverrides(){
@@ -2828,15 +2833,64 @@ a{color:inherit}
     }catch(_){ toast("네트워크 오류로 저장 실패"); }
   }
 
+  async function deleteItem(itemId){
+    const idx = items.findIndex(x => x.id === itemId);
+    if(idx < 0) return;
+    const it = items[idx];
+    if(!confirm("「" + it.title + "」 항목을 대시보드에서 삭제할까요?")) return;
+    items.splice(idx, 1);
+    closeSheet();
+    renderAll();
+    toast("삭제했어요 · 피클과 동기화 중...");
+    try{
+      const res = await fetch(FB_DASH + "/items/" + encodeURIComponent(itemId) + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ deleted: true, title: it.title, updatedAt: new Date().toISOString() })
+      });
+      if(res.ok) toast("삭제 저장됨 (피클 연동 ✓)");
+      else toast("삭제 저장에 실패했어요");
+    }catch(_){ toast("네트워크 오류로 저장 실패"); }
+  }
+  async function deleteCalEvent(date, title){
+    const calArr = D.calendarEvents || [];
+    const idx = calArr.findIndex(e => e.date === date && e.title === title);
+    if(idx < 0) return;
+    if(!confirm("「" + title + "」 발표 일정을 삭제할까요?")) return;
+    calArr.splice(idx, 1);
+    renderCalendar();
+    toast("발표 일정 삭제 중...");
+    try{
+      const key = fbCalKey(date, title);
+      const res = await fetch(FB_DASH + "/calendar/" + encodeURIComponent(key) + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date, title, deleted: true, updatedAt: new Date().toISOString() })
+      });
+      if(res.ok) toast("삭제 저장됨 (피클 연동 ✓)");
+      else toast("삭제 저장에 실패했어요");
+    }catch(_){ toast("네트워크 오류로 저장 실패"); }
+  }
+
   document.addEventListener("click", (e) => {
     const itemBtn = e.target.closest("[data-item-set]");
     if(itemBtn){
       saveItemStatus(itemBtn.dataset.itemId, itemBtn.dataset.itemSet);
       return;
     }
+    const itemDelBtn = e.target.closest("[data-item-del]");
+    if(itemDelBtn){
+      deleteItem(itemDelBtn.dataset.itemId);
+      return;
+    }
     const calSetBtn = e.target.closest("[data-cal-set]");
     if(calSetBtn){
       saveCalStatus(calSetBtn.dataset.calEvDate, calSetBtn.dataset.calEvTitle, calSetBtn.dataset.calSet);
+      return;
+    }
+    const calDelBtn = e.target.closest("[data-cal-del]");
+    if(calDelBtn){
+      deleteCalEvent(calDelBtn.dataset.calEvDate, calDelBtn.dataset.calEvTitle);
       return;
     }
   });
