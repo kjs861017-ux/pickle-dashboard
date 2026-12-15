@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-15 16:45",
+    updatedAt: "2026-12-15 17:45",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -79,10 +79,10 @@ window.DASHBOARD_DATA = {
     { date: "2026-12-02", title: "경남교육 온라인 이벤트", reward: "네이버페이 10,000원", note: "당첨 수령 완료", status: "win" },
     { date: "2026-12-07", title: "서울시농수산식품공사 만족도 조사", reward: "서울사랑상품권 5,000원", note: "당첨 · 서울Pay+ 등록 완료", status: "win" },
     { date: "2026-12-07", title: "구해줘아파트닷컴 이벤트", reward: "메가커피 아메리카노(HOT) 1잔", note: "당첨 · 12/9 배송완료", status: "win" },
-    { date: "2026-12-14", title: "국가가뭄정보포털 이벤트", reward: "기프티콘 추첨", note: "발표 예정", status: "wait" },
-    { date: "2026-12-14", title: "국립환경과학원 홈페이지 만족도 조사", reward: "기프티콘 (50명)", note: "12/14~20 공지(닉네임: 준석1589) · 추가정보 입력", status: "wait" },
-    { date: "2026-12-14", title: "국민체육진흥공단 SNS 만족도 조사", reward: "아메리카노 기프티콘 (100명)", note: "발표 예정", status: "wait" },
-    { date: "2026-12-15", title: "KIMST INSIGHT 4차 만족도 조사", reward: "커피쿠폰 1만원 (200명)", note: "발표 예정", status: "wait" },
+    { date: "2026-12-14", title: "국가가뭄정보포털 이벤트", reward: "기프티콘 추첨", note: "미당첨 (12/14 공지 확인 · 1589 없음)", status: "lose" },
+    { date: "2026-12-14", title: "국립환경과학원 홈페이지 만족도 조사", reward: "기프티콘 (50명)", note: "12/15 폼 입력 완료(준석1589) · 12/23 발송", status: "wait" },
+    { date: "2026-12-14", title: "국민체육진흥공단 SNS 만족도 조사", reward: "아메리카노 기프티콘 (100명)", note: "발표 대기 (공식 블로그 미게시)", status: "wait" },
+    { date: "2026-12-15", title: "KIMST INSIGHT 4차 만족도 조사", reward: "커피쿠폰 1만원 (200명)", note: "미당첨 (12/15 개별 문자 미수신)", status: "lose" },
     { date: "2026-12-16", title: "부산일자리정보망 이용자 만족도 조사", reward: "할리스 티라미수 쏘스윗박스 (150명)", note: "발표 예정", status: "wait" },
     { date: "2026-12-16", title: "제주인놀다 이용자 만족도 조사", reward: "CU 모바일 5,000원 (선착순 400명)", note: "발송 예정", status: "wait" },
     { date: "2026-12-16", title: "경기도농수산진흥원 홍보 효과 설문", reward: "아이스 아메리카노 (50명)", note: "발표 예정", status: "wait" },
