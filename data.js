@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-17 10:15",
+    updatedAt: "2026-12-17 11:44",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -81,9 +81,9 @@ window.DASHBOARD_DATA = {
     { date: "2026-12-14", title: "국립환경과학원 홈페이지 만족도 조사", reward: "기프티콘 (50명)", note: "12/15 폼 입력 완료(준석1589) · 12/23 발송", status: "wait" },
     { date: "2026-12-14", title: "국민체육진흥공단 SNS 만족도 조사", reward: "아메리카노 기프티콘 (100명)", note: "발표 대기 (공식 블로그 미게시)", status: "wait" },
     { date: "2026-12-15", title: "KIMST INSIGHT 4차 만족도 조사", reward: "커피쿠폰 1만원 (200명)", note: "미당첨 (12/15 개별 문자 미수신)", status: "lose" },
-    { date: "2026-12-16", title: "부산일자리정보망 이용자 만족도 조사", reward: "할리스 티라미수 쏘스윗박스 (150명)", note: "발표 대기 (12/16 공지 미게시)", status: "wait" },
+    { date: "2026-12-16", title: "부산일자리정보망 이용자 만족도 조사", reward: "할리스 티라미수 쏘스윗박스 (150명)", note: "미당첨 (12/17 재확인 · 공지 미게시)", status: "lose" },
     { date: "2026-12-16", title: "경기도농수산진흥원 홍보 효과 설문", reward: "아이스 아메리카노 (50명)", note: "미당첨 (12/16 카톡채널 공지 · 1589 없음)", status: "lose" },
-    { date: "2026-12-16", title: "부산시설공단 SNS 만족도 조사", reward: "커피·디저트 15,000원 (100명)", note: "발표 대기 (12/16 공지 미게시)", status: "wait" },
+    { date: "2026-12-16", title: "부산시설공단 SNS 만족도 조사", reward: "커피·디저트 15,000원 (100명)", note: "미당첨 (12/17 재확인 · 공지 미게시)", status: "lose" },
     { date: "2026-12-17", title: "대구 동구 SNS 만족도 조사", reward: "스타벅스 커피 (100명 · 12/21~ 발송)", note: "발표 예정", status: "wait" },
     { date: "2026-12-18", title: "식품안전정보원 식품이력퀴즈", reward: "아이스아메리카노 (100명)", note: "발표 예정", status: "wait" },
     { date: "2026-12-18", title: "코레일 철도역 이벤트", reward: "기프티콘 추첨", note: "발표 예정", status: "wait" },
