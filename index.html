@@ -2403,11 +2403,15 @@ a{color:inherit}
 
   /* ---------- 기프티콘 발표 달력 ---------- */
   const calEvents = D.calendarEvents || [];
-  const calByDate = {};
-  calEvents.forEach(ev => {
-    if(!calByDate[ev.date]) calByDate[ev.date] = [];
-    calByDate[ev.date].push(ev);
-  });
+  let calByDate = {};
+  function rebuildCalByDate(){
+    calByDate = {};
+    calEvents.forEach(ev => {
+      if(!calByDate[ev.date]) calByDate[ev.date] = [];
+      calByDate[ev.date].push(ev);
+    });
+  }
+  rebuildCalByDate();
   const nowDate = new Date();
   const todayIso = nowDate.getFullYear() + "-" +
     String(nowDate.getMonth() + 1).padStart(2, "0") + "-" +
@@ -2769,6 +2773,60 @@ a{color:inherit}
   }
   function applyRemoteOverrides(remote){
     if(!remote || typeof remote !== "object") return;
+    if(remote.external && typeof remote.external === "object"){
+      const groups = {};
+      const calArr = D.calendarEvents || [];
+      Object.entries(remote.external).forEach(([k, ev]) => {
+        if(!ev || typeof ev !== "object" || ev.deleted || !ev.title) return;
+        const src = String(ev.source || "외부").trim();
+        const rawDate = String(ev.enteredAt || "").slice(0, 10);
+        const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : "recent";
+        const gKey = src + "__" + dateKey;
+        if(!groups[gKey]) groups[gKey] = { src, dateKey, list: [] };
+        groups[gKey].list.push(ev);
+
+        if(ev.announceDate && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.announceDate))){
+          const cTitle = "[" + src + "] " + ev.title;
+          const exists = calArr.some(c => c.date === ev.announceDate && c.title === cTitle);
+          if(!exists){
+            const cSt = (ev.status === "win" || ev.status === "lose" || ev.status === "done") ? ev.status : "wait";
+            calArr.push({
+              date: ev.announceDate,
+              title: cTitle,
+              reward: ev.reward || "기프티콘",
+              status: cSt,
+              note: src + " 실시간 연동"
+            });
+          }
+        }
+      });
+      const extCards = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map(gKey => {
+        const g = groups[gKey];
+        const cardId = "ext-" + g.src + "-" + g.dateKey;
+        const icon = g.src === "뮤즈" ? "🎨" : (g.src === "버드" ? "🐦" : "🤖");
+        const mmdd = g.dateKey === "recent" ? "최근" : (Number(g.dateKey.slice(5,7)) + "/" + Number(g.dateKey.slice(8,10)));
+        return {
+          id: cardId,
+          cat: "event",
+          status: "active",
+          title: icon + " [" + g.src + "] " + mmdd + " 응모 완료 (" + g.list.length + "건)",
+          sub: g.list.slice(0, 5).map(e => e.title).join(" · ") + (g.list.length > 5 ? " 외 " + (g.list.length - 5) + "건" : ""),
+          chips: [mmdd + " 실시간", g.src + " " + g.list.length + "건", "Firebase 연동"],
+          rows: g.list.map(e => {
+            const ann = e.announceDate ? " · " + String(e.announceDate).slice(5).replace("-", "/") + " 발표" : "";
+            const st = e.status === "win" ? " 🎉당첨" : (e.status === "lose" ? " (미당첨)" : "");
+            return [e.title, (e.reward || "기프티콘") + ann + st];
+          }),
+          bullets: g.list.filter(e => e.url).map(e => "🔗 " + e.title + ": " + e.url)
+        };
+      });
+      for(let i = items.length - 1; i >= 0; i--){
+        if(String(items[i].id || "").indexOf("ext-") === 0) items.splice(i, 1);
+      }
+      const earnIdx = items.findIndex(x => x.id === "earnings");
+      const insAt = earnIdx >= 0 ? earnIdx + 1 : 0;
+      items.splice(insAt, 0, ...extCards);
+    }
     if(remote.items && typeof remote.items === "object"){
       for(let idx = items.length - 1; idx >= 0; idx--){
         const ov = remote.items[items[idx].id];
@@ -2785,6 +2843,7 @@ a{color:inherit}
         if(ov && ov.status) calArr[idx].status = ov.status;
       }
     }
+    rebuildCalByDate();
   }
   async function loadRemoteOverrides(){
     try{
