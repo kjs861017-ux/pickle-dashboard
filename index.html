@@ -2377,11 +2377,33 @@ a{color:inherit}
     return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(t => hay.indexOf(t) > -1);
   }
 
+  /* 이벤트·기프티콘 항목 날짜 정렬용 키 (최신순, 날짜 없는 항목은 맨 아래) */
+  function eventSortKey(it){
+    if(it.date && /^\d{4}-\d{2}-\d{2}/.test(String(it.date))) return String(it.date).slice(0, 10).replace(/-/g, "");
+    const pat = /(?:^|[^\d])(\d{1,2})\s*\/\s*(\d{1,2})(?!\d)/;
+    let m = String(it.title || "").match(pat) ||
+            String((it.chips || []).join(" ")).match(pat) ||
+            String(it.sub || "").match(pat);
+    if(m){
+      const mm = String(Number(m[1])).padStart(2, "0"), dd = String(Number(m[2])).padStart(2, "0");
+      return "2026" + mm + dd;
+    }
+    const im = String(it.id || "").match(/^dec(\d{2})/);
+    if(im) return "202612" + im[1];
+    return "99999999";
+  }
+  function sortEventItems(list){
+    return list.map((it, idx) => ({ it, idx, k: eventSortKey(it) }))
+      .sort((a, b) => (a.k === b.k ? a.idx - b.idx : (a.k < b.k ? 1 : -1)))
+      .map(x => x.it);
+  }
+
   function renderSections(){
     const cats = state.cat === "all" ? (D.categories||[]) : (D.categories||[]).filter(c => c.id === state.cat);
     let html = "", total = 0;
     cats.forEach(c => {
-      const list = items.filter(i => i.cat === c.id && match(i));
+      let list = items.filter(i => i.cat === c.id && match(i));
+      if(c.id === "event") list = sortEventItems(list);
       total += list.length;
       if(!list.length) return;
       html += '<section class="section" id="sec-' + c.id + '" data-cat="' + c.id + '">' +
