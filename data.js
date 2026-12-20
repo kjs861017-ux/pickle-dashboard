@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-20 14:40",
+    updatedAt: "2026-12-20 22:08",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -162,7 +162,11 @@ window.DASHBOARD_DATA = {
     { date: "2027-01-08", title: "[버드] 캠코 가치체계 공유도 설문조사", reward: "투썸플레이스 쿠폰 (200명)", note: "12/20 버드 응모 완료 · 1/8 발송 예정", status: "wait" },
     { date: "2026-12-23", title: "[버드] 보훈문화 종합 포털 12월 퀴즈", reward: "모바일 상품권 (100명)", note: "12/20 버드 응모 완료 · 12/23 발표", status: "wait" },
     { date: "2026-12-29", title: "[버드] 문체부 2026 정책소통K 4분기 국민심사", reward: "워치·커피 등 (1,705명)", note: "12/20 버드 응모 완료 · 12/29 개별 발표", status: "wait" },
-    { date: "2027-01-15", title: "[버드] 미래에셋 TIGER ETF 연말감사제 투표", reward: "TIGER ETF 텀블러 (300명)", note: "12/20 버드 응모 완료 · 1월 중 발표", status: "wait" }
+    { date: "2027-01-15", title: "[버드] 미래에셋 TIGER ETF 연말감사제 투표", reward: "TIGER ETF 텀블러 (300명)", note: "12/20 버드 응모 완료 · 1월 중 발표", status: "wait" },
+    { date: "2026-12-24", title: "[뮤즈] 뱅크잇 소소선 연말결산", reward: "인스타그램 응모", note: "12/20 뮤즈 응모 완료 · 12/24 발표", status: "wait" },
+    { date: "2026-12-28", title: "[뮤즈] 롯데 카운트다운 퀴즈", reward: "인스타그램 응모", note: "12/20 뮤즈 응모 완료 · 12/28 발표", status: "wait" },
+    { date: "2026-12-24", title: "[뮤즈] 아워홈 광고대상 퀴즈", reward: "인스타그램 응모", note: "12/20 뮤즈 응모 완료 · 12/24 발표", status: "wait" },
+    { date: "2026-12-31", title: "[뮤즈] 아이엠에그 나에게 한마디", reward: "인스타그램 응모", note: "12/20 뮤즈 응모 완료 · 12/31 발표", status: "wait" }
   ],
 
   items: [
