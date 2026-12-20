@@ -2394,7 +2394,7 @@ a{color:inherit}
   }
   function sortEventItems(list){
     return list.map((it, idx) => ({ it, idx, k: eventSortKey(it) }))
-      .sort((a, b) => (a.k === b.k ? a.idx - b.idx : (a.k < b.k ? 1 : -1)))
+      .sort((a, b) => (a.k === b.k ? a.idx - b.idx : (a.k > b.k ? -1 : 1)))
       .map(x => x.it);
   }
 
