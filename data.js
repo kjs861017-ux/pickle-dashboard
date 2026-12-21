@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-21 11:20",
+    updatedAt: "2026-12-21 14:19",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -102,7 +102,7 @@ window.DASHBOARD_DATA = {
     { date: "2027-01-07", title: "비짓부산 겨울관광 '부산처방' 이벤트", reward: "부산 온기 꾸러미 (150명)", note: "12/19 응모 완료 · 비짓부산 포털 발표", status: "wait" },
     { date: "2026-12-21", title: "서초구 12월호 통계 퀴즈", reward: "커피 기프티콘 추첨", note: "12/18 응모 완료 · 발표 예정", status: "wait" },
     { date: "2026-12-23", title: "양평군 군정홍보 선호도 및 실태 조사", reward: "편의점 상품권 1만원 (200명)", note: "12/18 응모 완료 · 양평군 공식공지 발표 12/23(수)", status: "wait" },
-    { date: "2026-12-21", title: "EBS AI이솦 11월 역량 진단", reward: "GS25 5,000원 (전원 증정)", note: "발표 · 10일 내 수령정보 입력", status: "wait" },
+    { date: "2026-12-21", title: "EBS AI이솦 11월 역량 진단", reward: "GS25 5,000원 (전원 증정)", note: "당첨 확정 · 수령정보 입력 완료 (12/21)", status: "win" },
     { date: "2026-12-21", title: "소방청 공식 SNS 채널 만족도 조사", reward: "메가커피·GS25·올영 (590명)", note: "경품 발송 예정", status: "wait" },
     { date: "2026-12-21", title: "스마트 양평톡톡 만족도 조사", reward: "네페 10,000원(300명) / 30,000원(30명)", note: "발표 예정", status: "wait" },
     { date: "2026-12-21", title: "정읍시정신건강복지센터 12월 소식지 낱말퀴즈", reward: "맥도날드 불고기버거 세트 (100명)", note: "미당첨 (12/21 당첨자 100명 명단 확인 · 곽*석/1589 없음)", status: "lose" },
