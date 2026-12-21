@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-21 16:06",
+    updatedAt: "2026-12-21 17:57",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -91,7 +91,7 @@ window.DASHBOARD_DATA = {
     { date: "2026-12-18", title: "코레일 철도역 이벤트", reward: "기프티콘 추첨", note: "미당첨 (개별 연락 미수신)", status: "lose" },
     { date: "2026-12-18", title: "산업연구원 홈페이지 제2차 만족도 조사", reward: "음료권 모바일쿠폰 (50명)", note: "미당첨 (개별 연락 미수신)", status: "lose" },
     { date: "2026-12-21", title: "대구시 금주의 퀴즈 제383회", reward: "모바일 상품권 5천원 (10명)", note: "12/19 응모 완료 · 발표 예정", status: "wait" },
-    { date: "2026-12-21", title: "가족친화경영 우수사례 만족도 설문", reward: "CU 상품권 5,000원 (100명)", note: "12/19 응모 완료 · 12/21 이후 발표", status: "wait" },
+    { date: "2026-12-21", title: "가족친화경영 우수사례 만족도 설문", reward: "CU 상품권 5,000원 (100명)", note: "미당첨 (12/21 소통게시판 45번 당첨자 100명 명단 확인 · 곽*석/7173·2641·2854 없음)", status: "lose" },
     { date: "2026-12-21", title: "광주녹색구매지원센터 에너지절약 초성퀴즈", reward: "음료 기프티콘 (50명)", note: "12/20 응모 완료 · 12/21 문자 일괄 발송", status: "wait" },
     { date: "2026-12-21", title: "전주시에너지센터 태양광 시민참여 퀴즈", reward: "소정의 인센티브 (10명)", note: "12/20 응모 완료 (100점) · 12/21 개별 연락", status: "wait" },
     { date: "2026-12-23", title: "부천페이 퀴즈 이벤트", reward: "아메리카노 (100명)", note: "12/19 응모 완료 · 생생부천 발표", status: "wait" },
