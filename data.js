@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2026-12-28 07:00",
+    updatedAt: "2026-12-28 08:37",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -39,7 +39,7 @@ window.DASHBOARD_DATA = {
     done: 0,
     total: 0,
     mineIndex: -1,
-    note: "월요일 · 오늘 예정 08:30 프러포즈 · 10:00 핫딜헌터 · 12:30 식단 · 발표 도래 본폰 20"
+    note: "월요일 · 08:30 프러포즈 재시도 503 보류 · 다음 점검 핫딜헌터 10:00"
   },
 
   briefing: {
