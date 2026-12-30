@@ -2544,6 +2544,8 @@ a{color:inherit}
 
   /* ---------- 기프티콘 발표 달력 ---------- */
   const calEvents = D.calendarEvents || [];
+  /* 발표일(announceDate)이 없어 달력에 병합되지 않은 외부 AI 응모 건 */
+  let unscheduledExt = [];
   let calByDate = {};
   function rebuildCalByDate(){
     calByDate = {};
@@ -2574,20 +2576,26 @@ a{color:inherit}
   /* ---------- 기프티콘 응모 통계 (달력과 같은 병합 데이터에서 동적 계산) ---------- */
   function giftStatsHTML(){
     let win = 0, lose = 0, ext = 0;
-    calEvents.forEach(e => {
+    const countStatus = (e) => {
       const st = e.status || "wait";
       if(st === "win") win++;
       else if(st === "lose" || st === "done") lose++;
+    };
+    calEvents.forEach(e => {
+      countStatus(e);
       if(e.ext) ext++;
     });
-    const total = calEvents.length;
+    unscheduledExt.forEach(countStatus);
+    const total = calEvents.length + unscheduledExt.length;
     const wait = Math.max(0, total - win - lose);
     const settled = win + lose;
     const rateTxt = settled > 0 ? ((win / settled) * 100).toFixed(1) + "%" : "—";
     const num = (n) => Number(n).toLocaleString("ko-KR");
     const pct = (n) => total > 0 ? ((n / total) * 100).toFixed(2) + "%" : "0%";
-    const note = "확정 " + num(settled) + "건(당첨+낙첨) 기준 당첨률 " + rateTxt +
-      (ext > 0 ? " · 외부 AI 실시간 연동 " + num(ext) + "건 포함" : "");
+    const noteParts = ["확정 " + num(settled) + "건(당첨+낙첨) 기준 당첨률 " + rateTxt];
+    if(ext > 0) noteParts.push("외부 AI 실시간 연동 " + num(ext) + "건 포함");
+    if(unscheduledExt.length > 0) noteParts.push("발표일 미정 외부 AI " + num(unscheduledExt.length) + "건 포함");
+    const note = noteParts.join(" · ");
     return '<div class="gstat" role="group" aria-label="기프티콘 응모 통계">' +
       '<div class="gstat-head">' +
         '<span class="gstat-title">🎁 기프티콘 응모 현황</span>' +
@@ -2971,9 +2979,11 @@ a{color:inherit}
   }
   function applyRemoteOverrides(remote){
     if(!remote || typeof remote !== "object") return;
+    unscheduledExt = [];
     if(remote.external && typeof remote.external === "object"){
       const groups = {};
       const calArr = D.calendarEvents || [];
+      const unsched = [];
       Object.entries(remote.external).forEach(([k, ev]) => {
         if(!ev || typeof ev !== "object" || ev.deleted || !ev.title) return;
         const src = String(ev.source || "외부").trim();
@@ -2997,8 +3007,12 @@ a{color:inherit}
               ext: true
             });
           }
+        } else {
+          /* 발표일이 없어 달력에는 못 넣지만 전체 응모 건수·상태 집계에는 포함 */
+          unsched.push(ev);
         }
       });
+      unscheduledExt = unsched;
       const extCards = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map(gKey => {
         const g = groups[gKey];
         const cardId = "ext-" + g.src + "-" + g.dateKey;
