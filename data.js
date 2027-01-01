@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2027-01-01 10:40",
+    updatedAt: "2027-01-01 11:34",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -355,10 +355,15 @@ window.DASHBOARD_DATA = {
       id: "ogq-stickers",
       cat: "side",
       status: "wait",
-      title: "🎨 OGQ 스티커 — 심사중 14세트 · 서브1 전담",
-      sub: "본폰 7 + 서브1 7 (기존 9 + 신규 5 · '그래도 어떡해 해야지' 심사 취소 후 재등록) · 오늘 0/5 · 크레딧 0원",
-      chips: ["심사중 14세트", "본폰 7 + 서브1 7", "오늘 0/5", "전 세트 AI 생성(전부)"],
+      title: "🎨 OGQ 스티커 — 심사중 19세트 · 서브1 전담",
+      sub: "본폰 7 + 서브1 12 (기존 14 + 신규 5 · 올 B급 감성) · 심사반려 0 · 판매중 0 · 오늘 0/5 · 크레딧 0원",
+      chips: ["심사중 19세트", "본폰 7 + 서브1 12", "오늘 0/5", "전 세트 AI 생성(전부)"],
       rows: [
+        ["영혼 가출 감자 - 현타·무기력·일상 (1/1 신규)", "Gaegu Bold · AI 생성(전부) · 명사 태그 20개 · https://creators.ogq.me/digital-assets/review/1798769378057216"],
+        ["현타 온 흰 닭 - 멘붕·병맛 리액션 (1/1 신규)", "Gamja Flower · AI 생성(전부) · 명사 태그 20개 · https://creators.ogq.me/digital-assets/review/1798769724974427"],
+        ["퇴근 5분전 김대리 - 직장인 현실 공감 (1/1 신규)", "Do Hyeon · AI 생성(전부) · 명사 태그 20개 · https://creators.ogq.me/digital-assets/review/1798770012900348"],
+        ["킹받는 멍청 비둘기 - 어이없음·드립 (1/1 신규)", "Black Han Sans · AI 생성(전부) · 명사 태그 20개 · https://creators.ogq.me/digital-assets/review/1798770316759922"],
+        ["해탈한 녹은 눈사람 - 포기·해탈·응원 (1/1 신규)", "Jua · AI 생성(전부) · 명사 태그 20개 · https://creators.ogq.me/digital-assets/review/1798770587473311"],
         ["그래도 어떡해 해야지 - 현실 공감 텍스트 (재등록)", "Do Hyeon·Jua·Black Han Sans·Gaegu Bold · AI 생성(전부) · 구 1798604523120467 심사 취소 후 재등록 · https://creators.ogq.me/digital-assets/review/1798683846549060"],
         ["감귤 카피바라 - 겨울 힐링 위로·응원", "Yeon Sung · AI 생성(전부) · https://creators.ogq.me/digital-assets/review/1798684194265942"],
         ["오늘의 검색창 톡 - 손글씨 공감 UI 밈", "Nanum Pen Script·Gaegu Bold·Gamja Flower · AI 생성(전부) · https://creators.ogq.me/digital-assets/review/1798684481533525"],
@@ -369,9 +374,10 @@ window.DASHBOARD_DATA = {
         ["판매 방식", "OGQ마켓 무료 스티커 · 심사 통과 후 게시 · 크레딧 0원"]
       ],
       bullets: [
-        "2027-01-01(금) 서브1 사전 제작 2세트(우비 아기오리·달님 알파카) 등록 예정",
+        "2027-01-01(금) 서브1이 신규 5세트(올 B급 감성)를 무료 등록 완료 — 오늘 한도 소진(잔여 0/5), 크레딧 사용 0원이에요.",
+        "신규 5세트 전부 AI 생성(전부) 표기 · 명사 태그 20개 — 예정이던 우비 아기오리·달님 알파카 2세트는 1/1 지시로 업로드 폐기·제외됐어요.",
         "업로드 화면 2단계 인증 배너 표시 중(등록 정상, 추후 심사·정산 전 인증 필요 가능)",
-        "12/31 11:10 서브1이 5/5 풀 한도로 등록 완료(잔여 0/5) — 12/30 21:58 서브1 전담 전환 이후 본폰 자동 등록은 중지 상태이고, 심사 결과가 나오면 카드에 바로 반영할게요."
+        "심사중 19세트(본폰 7 + 서브1 12) · 심사반려 0 · 판매중 0 — 심사 결과가 나오면 카드에 바로 반영할게요."
       ]
     },
     /* ---------------- AI 협업 소통방 (5인 체제) ---------------- */
