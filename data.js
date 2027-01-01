@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2027-01-01 08:40",
+    updatedAt: "2027-01-01 10:00",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -39,7 +39,7 @@ window.DASHBOARD_DATA = {
     done: 0,
     total: 0,
     mineIndex: -1,
-    note: "09:00 1차 출처 · 10:00 핫딜헌터 · 13:00 뽐뿌 · 14:00 슈투 · 16:30 개굴이"
+    note: "09:00 1차 출처 1월호 첫 점검(신규 0) · 용산구소식 1월호 확인 — 다른 그림 찾기 ⏸️ 보류(사이트 자동등록방지·제출 API 500) · 독자 후기 ⛔ 제외(주소 용산구 ○○동 요건) · 10:00 핫딜헌터 · 13:00 뽐뿌 · 14:00 슈투 · 16:30 개굴이"
   },
 
   briefing: {
