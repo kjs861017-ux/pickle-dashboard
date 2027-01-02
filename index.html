@@ -3435,7 +3435,8 @@ a{color:inherit}
     h += '<span class="pe-bdg ' + dd.cls + '">' + esc(dd.text) + '</span>';
     if(st) h += '<span class="pe-bdg pe-st pe-st-' + esc(st) + '">' + esc(PE_ST[st] || st) + '</span>';
     h += '</span><span class="pe-rtitle">' + esc(it.title) + '</span>';
-    h += '<span class="pe-meta">' + esc(it.reward || "경품 미표기") + ' · ' + (hc !== null ? peFmtNum(hc) + '명' : '인원 미표기') + '</span>';
+    const metaTxt = (it.reward || "경품 미표기") + (hc !== null ? " · " + peFmtNum(hc) + "명" : (String(it.reward || "").indexOf("인원") > -1 ? "" : " · 인원 미표기"));
+    h += '<span class="pe-meta">' + esc(metaTxt) + '</span>';
     h += '</span><span class="pe-chev" aria-hidden="true">▾</span></button>';
     if(open){
       h += '<div class="pe-body" id="' + esc(bodyId) + '">';
