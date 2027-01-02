@@ -1116,7 +1116,7 @@ a{color:inherit}
 .pe-reason{margin:8px 0;font-size:12.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
 .pe-kv{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--ink-3)}
 .pe-kv b{color:var(--ink-2);font-weight:700}
-.pe-hint{margin-bottom:8px;padding:7px 9px;background:var(--bg-2);border:1.5px solid var(--edge-soft);font-size:12.5px;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.pe-hint{margin-bottom:8px;padding:8px 10px;background:var(--bg-2);border:1.5px solid var(--edge-soft);border-left:4px solid var(--green);font-family:var(--font-ui);font-size:13.5px;font-weight:600;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;white-space:pre-line}
 .pe-k{display:block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;margin-bottom:2px}
 .pe-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
 .pe-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font-ui);font-size:12px;font-weight:700;line-height:1.25;padding:7px 10px;border:2px solid var(--edge);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 0 var(--shadow);letter-spacing:-.01em}
@@ -3442,10 +3442,11 @@ a{color:inherit}
       h += '<div class="pe-body" id="' + esc(bodyId) + '">';
       h += '<p class="pe-reason">' + esc(it.reason) + '</p>';
       h += '<div class="pe-kv"><span>마감 <b>' + esc(peFmtDate(it.deadline) || "미정") + '</b></span><span>발표 <b>' + esc(peFmtDate(it.announce) || "미정") + '</b></span></div>';
-      if(it.hint) h += '<div class="pe-hint"><span class="pe-k">힌트</span>' + esc(it.hint) + '</div>';
+      const hintTxt = String(it.hint || "").trim();
+      if(hintTxt) h += '<div class="pe-hint"><span class="pe-k">복붙용</span>' + esc(hintTxt) + '</div>';
       h += '<div class="pe-actions">';
       if(it.url) h += '<a class="pe-btn pe-btn-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>';
-      if(it.hint) h += '<button type="button" class="pe-btn" data-pe-copy="' + esc(id) + '">힌트 복사</button>';
+      if(hintTxt) h += '<button type="button" class="pe-btn" data-pe-copy="' + esc(id) + '">복붙용 복사</button>';
       h += '</div>';
       h += '<label class="pe-field"><span class="pe-k">답변 (정답·고를 항목·의견)</span><textarea rows="2" data-pe-act="answer" data-pe-id="' + esc(id) + '" placeholder="답·의견을 적으면 피클이 그대로 제출해요">' + esc(e.answer || "") + '</textarea></label>';
       h += '<label class="pe-field"><span class="pe-k">메모</span><textarea rows="1" data-pe-act="note" data-pe-id="' + esc(id) + '" placeholder="예: 1/4 낮에 하기">' + esc(e.note || "") + '</textarea></label>';
@@ -3502,9 +3503,9 @@ a{color:inherit}
   }
   function peCopyHint(id){
     const it = PE_ITEMS.find(x => x.id === id);
-    if(!it || !it.hint){ toast("복사할 힌트가 없어요"); return; }
-    const text = it.title + "\n" + it.hint;
-    const done = () => toast("힌트를 복사했어요");
+    const text = it ? String(it.hint || "").trim() : "";
+    if(!text){ toast("복사할 문구가 없어요"); return; }
+    const done = () => toast("복사했어요! 그대로 붙여넣으세요");
     const fallback = () => {
       const ta = document.createElement("textarea");
       ta.value = text;

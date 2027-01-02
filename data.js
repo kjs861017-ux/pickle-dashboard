@@ -14,7 +14,7 @@ window.DASHBOARD_DATA = {
   meta: {
     appTitle: "피클 대시보드",
     appSubtitle: "PIXEL ROOM · 오늘 챙길 것만",
-    updatedAt: "2027-01-02 10:46",
+    updatedAt: "2027-01-02 11:30",
     place: "대전",
     refreshNote: "아침 브리핑 · 새 이벤트 발생 시 수시 갱신",
     schema: 1
@@ -1949,8 +1949,8 @@ window.DASHBOARD_DATA = {
       "headcount": null,
       "deadline": "2027-01-03",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSeDc0F6gsm_GQSBEN3qA68i7UhY5yXqrJbL1jlw1C4rw8kMBQ/viewform",
-      "reason": "구글폼 무로그인 — 루미레터 구독자 메일 주소 입력란이 있어 구독 여부 확인이 필요해 보류",
-      "hint": "루미레터를 받는 메일 주소 + vol.35 소감 의견",
+      "reason": "구글폼 무로그인 — 루미레터 구독 중인 메일 주소 입력란 있음(구독 여부 확인 필요) + 주제 추천·분량 선택",
+      "hint": "vol.35 잘 읽었어요. 루미르 팀원들이 올해 새로 좋아하게 된 것과 달라진 점을 나누는 코너가 특히 따뜻하게 읽혔고, 연말에 한 해를 천천히 돌아보게 됐어요. 내년에도 조명과 공간에 관한 이야기 기대할게요!",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -1964,8 +1964,8 @@ window.DASHBOARD_DATA = {
       "headcount": 13,
       "deadline": "2027-01-22",
       "url": "https://forms.gle/1nQdxqSYcFHiGKWi6",
-      "reason": "구글폼 — 삼다소담 웹진 미구독 시 당첨 제외라 구독 절차(이메일) 결정이 필요해 보류",
-      "hint": "웹진 구독 이메일 입력",
+      "reason": "구글폼 — 삼다소담 웹진 미구독 시 당첨 제외(웹진 구독·구독한 이메일 입력 필요) + 이름·휴대폰 입력",
+      "hint": "삼다소담 74호 잘 봤어요. 바람 많은 제주에서 옛사람들이 겨울을 나던 이야기와 꿩 한 상 소개가 정겨웠습니다. 새해에도 제주 이야기 많이 들려주세요!",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -1980,8 +1980,8 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-10",
       "announce": "2027-01-14",
       "url": "https://form.naver.com/response/6FjWBv00Otq",
-      "reason": "네이버 로그인 필수(폼 401) + 유튜브 영상 댓글 후 5개 부문 투표 · '1인 1회·중복 응모 금지' 문구",
-      "hint": "영상 댓글 후 5개 부문 투표 · 유튜브 https://www.youtube.com/watch?v=_9rt-Vw-_NM",
+      "reason": "네이버 로그인 필수(폼 401) + 유튜브 영상 댓글(인상 깊은 콘텐츠·이유) 후 5개 부문 투표 · '1인 1회·중복 응모 금지' 문구",
+      "hint": "AI부문의 '두 친구' 시리즈가 가장 인상 깊었어요. AI 애니메이션으로 장기투자의 가치를 친근하게 풀어낸 점이 재미있었고, 초보 투자자도 부담 없이 볼 수 있어서 좋았습니다.",
       "added": "2027-01-01",
       "isFirstComeOrAll": false
     },
@@ -1995,7 +1995,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-05",
       "url": "https://mvoting.seoul.go.kr",
       "reason": "서울온 엠보팅 회원가입(계정 생성)·본인인증 필요 + AI·매크로 부정 참여 제외 문구",
-      "hint": "엠보팅 회원가입 500명 + 설문 참여 500명",
+      "hint": "",
       "added": "2026-12-30",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2010,7 +2010,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-04",
       "url": "https://freeticket.co.kr/deal/%EB%B6%80%EC%82%B0-%EB%B6%81%EA%B5%AC-%EC%86%8C%EC%8B%9D%EC%A7%80-%ED%9D%AC%EB%A7%9D%EB%B6%81%EA%B5%AC-%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98-5%EC%B2%9C-%EC%9B%90%EA%B6%8C-202612/",
       "reason": "카카오톡 채널 친구 추가가 참여 조건",
-      "hint": "카카오톡 채널 추가 후 참여",
+      "hint": "",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2024,8 +2024,8 @@ window.DASHBOARD_DATA = {
       "headcount": 500,
       "deadline": "2027-01-17",
       "url": "https://freeticket.co.kr/deal/%EC%84%9C%EC%9A%B8-%EC%A4%91%EA%B5%AC-%EC%B6%A9%EB%AC%B4%EB%A1%9C%ED%94%84%EB%A0%8C%EC%A6%88-%ED%8E%B8%EC%9D%98%EC%A0%90-%EB%AA%A8%EB%B0%94%EC%9D%BC%EC%83%81%ED%92%88%EA%B6%8C-5%EC%B2%9C-%EC%9B%90%EA%B6%8C-202612/",
-      "reason": "명동 신세계 본점 포토존 방문 인증샷 첨부 필수(오프라인) + 캐릭터 이름 퀴즈",
-      "hint": "본인 얼굴 포함 포토존 인증샷 → 네이버폼 첨부",
+      "reason": "명동 신세계 본점 포토존 방문·본인 얼굴 포함 인증샷 첨부 필수(오프라인) + 캐릭터 이름 퀴즈(1인 1회)",
+      "hint": "순신, 고복희",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2040,7 +2040,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-15",
       "url": "https://freeticket.co.kr/deal/%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8-%EC%8B%A0%EC%84%B8%EA%B3%84-%EC%83%81%ED%92%88%EA%B6%8C-3%EB%A7%8C%EC%9B%90-%EB%93%B1-%EA%B2%BD%ED%92%88-202612/",
       "reason": "마이현대 앱 설치·이벤트 알림 동의 후 앱에서 참여",
-      "hint": "마이현대 앱 알림 동의 → 이벤트 페이지 참여",
+      "hint": "",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2055,8 +2055,8 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-10",
       "announce": "2027-01-13",
       "url": "https://www.suto.co.kr/cpevent/680968",
-      "reason": "유튜브 시청소감·응원 댓글 + 네이버 로그인 필수 폼에 구독·댓글 인증 (보류 → 직접 후보 분리)",
-      "hint": "영상 시청 후 댓글 + naver.me/GWWXfDWr 인증(네이버 로그인)",
+      "reason": "유튜브 '에너지 딜리버리 EP.2' 시청 후 시청소감·응원 댓글 + 구독·댓글 인증 네이버폼(로그인 필수) 제출",
+      "hint": "산타 지니가 한수원 직원분들의 소원을 하나씩 이뤄주는 모습이 정말 훈훈했어요. 세 아들이 모두 한수원에 입사한 가족 사연과 월성 TF 팀 이야기 덕분에 따뜻한 에너지를 받고 갑니다. 2027년에는 가족 모두 건강하고 행복했으면 좋겠어요!",
       "added": "2026-12-29",
       "isFirstComeOrAll": false
     },
@@ -2070,7 +2070,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-10",
       "url": "https://freeticket.co.kr/deal/%ED%96%89%EC%A0%95%EC%95%88%EC%A0%84%EB%B6%80-%EA%B8%B0%EA%B3%84%EC%8B%9D-%ED%82%A4%EB%B3%B4%EB%93%9C-%EB%93%B1-%EA%B2%BD%ED%92%88-202612/",
       "reason": "소통24(modu.go.kr) 로그인 후 우수사례 7건 투표",
-      "hint": "소통24 로그인 → 우수사례 7건 투표",
+      "hint": "",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2086,7 +2086,7 @@ window.DASHBOARD_DATA = {
       "announce": "2027-02-26",
       "url": "https://www.samsung.com/sec/event/samsungsale/2701/",
       "reason": "삼성닷컴 회원 가입·로그인 후 광고 시청 응모",
-      "hint": "회원 로그인 → 삼.세.페 광고 시청 → 응모",
+      "hint": "",
       "added": "2027-01-01",
       "isFirstComeOrAll": false
     },
@@ -2100,7 +2100,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-18",
       "url": "https://freeticket.co.kr/deal/%EC%88%98%EC%9B%90%EC%8B%9C-%EC%83%88%EB%B9%9B%ED%86%A1%ED%86%A1-%EC%95%84%EC%9B%83%EB%B0%B1-3%EB%A7%8C%EC%9B%90%EA%B6%8C%EB%A9%94%EA%B0%80%EC%BB%A4%ED%94%BC-%EC%BF%A0%ED%82%A4%ED%94%84%EB%9D%BC%ED%8E%98-202701/",
       "reason": "새빛톡톡 로그인 필요",
-      "hint": "새빛톡톡 로그인 후 설문투표",
+      "hint": "",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2114,8 +2114,8 @@ window.DASHBOARD_DATA = {
       "headcount": 300,
       "deadline": "2027-01-20",
       "url": "https://freeticket.co.kr/deal/%EC%A3%BC%EB%8B%88%EC%96%B4%EA%B9%80%EC%98%81%EC%82%AC-%EC%95%8C%EB%9D%BC%EB%94%98-%EC%A0%81%EB%A6%BD%EA%B8%88-1000%EC%9B%90-202612/",
-      "reason": "알라딘 로그인 + 댓글 등록 필요",
-      "hint": "알라딘 로그인 후 이벤트 페이지에서 선택·댓글",
+      "reason": "알라딘 로그인 후 주니어김영사 공식 이벤트 페이지에서 올해 최고의 책 선택·댓글 등록",
+      "hint": "올해 아이와 가장 재미있게 읽은 책은 《흔한남매 과학 탐험대 19: 미생물과 질병》이에요. 웃으면서 읽다 보니 미생물과 질병에 대한 개념이 저절로 익혀져서 어린이 과학 입문서로 참 좋았습니다.",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2131,7 +2131,7 @@ window.DASHBOARD_DATA = {
       "announce": "2027-01-11",
       "url": "https://digitalshinhansec.com/2027_teaser/",
       "reason": "카카오톡 계정 필요 · 카톡 채널 추가 + 설문 입력 · '1인 1회만 참여 가능' 문구",
-      "hint": "카카오톡 채널 추가 + 설문 입력",
+      "hint": "",
       "added": "2026-12-28",
       "isFirstComeOrAll": false
     },
@@ -2146,7 +2146,7 @@ window.DASHBOARD_DATA = {
       "announce": "2027-01-31",
       "url": "https://www.suto.co.kr/cpevent/681227",
       "reason": "LGE.COM 회원 로그인 필요 + '1인 1회(카톡 공유 시 최대 5회 추가)' 문구",
-      "hint": "정답 990",
+      "hint": "990",
       "added": "2026-12-31",
       "isFirstComeOrAll": false
     },
@@ -2160,7 +2160,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-04",
       "url": "https://form.naver.com/response/EYy3WzFfLS4",
       "reason": "네이버 로그인 + AI 시민비서 챗봇 인증샷 필수(최초 응답만 인정)",
-      "hint": "챗봇에 질문 → 첫 응답 화면 캡처",
+      "hint": "",
       "added": "2026-12-30",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2174,8 +2174,8 @@ window.DASHBOARD_DATA = {
       "headcount": 100,
       "deadline": "2027-01-04",
       "url": "https://naver.me/GhwGkeLx",
-      "reason": "네이버 로그인 필수(폼 FnZp6DMLi7S 401) + 유튜브 댓글 필요",
-      "hint": "코레일 영상 '2027 기대·응원' 댓글 + 네이버폼 인증",
+      "reason": "네이버 로그인 필수(폼 FnZp6DMLi7S 401) + 인스타그램 팔로우·좋아요·'2027년 기대·응원' 댓글 캡처 제출 · 1인 1회",
+      "hint": "2027년에도 안전운행으로 전국 어디든 든든하게 이어주시는 코레일을 응원합니다! 올 한 해도 기대되는 소식과 따뜻한 이야기 많이 전해주세요.",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2189,8 +2189,8 @@ window.DASHBOARD_DATA = {
       "headcount": 100,
       "deadline": "2027-01-03",
       "url": "https://naver.me/xG0J3tMh",
-      "reason": "네이버 로그인 필수(폼 8TxQ9eeXuPx 401) + 유튜브 댓글 필요",
-      "hint": "간절곶 일출 영상에 새해 다짐 댓글 + 네이버폼",
+      "reason": "네이버 로그인 필수(폼 8TxQ9eeXuPx 401) + 유튜브 간절곶 일출 영상에 '2027년 새해 다짐' 댓글(10자 이상) · 영상 속 문구 '2027년도 울주군 행복하세양' 폼에 입력",
+      "hint": "2027년도 울주군 행복하세양! 올해는 가족 모두 건강하고, 매일 조금씩 웃으며 살아가는 한 해로 만들겠습니다!",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2205,7 +2205,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-07",
       "url": "https://event.conects.com/gongsoop/promotion/2026/12/planner",
       "reason": "공숲 로그인 후 출석·소문내기(SNS)·실물 인증 필요",
-      "hint": "로그인 + 출석 + 소문내기 + 실물 인증",
+      "hint": "",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2220,8 +2220,8 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-06",
       "announce": "2027-01-07",
       "url": "https://www.youtube.com/watch?v=yc1dJMMn3Kk",
-      "reason": "유튜브 구독·댓글 + 인증샷 구글폼 제출 (10명 고액 직접 후보)",
-      "hint": "구독·댓글 인증샷 구글폼 제출",
+      "reason": "유튜브 구독·댓글(인상 깊었던 장면·새로 알게 된 사실) + 구독·댓글 인증샷 구글폼 제출 · 10명 고액 직접 후보",
+      "hint": "산업용 제품에서 노란색 세이프티 모듈로 기능을 구분한 XGT Integrated Safety PLC 디자인이 인상 깊었어요. 복잡한 설비에서도 작업자가 안전을 한눈에 확인할 수 있게 만든 점이 '디자인이 곧 안전'이라는 생각과 잘 맞았습니다.",
       "added": "2026-12-31",
       "isFirstComeOrAll": false
     },
@@ -2235,8 +2235,8 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-08",
       "announce": "2027-01-13",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSeGG2B7ZvNbaS7dM_0uhv2DGoSuZlgpEEbY7ZkXA3a9770fNQ/viewform",
-      "reason": "'본 투표는 1인 1회 참여만 가능' 문구로 대행 제외 — 구글폼 무로그인(본선 메뉴 2개 선택·이메일·동의)",
-      "hint": "본선 메뉴 2개 선택",
+      "reason": "구글폼 무로그인 — 본선 6종 중 가장 먹고 싶은 기내식 2개 선택·이메일(선택)·동의 · '1인 1회만 참여' 문구로 대행 제외",
+      "hint": "",
       "added": "2026-12-31",
       "isFirstComeOrAll": false
     },
@@ -2249,8 +2249,8 @@ window.DASHBOARD_DATA = {
       "headcount": 26,
       "deadline": "2027-01-08",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSdZPfqiZTOOykOwa0TyxtXqys_9IWDKxf4V5u9e7wd8MopKMQ/viewform",
-      "reason": "'중복 응모: 같은 번호는 첫 응모만 인정' 문구 — 구글폼 무로그인 5문제",
-      "hint": "정답 공개 2027-01-11 카톡방 · 당첨 명단 2027-01-12",
+      "reason": "구글폼 무로그인 5문제 — '중복 응모: 같은 번호는 첫 응모만 인정' · 1~4번 트리아 공식 자료 확인, 5번 XRP 캐시백 발표 기준 · 정답 공개 1/11 카톡방",
+      "hint": "1. XRP Ledger / 2. 자기 자신 / 3. BestPath / 4. 3개월 / 5. XRP",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2265,8 +2265,8 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-03",
       "announce": "2027-01-08",
       "url": "https://www.suto.co.kr/cpevent/680943",
-      "reason": "유튜브 댓글(Live Classic이란?) + 구글폼 인증 미진행 — 피클 보류",
-      "hint": "댓글 + forms.gle/cAJ48mCdxsNQ1Ugt5 인증",
+      "reason": "유튜브 댓글('내가 생각하는 Live Classic은?') + 구글 로그인 인증 폼 제출 — 피클 보류",
+      "hint": "저에게 Live Classic은 하루를 마무리하며 좋아하는 음악을 듣는 시간이에요. 복잡한 생각이 잠시 멈추고 마음이 차분해지는 순간이라, 이동휘 배우님이 말한 간결함과 고요함에 공감했습니다.",
       "added": "2026-12-29",
       "isFirstComeOrAll": false
     },
@@ -2279,8 +2279,8 @@ window.DASHBOARD_DATA = {
       "headcount": 10,
       "deadline": "",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSetYPf8e8sOcQjoYTbPNqugYBZtjU3ArbO0CJ8dIGZmEPX-gA/viewform",
-      "reason": "유튜브 구독·좋아요·댓글 + 구글폼(아이디·주소) 멀티스텝 — 피클 보류",
-      "hint": "구독·좋아요·댓글 후 구글폼에 아이디·주소",
+      "reason": "유튜브 구독·좋아요·댓글(평소 피부 고민·써보고 싶은 이유) + 구글폼(아이디·주소) 멀티스텝 — 피클 보류",
+      "hint": "평소 모공과 속건조가 신경 쓰여서 여러 세럼을 써봤는데, 구리 펩타이드와 디펩타이드가 들어간 로이어 블루 펩타이드 카밍 세럼이 궁금해졌어요. 요즘 뜨는 성분 4가지 설명도 재미있게 봤습니다!",
       "added": "2026-12-29",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2295,7 +2295,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-05",
       "url": "https://form.naver.com/response/KPHI7f3KADj",
       "reason": "네이버 로그인 필수(survey-api 401) · 220명 단순 설문 → 버드 대기 (직접 응모 후보 병기)",
-      "hint": "220명 단순 만족도 설문 — 네이버 로그인만 필요",
+      "hint": "",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2310,7 +2310,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-06",
       "url": "https://form.naver.com/response/FIwQ758h4Yt",
       "reason": "네이버 로그인 필수 · 200명 단순 설문 → 버드 대기",
-      "hint": "네이버 로그인만 하면 되는 단순 만족도 설문",
+      "hint": "",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2325,7 +2325,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-06",
       "url": "https://form.naver.com/response/FfmJKBEGU8M",
       "reason": "네이버 로그인 필수 · 영상 시청형 100명 → 버드 대기 (세부 문항은 로그인 후 확인)",
-      "hint": "영상 시청 후 설문 — 네이버 로그인 필요",
+      "hint": "",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2341,7 +2341,7 @@ window.DASHBOARD_DATA = {
       "announce": "2027-01-12",
       "url": "https://blog.naver.com/weloveoita/224533659311",
       "reason": "네이버 블로그 이웃추가 + 여행 취향 테스트 + 결과 캡처 비밀댓글(네이버 로그인) → 버드 대기",
-      "hint": "이웃추가 → 취향 테스트 → 결과 캡처와 비밀댓글",
+      "hint": "",
       "added": "2026-12-30",
       "isFirstComeOrAll": false
     },
@@ -2355,7 +2355,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-25",
       "url": "https://www.instagram.com/p/DhUfigMzkOu/",
       "reason": "이벤트02 퀴즈는 제출 완료 · 이벤트01(인스타 댓글 캡처 + 네이버 로그인 폼) 미참여 → 버드 보류 (개인정보 3년·제3자 10년 보관 조건)",
-      "hint": "인스타 댓글 캡처 + 네이버폼 신청 (이벤트01)",
+      "hint": "도박은 한 번의 유혹으로도 일상을 무너뜨릴 수 있다는 걸 다시 느꼈어요. 힘든 순간에 도움을 요청할 수 있는 곳이 있다는 사실을 많은 분들이 알았으면 좋겠습니다. 도박중독 예방 캠페인 응원합니다!",
       "added": "2026-12-28",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2369,8 +2369,8 @@ window.DASHBOARD_DATA = {
       "headcount": null,
       "deadline": "2027-01-03",
       "url": "https://blog.naver.com/editionblog/224529466461",
-      "reason": "네이버 블로그 댓글(네이버 로그인) · 버드 보류 — 물건 관련 답변 필요",
-      "hint": "간직할 물건과 이유 댓글",
+      "reason": "네이버 블로그 이웃 맺기 + '2027년에도 간직하고 싶은 소중한 물건' 댓글(네이버 로그인) · 버드 보류",
+      "hint": "10년 넘게 쓴 머그컵이에요. 손잡이가 조금 닳고 색도 바랬지만 매일 아침 커피를 담아 마시던 시간이 담겨 있어서 2027년에도 계속 곁에 두고 싶습니다.",
       "added": "2026-12-28",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2384,8 +2384,8 @@ window.DASHBOARD_DATA = {
       "headcount": 10,
       "deadline": "2027-01-12",
       "url": "https://yongsannews.com/vol603/sub16.html",
-      "reason": "제출 API HTTP 500 · 자동등록방지 이미지 0바이트 (1/2 09:15 재확인도 미복구) → 보류",
-      "hint": "핫스팟 3곳: ① 왼쪽 아치 책장 색 ② 천장 원형 조명 사라짐 ③ 오른쪽 원형 창 색",
+      "reason": "제출 API HTTP 500 · 자동등록방지 이미지 0바이트 (1/2 09:15 재확인도 미복구) → 보류 · 다른 곳 3곳 클릭 응모",
+      "hint": "① 왼쪽 아치 책장 색 ② 천장 원형 조명 ③ 오른쪽 원형 창 색",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2399,8 +2399,8 @@ window.DASHBOARD_DATA = {
       "headcount": 10,
       "deadline": "2027-01-10",
       "url": "https://form.naver.com/response/CGHggrazAZM",
-      "reason": "1월호 확대사진 미로딩('콘텐츠를 불러오지 못했습니다') → 1·3번 정답 미확인으로 미제출",
-      "hint": "2번 정답 '침산정' · 1·3번 정답 미확인",
+      "reason": "1월호 확대사진 미로딩('콘텐츠를 불러오지 못했습니다')으로 미제출 → 1·2·3번 정답을 소식지 지면에서 확인 · 무로그인 네이버폼",
+      "hint": "팔달대교 일출 / 침산정 / 우리 북구 공공체육시설 사용법",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2415,8 +2415,8 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-29",
       "announce": "2027-02-01",
       "url": "https://www.busan.go.kr/minwon/eventresult/EVTView?srchIdx=1838&prgcode=EVT_00000000001&event_gubun=SITE",
-      "reason": "busan.go.kr 접속 타임아웃(2회) → 다음 회차 재확인",
-      "hint": "부산시보 1월호 숨은그림 10개 찾기",
+      "reason": "busan.go.kr 접속 타임아웃(2회) → 재확인 · 해운대해수욕장 일출 그림에서 숨은 물건 10개 찾기 · 온라인 응모는 네이버 로그인 필요",
+      "hint": "",
       "added": "2027-01-01",
       "isFirstComeOrAll": false
     },
@@ -2429,8 +2429,8 @@ window.DASHBOARD_DATA = {
       "headcount": 8,
       "deadline": "2027-01-30",
       "url": "https://www.icouncil.go.kr/quiz/quizMastDetail.do?quiz_seq=79",
-      "reason": "원문 접속 불가(ERR_TUNNEL_CONNECTION_FAILED·연결 거부) → 재확인",
-      "hint": "2026년 가장 기억에 남은 순간",
+      "reason": "원문 확인 — 2026년 가장 기억에 남은 순간 사진 1장 이상 첨부 + 사연 작성(개인 사진·이야기) · 대행 불가로 보류",
+      "hint": "",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2445,7 +2445,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-11",
       "url": "https://funkeys.co.kr/typing",
       "reason": "게임형(iframe 앱) — 참여·제출 구조 미확인 → 보류",
-      "hint": "60초 타자 대결",
+      "hint": "",
       "added": "2026-12-31",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2459,8 +2459,8 @@ window.DASHBOARD_DATA = {
       "headcount": null,
       "deadline": "2027-01-03",
       "url": "https://www.youtube.com/watch?v=-S1UyfTgtKs",
-      "reason": "유튜브 댓글(이벤트 상세) 로딩 지연 → 조건·금지 문구 미확인",
-      "hint": "유튜브 영상에 크리스마스 기념 댓글",
+      "reason": "유튜브 영상 보고 느낀 점 + 다음에 다뤄줬으면 하는 동물의 눈 댓글 · 1인 1회 · 폼 없음(30명)",
+      "hint": "루돌프 눈이 겨울에 파랗게 보이는 게 눈 색이 아니라 반사층 구조 때문이라는 점이 신기했어요. 다음에는 고양이 눈의 세로 동공에 대해 다뤄주세요!",
       "added": "2026-12-29",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2474,8 +2474,8 @@ window.DASHBOARD_DATA = {
       "headcount": null,
       "deadline": "2027-01-07",
       "url": "https://www.youtube.com/watch?v=4kbbHTZU1Jg",
-      "reason": "유튜브 댓글 로딩 지연 → 조건·금지 문구 미확인",
-      "hint": "영상에 연말 댓글",
+      "reason": "유튜브 좋아요·댓글(웨이에게 하고 싶은 말·올해 잘한 일) + 구글폼(구글 로그인) 작성 · 409명",
+      "hint": "올해 가장 잘한 일은 가족과 함께 건강하게 한 해를 보낸 거예요. 영상 덕분에 연말 기분 좋게 마무리합니다. 내년에도 좋은 영상 기대할게요!",
       "added": "2026-12-29",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2489,8 +2489,8 @@ window.DASHBOARD_DATA = {
       "headcount": null,
       "deadline": "2027-01-12",
       "url": "",
-      "reason": "소식지 전자책 원문 필요 — 원문 미확보로 보류",
-      "hint": "내맘愛 우리안양 1월호 숨은 낱말",
+      "reason": "전자책 1월호 67면 낱말 판(힌트 ㅊ도ㅈㅎ화·주ㅇㄹ) — 찾은 단어 2개 입력 + 성함·휴대폰·동의(무로그인 네이버폼)",
+      "hint": "철도지하화, 주야로",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
@@ -2505,7 +2505,7 @@ window.DASHBOARD_DATA = {
       "deadline": "2027-01-30",
       "url": "",
       "reason": "문제 원문 미확인 → 보류",
-      "hint": "1월 온라인 수학퀴즈",
+      "hint": "",
       "added": "2027-01-01",
       "announce": "",
       "isFirstComeOrAll": false
