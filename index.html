@@ -1059,6 +1059,88 @@ a{color:inherit}
 .gstat-bar .seg.lose{background:var(--st-done)}
 .gstat-bar .seg.wait{background:var(--peach)}
 .gstat-note{margin:7px 1px 0;font-size:11.5px;font-weight:600;line-height:1.45;color:var(--ink-3);letter-spacing:-.01em}
+
+/* ============================== pending events (못 한 응모) ============================== */
+.pe-box{
+  background:var(--card);border:2px solid var(--edge);box-shadow:3px 3px 0 0 var(--shadow);
+  margin:0 0 14px;padding:12px 13px 13px;
+}
+.pe-box[hidden],.pe-box [hidden]{display:none !important}
+.pe-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.pe-title{display:flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.pe-badge{font-family:var(--font-ui);font-size:11px;font-weight:600;line-height:1.3;color:var(--sky);background:var(--bg-2);border:2px solid var(--sky);padding:2px 7px;white-space:nowrap}
+.pe-sum{margin:0 0 9px;font-family:var(--font-ui);font-size:12px;font-weight:600;line-height:1.45;color:var(--ink-3);letter-spacing:-.01em}
+.pe-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 5px;margin:0 -2px}
+.pe-tabs::-webkit-scrollbar{display:none}
+.pe-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;font-family:var(--font-ui);font-size:12px;font-weight:600;line-height:1.3;color:var(--ink-2);background:var(--bg-2);border:2px solid var(--edge-soft);white-space:nowrap;letter-spacing:-.01em}
+.pe-tab:active{transform:translate(1px,1px)}
+.pe-tab[aria-selected="true"]{background:var(--ink);color:var(--card);border-color:var(--edge)}
+.pe-cnt{font-size:11px;font-weight:700;opacity:.75}
+.pe-ctl{display:flex;gap:6px;align-items:stretch;margin:4px 0 7px}
+.pe-search{position:relative;flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border:2px solid var(--edge);box-shadow:2px 2px 0 0 var(--shadow)}
+.pe-search svg{position:absolute;left:9px;width:14px;height:14px;stroke:var(--ink-3);fill:none;stroke-width:2.5}
+.pe-search input{flex:1;min-width:0;border:0;background:none;padding:8px 32px 8px 29px;font:inherit;font-family:var(--font-ui);font-size:15px;color:var(--ink);outline:none}
+.pe-search input::placeholder{color:var(--ink-3)}
+.pe-search input[type="search"]::-webkit-search-cancel-button,.pe-search input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.pe-qclear{position:absolute;right:5px;width:24px;height:24px;display:grid;place-items:center;color:var(--ink-2);font-size:13px;line-height:1;background:var(--bg-2);border:1.5px solid var(--edge-soft)}
+.pe-sort{flex:0 0 auto;font-family:var(--font-ui);font-size:12px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--edge);box-shadow:2px 2px 0 0 var(--shadow);padding:0 0 0 8px;max-width:116px}
+.pe-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.pe-chip{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--card);border:1.5px solid var(--edge-soft);padding:4px 8px;white-space:nowrap}
+.pe-chip:active{transform:translate(1px,1px)}
+.pe-chip[aria-pressed="true"]{background:var(--green);color:#FFFFFF;border-color:var(--edge)}
+:root[data-theme="dark"] .pe-chip[aria-pressed="true"]{color:#0C1310}
+.pe-sync{margin:0 0 8px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;line-height:1.45;color:var(--warn);background:var(--st-wait-bg);border:1.5px solid var(--warn);padding:5px 8px;letter-spacing:-.01em}
+.pe-list{display:flex;flex-direction:column;border:2px solid var(--edge);background:var(--card)}
+.pe-item{border-bottom:1px solid var(--edge-soft)}
+.pe-item:last-child{border-bottom:0}
+.pe-row{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;text-align:left;background:var(--card)}
+.pe-row:hover{background:var(--bg-2)}
+.pe-row:active{background:var(--bg-2);transform:translate(0,1px)}
+.pe-rowmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pe-rowbadges{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pe-bdg{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;line-height:1.25;padding:1px 5px;border:1.5px solid var(--edge-soft);white-space:nowrap;color:var(--ink-2);background:var(--bg-2);letter-spacing:-.01em}
+.pe-cat-answer{color:var(--peach);border-color:var(--peach)}
+.pe-cat-direct{color:var(--sky);border-color:var(--sky)}
+.pe-cat-bird{color:var(--grape);border-color:var(--grape)}
+.pe-cat-retry{color:var(--red);border-color:var(--red)}
+.pe-dd-urgent{color:var(--red);border-color:var(--red);background:var(--st-need-bg)}
+.pe-dd-past,.pe-dd-none{color:var(--ink-3);border-color:var(--edge-soft)}
+.pe-st-answer{color:var(--sky);border-color:var(--sky);background:var(--bg-2)}
+.pe-st-done{color:var(--st-active);border-color:var(--st-active);background:var(--st-active-bg)}
+.pe-st-skip{color:var(--st-done);border-color:var(--st-done);background:var(--st-done-bg)}
+.pe-rtitle{font-family:var(--font-ui);font-size:13.5px;font-weight:700;letter-spacing:-.015em;line-height:1.4;color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.pe-meta{font-family:var(--font-ui);font-size:11.5px;font-weight:600;line-height:1.35;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.pe-chev{flex:0 0 auto;font-size:12px;line-height:1;color:var(--ink-3);transition:transform .15s}
+.pe-item.is-open .pe-chev{transform:rotate(180deg)}
+.pe-body{padding:1px 10px 11px;border-top:1px dashed var(--edge-soft);background:var(--card-2)}
+.pe-reason{margin:8px 0;font-size:12.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.pe-kv{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.pe-kv b{color:var(--ink-2);font-weight:700}
+.pe-hint{margin-bottom:8px;padding:7px 9px;background:var(--bg-2);border:1.5px solid var(--edge-soft);font-size:12.5px;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.pe-k{display:block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;margin-bottom:2px}
+.pe-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.pe-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font-ui);font-size:12px;font-weight:700;line-height:1.25;padding:7px 10px;border:2px solid var(--edge);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 0 var(--shadow);letter-spacing:-.01em}
+.pe-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 0 var(--shadow)}
+.pe-btn-link{background:var(--green);color:#FFFFFF}
+:root[data-theme="dark"] .pe-btn-link{color:#0C1310}
+.pe-field{display:block;margin-bottom:8px}
+.pe-field textarea{display:block;width:100%;margin-top:3px;padding:7px 8px;font:inherit;font-family:var(--font-ui);font-size:16px;line-height:1.45;color:var(--ink);background:var(--card);border:1.5px solid var(--edge-soft);resize:vertical;outline:none;-webkit-appearance:none}
+.pe-field textarea:focus{border-color:var(--green)}
+.pe-status{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 8px}
+.pe-stbtn{font-family:var(--font-ui);font-size:11.5px;font-weight:700;line-height:1.25;padding:6px 9px;border:1.5px solid var(--edge-soft);background:var(--card);color:var(--ink-2);letter-spacing:-.01em}
+.pe-stbtn:active{transform:translate(1px,1px)}
+.pe-stbtn[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--edge)}
+.pe-stbtn[data-pe-status="answer"][aria-pressed="true"]{background:var(--sky);color:#FFFFFF;border-color:var(--sky)}
+.pe-stbtn[data-pe-status="done"][aria-pressed="true"]{background:var(--green);color:#FFFFFF;border-color:var(--green-d)}
+:root[data-theme="dark"] .pe-stbtn[data-pe-status="done"][aria-pressed="true"]{color:#0C1310}
+.pe-stbtn[data-pe-status="skip"][aria-pressed="true"]{background:var(--st-done);color:#FFFFFF;border-color:var(--st-done)}
+.pe-stbtn[data-pe-status="reset"]{color:var(--ink-3)}
+.pe-src{margin:0;font-family:var(--font-ui);font-size:10.5px;line-height:1.4;color:var(--ink-3);letter-spacing:-.01em}
+.pe-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 12px;margin-top:8px;font-family:var(--font-ui);font-size:12.5px;font-weight:700;color:var(--green-d);background:var(--bg-2);border:2px solid var(--edge);box-shadow:2px 2px 0 0 var(--shadow);letter-spacing:-.01em}
+.pe-more:active{transform:translate(1px,1px)}
+:root[data-theme="dark"] .pe-more{color:var(--green)}
+.pe-empty{margin:0;padding:18px 10px;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink-3);background:var(--card)}
+.pe-item.is-open{background:var(--card)}
 </style>
 </head>
 <body>
@@ -2245,6 +2327,31 @@ a{color:inherit}
   <!-- ░░ calendar ░░ -->
   <section class="cal-box" id="calBox" aria-label="기프티콘 발표 달력"></section>
 
+  <!-- ░░ 못 한 응모 (보류·직접·버드·오류 대기) ░░ -->
+  <section class="pe-box" id="pendingBox" aria-label="못 한 응모" hidden>
+    <div class="pe-head">
+      <div class="pe-title">📝 못 한 응모 <span class="pe-badge" id="peBadge">0건</span></div>
+    </div>
+    <p class="pe-sum" id="peSum"></p>
+    <div class="pe-tabs" id="peTabs" role="tablist" aria-label="못 한 응모 분류"></div>
+    <div class="pe-ctl">
+      <div class="pe-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="peQ" type="search" placeholder="검색 — 기관, 경품, 사유…" autocomplete="off" aria-label="못 한 응모 검색">
+        <button class="pe-qclear" id="peQClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <select id="peSort" class="pe-sort" aria-label="못 한 응모 정렬">
+        <option value="deadline">마감 임박순</option>
+        <option value="people">인원순</option>
+        <option value="recent">최신순</option>
+      </select>
+    </div>
+    <div class="pe-chips" id="peChips"></div>
+    <p class="pe-sync" id="peSync" hidden></p>
+    <div class="pe-list" id="peList"></div>
+    <button type="button" class="pe-more" id="peMore" data-pe-more="1" aria-expanded="false" hidden></button>
+  </section>
+
   <!-- ░░ toolbar ░░ -->
   <div class="toolbar" id="toolbar">
     <div class="search" id="searchBox">
@@ -3167,8 +3274,467 @@ a{color:inherit}
     }
   });
 
+  /* ---------- 못 한 응모 (pending events · pe-* 격리 모듈) ---------- */
+  const PE_ITEMS = Array.isArray(D.pendingEvents) ? D.pendingEvents : [];
+  const PE_LS = "pickle.pending.v1";
+  const PE_FB = FB_DASH + "/pending";
+  const PE_LIMIT = 5;
+  const PE_CAT = {
+    answer: { label: "답 맡기기" },
+    direct: { label: "로그인·직접" },
+    bird:   { label: "버드 대기" },
+    retry:  { label: "오류 대기" }
+  };
+  const PE_ST = { answer: "답 맡김", done: "응모 완료", skip: "패스" };
+  const PE_TABS = [
+    { id: "all",    label: "전체" },
+    { id: "answer", label: "답 맡기기" },
+    { id: "direct", label: "로그인·직접" },
+    { id: "bird",   label: "버드 대기" },
+    { id: "retry",  label: "오류 대기" },
+    { id: "done",   label: "완료·패스" }
+  ];
+  const peState = {
+    tab: "all", q: "", big: false, d3: false, showExpired: false,
+    sort: "deadline", expanded: false, open: {}, data: {}
+  };
+  const peTypeTimers = {};
+  const pePushChain = {};
+  let peOffline = false;
+  let peBound = false;
+
+  try{
+    const peRaw = localStorage.getItem(PE_LS);
+    if(peRaw){
+      const peObj = JSON.parse(peRaw);
+      if(peObj && typeof peObj === "object" && !Array.isArray(peObj)) peState.data = peObj;
+    }
+  }catch(_){}
+
+  function peYMD(s){
+    if(!s) return null;
+    const p = String(s).split("-");
+    if(p.length !== 3) return null;
+    const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function peDaysLeft(it){
+    const d = peYMD(it.deadline);
+    if(!d) return null;
+    const n = new Date();
+    const t0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((d.getTime() - t0.getTime()) / 86400000);
+  }
+  function peHeadcount(it){ return typeof it.headcount === "number" ? it.headcount : null; }
+  function peFmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function peFmtDate(s){
+    const d = peYMD(s);
+    if(!d) return "";
+    const wd = ["일","월","화","수","목","금","토"][d.getDay()];
+    return String(s) + " (" + wd + ")";
+  }
+  function peEntry(id){ return peState.data[id] || {}; }
+  function peStatus(id){ return peEntry(id).status || ""; }
+  function peLsWrite(){
+    try{ localStorage.setItem(PE_LS, JSON.stringify(peState.data)); }catch(_){}
+  }
+  function peDdayInfo(it){
+    const n = peDaysLeft(it);
+    if(n === null) return { cls: "pe-dd-none", text: "마감 미정" };
+    if(n < 0) return { cls: "pe-dd-past", text: "마감 지남" };
+    if(n <= 3) return { cls: "pe-dd-urgent", text: "D-" + n };
+    return { cls: "pe-dd", text: "D-" + n };
+  }
+  function pePasses(it){
+    const st = peStatus(it.id);
+    const dl = peDaysLeft(it);
+    if(dl !== null && dl < 0 && !peState.showExpired && !st) return false;
+    const hc = peHeadcount(it);
+    if(peState.big && !(hc !== null && hc >= 100)) return false;
+    if(peState.d3 && !(dl !== null && dl >= 0 && dl <= 3)) return false;
+    if(peState.q){
+      const terms = peState.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hay = [it.title, it.reward, it.reason, it.hint, it.source, (PE_CAT[it.category] || {}).label]
+        .join(" ").toLowerCase();
+      if(!terms.every(t => hay.indexOf(t) > -1)) return false;
+    }
+    return true;
+  }
+  function pePassesTab(it, tab){
+    if(tab === "all") return true;
+    if(tab === "done") return !!peStatus(it.id);
+    return it.category === tab;
+  }
+  function peCmpDeadline(a, b){
+    const da = a.deadline || "9999-12-31", db = b.deadline || "9999-12-31";
+    if(da !== db) return da < db ? -1 : 1;
+    const ha = peHeadcount(a), hb = peHeadcount(b);
+    if(ha !== hb) return (hb || 0) - (ha || 0);
+    return String(a.title).localeCompare(String(b.title));
+  }
+  function peSortFn(a, b){
+    if(peState.sort === "people"){
+      const ha = peHeadcount(a), hb = peHeadcount(b);
+      if(ha === null && hb === null) return peCmpDeadline(a, b);
+      if(ha === null) return 1;
+      if(hb === null) return -1;
+      if(hb !== ha) return hb - ha;
+      return peCmpDeadline(a, b);
+    }
+    if(peState.sort === "recent"){
+      const aa = a.added || "", ab = b.added || "";
+      if(aa !== ab) return aa < ab ? 1 : -1;
+      return peCmpDeadline(a, b);
+    }
+    return peCmpDeadline(a, b);
+  }
+  function peRenderSummary(){
+    const badge = $("#peBadge"), sum = $("#peSum");
+    const alive = PE_ITEMS.filter(it => { const dl = peDaysLeft(it); return dl === null || dl >= 0; });
+    const d3 = alive.filter(it => { const dl = peDaysLeft(it); return dl !== null && dl >= 0 && dl <= 3 && !peStatus(it.id); }).length;
+    const p100 = alive.filter(it => { const hc = peHeadcount(it); return hc !== null && hc >= 100 && !peStatus(it.id); }).length;
+    const treated = alive.filter(it => !!peStatus(it.id)).length;
+    if(badge) badge.textContent = alive.length + "건";
+    if(sum) sum.textContent = "살아 있는 후보 " + alive.length + "건 · D-3 이내 " + d3 + "건 · 100명+ " + p100 + "건 · 처리 " + treated + "/" + alive.length;
+  }
+  function peRenderTabs(){
+    const el = $("#peTabs");
+    if(!el) return;
+    el.innerHTML = PE_TABS.map(t => {
+      const n = PE_ITEMS.filter(it => pePasses(it) && pePassesTab(it, t.id)).length;
+      const sel = peState.tab === t.id;
+      return '<button type="button" class="pe-tab" role="tab" data-pe-tab="' + t.id + '" aria-selected="' + (sel ? "true" : "false") + '">' +
+        esc(t.label) + '<span class="pe-cnt">' + n + '</span></button>';
+    }).join("");
+  }
+  function peRenderChips(){
+    const el = $("#peChips");
+    if(!el) return;
+    const expired = PE_ITEMS.filter(it => { const dl = peDaysLeft(it); return dl !== null && dl < 0; }).length;
+    el.innerHTML =
+      '<button type="button" class="pe-chip" data-pe-filter="big" aria-pressed="' + (peState.big ? "true" : "false") + '">100명+</button>' +
+      '<button type="button" class="pe-chip" data-pe-filter="d3" aria-pressed="' + (peState.d3 ? "true" : "false") + '">D-3 이내</button>' +
+      '<button type="button" class="pe-chip" data-pe-filter="expired" aria-pressed="' + (peState.showExpired ? "true" : "false") + '">지난 건 보기<span class="pe-cnt">' + expired + '</span></button>';
+  }
+  function peStBtn(id, val, label, cur){
+    return '<button type="button" class="pe-stbtn" data-pe-status="' + val + '" data-pe-id="' + esc(id) + '" aria-pressed="' + (cur === val ? "true" : "false") + '">' + label + '</button>';
+  }
+  function peRowHTML(it){
+    const id = it.id;
+    const e = peState.data[id] || {};
+    const st = e.status || "";
+    const cat = PE_CAT[it.category] || { label: it.category };
+    const dd = peDdayInfo(it);
+    const hc = peHeadcount(it);
+    const open = !!peState.open[id];
+    const bodyId = "pe-body-" + id;
+    let h = '<article class="pe-item' + (open ? " is-open" : "") + '" data-pe-item="' + esc(id) + '">';
+    h += '<button type="button" class="pe-row" data-pe-open="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="' + esc(bodyId) + '">';
+    h += '<span class="pe-rowmain"><span class="pe-rowbadges">';
+    h += '<span class="pe-bdg pe-cat pe-cat-' + esc(it.category) + '">' + esc(cat.label) + '</span>';
+    h += '<span class="pe-bdg ' + dd.cls + '">' + esc(dd.text) + '</span>';
+    if(st) h += '<span class="pe-bdg pe-st pe-st-' + esc(st) + '">' + esc(PE_ST[st] || st) + '</span>';
+    h += '</span><span class="pe-rtitle">' + esc(it.title) + '</span>';
+    h += '<span class="pe-meta">' + esc(it.reward || "경품 미표기") + ' · ' + (hc !== null ? peFmtNum(hc) + '명' : '인원 미표기') + '</span>';
+    h += '</span><span class="pe-chev" aria-hidden="true">▾</span></button>';
+    if(open){
+      h += '<div class="pe-body" id="' + esc(bodyId) + '">';
+      h += '<p class="pe-reason">' + esc(it.reason) + '</p>';
+      h += '<div class="pe-kv"><span>마감 <b>' + esc(peFmtDate(it.deadline) || "미정") + '</b></span><span>발표 <b>' + esc(peFmtDate(it.announce) || "미정") + '</b></span></div>';
+      if(it.hint) h += '<div class="pe-hint"><span class="pe-k">힌트</span>' + esc(it.hint) + '</div>';
+      h += '<div class="pe-actions">';
+      if(it.url) h += '<a class="pe-btn pe-btn-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>';
+      if(it.hint) h += '<button type="button" class="pe-btn" data-pe-copy="' + esc(id) + '">힌트 복사</button>';
+      h += '</div>';
+      h += '<label class="pe-field"><span class="pe-k">답변 (정답·고를 항목·의견)</span><textarea rows="2" data-pe-act="answer" data-pe-id="' + esc(id) + '" placeholder="답·의견을 적으면 피클이 그대로 제출해요">' + esc(e.answer || "") + '</textarea></label>';
+      h += '<label class="pe-field"><span class="pe-k">메모</span><textarea rows="1" data-pe-act="note" data-pe-id="' + esc(id) + '" placeholder="예: 1/4 낮에 하기">' + esc(e.note || "") + '</textarea></label>';
+      h += '<div class="pe-status" role="group" aria-label="상태">';
+      h += peStBtn(id, "answer", "답 맡김", st);
+      h += peStBtn(id, "done", "응모 완료", st);
+      h += peStBtn(id, "skip", "패스", st);
+      h += '<button type="button" class="pe-stbtn" data-pe-status="reset" data-pe-id="' + esc(id) + '">되돌리기</button>';
+      h += '</div>';
+      h += '<p class="pe-src">출처 · ' + esc(it.source || "-") + '</p>';
+      h += '</div>';
+    }
+    h += '</article>';
+    return h;
+  }
+  function peRenderList(){
+    const el = $("#peList");
+    if(!el) return;
+    const list = PE_ITEMS.filter(it => pePasses(it) && pePassesTab(it, peState.tab)).sort(peSortFn);
+    const total = list.length;
+    const shown = peState.expanded ? list : list.slice(0, PE_LIMIT);
+    if(!total){
+      el.innerHTML = '<p class="pe-empty">' +
+        (peState.tab === "done" ? "아직 처리한 건이 없어요. 항목을 열어 답 맡김·응모 완료·패스를 눌러 보세요." : "조건에 맞는 항목이 없어요.") +
+        '</p>';
+    } else {
+      el.innerHTML = shown.map(peRowHTML).join("");
+    }
+    const more = $("#peMore");
+    if(more){
+      const hasMore = total > PE_LIMIT;
+      more.hidden = !hasMore;
+      more.setAttribute("aria-expanded", peState.expanded ? "true" : "false");
+      more.textContent = peState.expanded ? "▲ 접기" : "▼ 더 보기 (" + (total - PE_LIMIT) + "건)";
+    }
+  }
+  function peRenderSync(){
+    const el = $("#peSync");
+    if(!el) return;
+    if(peOffline){
+      el.hidden = false;
+      el.textContent = "⚠️ 실시간 저장 연결 실패 — 이 기기(localStorage)에만 저장돼요. 연결되면 다시 시도해 주세요.";
+    } else {
+      el.hidden = true;
+      el.textContent = "";
+    }
+  }
+  function peRenderAll(){
+    if(!PE_ITEMS.length) return;
+    peRenderSummary();
+    peRenderTabs();
+    peRenderChips();
+    peRenderList();
+  }
+  function peCopyHint(id){
+    const it = PE_ITEMS.find(x => x.id === id);
+    if(!it || !it.hint){ toast("복사할 힌트가 없어요"); return; }
+    const text = it.title + "\n" + it.hint;
+    const done = () => toast("힌트를 복사했어요");
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try{ ok = document.execCommand("copy"); }catch(_){ ok = false; }
+      ta.remove();
+      if(ok) done();
+      else toast("복사 실패 — 길게 눌러 직접 복사해 주세요");
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  function peSetStatus(id, val){
+    if(!PE_ITEMS.some(it => it.id === id)) return;
+    const entry = peState.data[id] || (peState.data[id] = {});
+    const cur = entry.status || "";
+    let msg = "";
+    if(val === "reset"){
+      if(!cur){ toast("되돌릴 상태가 없어요"); return; }
+      entry.status = "";
+      msg = "상태를 되돌렸어요";
+    } else if(cur === val){
+      entry.status = "";
+      msg = "상태 표시를 풀었어요";
+    } else {
+      entry.status = val;
+      msg = val === "answer" ? "답 맡김으로 표시했어요 — 피클에 전달돼요"
+        : val === "done" ? "응모 완료로 표시했어요" : "패스로 표시했어요";
+    }
+    entry.updatedAt = new Date().toISOString();
+    entry.dirty = true;
+    peLsWrite();
+    peRenderAll();
+    toast(msg);
+    pePush(id);
+  }
+  function peOnTextInput(id, kind, val){
+    const e = peState.data[id] || (peState.data[id] = {});
+    e[kind] = val;
+    e.updatedAt = new Date().toISOString();
+    e.dirty = true;
+    peLsWrite();
+    clearTimeout(peTypeTimers[id]);
+    peTypeTimers[id] = setTimeout(() => { pePush(id); }, 700);
+  }
+  async function pePushNow(id){
+    const e = peState.data[id];
+    if(!e) return;
+    const has = !!(e.status || (e.answer && e.answer.trim()) || (e.note && e.note.trim()));
+    const url = PE_FB + "/" + encodeURIComponent(id) + ".json";
+    try{
+      let res;
+      if(!has){
+        res = await fetch(url, { method: "DELETE" });
+      } else {
+        res = await fetch(url, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: e.status || null,
+            answer: e.answer || "",
+            note: e.note || "",
+            updatedAt: e.updatedAt || new Date().toISOString()
+          })
+        });
+      }
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      if(peState.data[id]){
+        peState.data[id].dirty = false;
+        peLsWrite();
+      }
+      if(peOffline){ peOffline = false; peRenderSync(); }
+    }catch(_){
+      if(!peOffline){
+        peOffline = true;
+        peRenderSync();
+        toast("실시간 저장 실패 — 이 기기에만 저장했어요 (localStorage)");
+      }
+    }
+  }
+  function pePush(id){
+    pePushChain[id] = (pePushChain[id] || Promise.resolve()).then(() => pePushNow(id));
+    return pePushChain[id];
+  }
+  async function peLoadRemote(){
+    if(!PE_ITEMS.length) return;
+    try{
+      const res = await fetch(PE_FB + ".json?t=" + Date.now());
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const remote = await res.json();
+      const ids = new Set(PE_ITEMS.map(it => it.id));
+      const rn = {};
+      if(remote && typeof remote === "object"){
+        Object.keys(remote).forEach(id => {
+          if(!ids.has(id)) return;
+          const r = remote[id];
+          if(!r || typeof r !== "object") return;
+          rn[id] = { status: r.status || "", answer: r.answer || "", note: r.note || "", updatedAt: r.updatedAt || "" };
+        });
+      }
+      let changed = false;
+      const pushList = [];
+      Object.keys(peState.data).forEach(id => {
+        if(!ids.has(id)){ delete peState.data[id]; changed = true; return; }
+        const cur = peState.data[id] || {};
+        if(cur.dirty){ pushList.push(id); return; }
+        if(!rn[id]){
+          delete peState.data[id];
+          changed = true;
+          return;
+        }
+        const nx = rn[id];
+        if((cur.status || "") !== nx.status || (cur.answer || "") !== nx.answer ||
+           (cur.note || "") !== nx.note || (cur.updatedAt || "") !== nx.updatedAt){
+          peState.data[id] = nx;
+          changed = true;
+        }
+      });
+      Object.keys(rn).forEach(id => {
+        if(!peState.data[id]){
+          peState.data[id] = rn[id];
+          changed = true;
+        }
+      });
+      if(changed){ peLsWrite(); peRenderAll(); }
+      if(peOffline){ peOffline = false; peRenderSync(); }
+      pushList.forEach(id => pePush(id));
+    }catch(_){
+      if(!peOffline){
+        peOffline = true;
+        peRenderSync();
+      }
+    }
+  }
+  function peOnClick(e){
+    const t = e.target;
+    if(!t || !t.closest) return;
+    const tab = t.closest("[data-pe-tab]");
+    if(tab){
+      peState.tab = tab.getAttribute("data-pe-tab");
+      peState.expanded = false;
+      peRenderTabs(); peRenderList();
+      return;
+    }
+    const chip = t.closest("[data-pe-filter]");
+    if(chip){
+      const f = chip.getAttribute("data-pe-filter");
+      if(f === "big") peState.big = !peState.big;
+      else if(f === "d3") peState.d3 = !peState.d3;
+      else if(f === "expired") peState.showExpired = !peState.showExpired;
+      peState.expanded = false;
+      peRenderAll();
+      return;
+    }
+    if(t.closest("#peQClear")){
+      peState.q = "";
+      const qi = $("#peQ");
+      if(qi){ qi.value = ""; qi.focus(); }
+      const qc = $("#peQClear");
+      if(qc) qc.hidden = true;
+      peState.expanded = false;
+      peRenderTabs(); peRenderChips(); peRenderSummary(); peRenderList();
+      return;
+    }
+    const op = t.closest("[data-pe-open]");
+    if(op){
+      const id = op.getAttribute("data-pe-open");
+      if(peState.open[id]) delete peState.open[id];
+      else peState.open[id] = true;
+      peRenderList();
+      return;
+    }
+    const cp = t.closest("[data-pe-copy]");
+    if(cp){ peCopyHint(cp.getAttribute("data-pe-copy")); return; }
+    const st = t.closest("[data-pe-status]");
+    if(st){ peSetStatus(st.getAttribute("data-pe-id"), st.getAttribute("data-pe-status")); return; }
+    if(t.closest("[data-pe-more]")){
+      peState.expanded = !peState.expanded;
+      peRenderList();
+      return;
+    }
+  }
+  function peOnInput(e){
+    const t = e.target;
+    if(!t || !t.getAttribute) return;
+    if(t.id === "peQ"){
+      peState.q = t.value || "";
+      const qc = $("#peQClear");
+      if(qc) qc.hidden = !peState.q;
+      peState.expanded = false;
+      peRenderTabs(); peRenderChips(); peRenderSummary(); peRenderList();
+      return;
+    }
+    const act = t.getAttribute("data-pe-act");
+    if(act === "answer" || act === "note"){
+      const id = t.getAttribute("data-pe-id");
+      if(PE_ITEMS.some(it => it.id === id)) peOnTextInput(id, act, t.value || "");
+    }
+  }
+  function peOnChange(e){
+    const t = e.target;
+    if(t && t.id === "peSort"){ peState.sort = t.value || "deadline"; peRenderList(); }
+  }
+  function peInit(){
+    const box = $("#pendingBox");
+    if(!box) return;
+    if(!PE_ITEMS.length){ box.hidden = true; return; }
+    box.hidden = false;
+    if(!peBound){
+      peBound = true;
+      box.addEventListener("click", peOnClick);
+      box.addEventListener("input", peOnInput);
+      box.addEventListener("change", peOnChange);
+    }
+    peRenderAll();
+    peRenderSync();
+    peLoadRemote();
+  }
+
   renderAll();
   loadRemoteOverrides();
+  peInit();
 })();
 </script>
 </body>
